@@ -12,3 +12,4 @@ resources:
   - spegel/ks.yaml
   - system-upgrade-controller/ks.yaml
   - volsync/ks.yaml
+  - traefik-crds/ks.yaml
