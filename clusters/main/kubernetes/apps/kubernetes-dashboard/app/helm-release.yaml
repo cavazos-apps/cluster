@@ -18,7 +18,7 @@ spec:
   timeout: 20m
   maxHistory: 3
   driftDetection:
-    mode: enable
+    mode: disable
   install:
     createNamespace: true
     remediation:
