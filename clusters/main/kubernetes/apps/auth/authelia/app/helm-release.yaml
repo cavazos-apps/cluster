@@ -137,7 +137,7 @@ spec:
               - "*.${DOMAIN_0}"
             policy: two_factor
             subject:
-              - "group:admin"
+              - "group:lldap_admin"
           - domain:
               - "vault.${DOMAIN_0}"
             policy: two_factor
