@@ -40,7 +40,7 @@ spec:
         encrKey: "${BACKBLAZE_KEY}"
     service:
       main:
-        type: LoadBalancer
+        type: ClusterIP
         ports:
           main:
             port: 3000
