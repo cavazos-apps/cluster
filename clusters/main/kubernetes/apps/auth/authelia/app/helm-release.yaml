@@ -53,6 +53,8 @@ spec:
                   pathType: Prefix
     cnpg:
       main:
+        annotations:
+          cnpg.io/skipEmptyWalArchiveCheck: "enabled"
         cluster:
           singleNode: true
         backups:
