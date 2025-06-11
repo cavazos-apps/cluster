@@ -1,0 +1,162 @@
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: authelia
+  namespace: authelia
+spec:
+  interval: 15m
+  chart:
+    spec:
+      chart: authelia
+      version: 28.0.6
+      sourceRef:
+        kind: HelmRepository
+        name: truecharts
+        namespace: flux-system
+      interval: 15m
+  timeout: 5m
+  maxHistory: 3
+  install:
+    createNamespace: true
+    remediation:
+      retries: 3
+  upgrade:
+    cleanupOnFail: true
+    remediation:
+      retries: 3
+  uninstall:
+    keepHistory: false
+  values:
+    credentials:
+      backblaze:
+          type: s3
+          url: "${BACKBLAZE_URL}"
+          bucket: "${BACKBLAZE_BUCKET}-authelia"
+          accessKey: "${BACKBLAZE_ID}"
+          secretKey: "${BACKBLAZE_KEY}"
+          encrKey: "${BACKBLAZE_KEY}"
+    ingress:
+        main:
+          enabled: true
+          ingressClassName: external
+          integrations:
+            traefik:
+              enabled: false
+            certManager:
+              enabled: true
+              certificateIssuer: domain-0-le-prod
+          hosts:
+            - host: auth.${DOMAIN_0}
+              paths:
+                - path: /
+                  pathType: Prefix
+    cnpg:
+      main:
+        mode: recovery
+        cluster:
+          singleNode: true
+        backups:
+          enabled: true
+          credentials: backblaze
+          scheduledBackups:
+            - name: daily-backup
+              schedule: "0 5 0 * * *"
+              backupOwnerReference: self
+              immediate: true
+              suspend: false
+        recovery:
+          method: object_store
+          credentials: backblaze
+    persistence:
+      config:
+        volsync:
+          - name: config
+            type: restic
+            credentials: backblaze
+            dest:
+              enabled: true
+            src:
+              enabled: true
+              trigger:
+                schedule: 10 0 * * *
+    workload:
+      main:
+        replicas: 1
+        podSpec:
+          containers:
+            main:
+              env:
+                AUTHELIA_SESSION_SECRET: ${AUTHELIA_SESSION_KEY}
+                AUTHELIA_IDENTITY_VALIDATION_RESET_PASSWORD_JWT_SECRET: ${AUTHELIA_JWT_KEY}
+                AUTHELIA_STORAGE_ENCRYPTION_KEY: ${AUTHELIA_ENCRYPTION_KEY}
+    authelia:
+      server:
+        buffers:
+          read: 16384
+          write: 16384
+      theme: auto
+      totp:
+        issuer: ${DOMAIN_0}
+      authentication_backend:
+        ldap:
+          address: ldap://${CLUSTER_URL_LLDAP}:3890
+          tls:
+            server_name: lldap.${DOMAIN_0}
+          base_dn: ${LLDAP_LDAP_BASE_DN}
+          attributes:
+            username: "uid"
+            display_name: "display_name"
+            mail: "mail"
+            member_of: "memberOf"
+            group_name: "cn"
+          additional_users_dn: ou=people
+          users_filter: (&(|({username_attribute}={input})({mail_attribute}={input}))(objectClass=person))
+          additional_groups_dn: ou=groups
+          groups_filter: (member={dn})
+          user: uid=ro_admin,ou=people,${LLDAP_LDAP_BASE_DN}
+          password: ${LLDAP_LDAP_USER_PASS__RO_ADMIN}
+      access_control:
+        default_policy: "deny"
+        rules:
+          - domain: "*.cavazos-apps.com"
+            policy: "bypass"
+            resources:
+              - "^/api([/?].*)?$"
+              - "^/identity.*$"
+              - "^/triggers.*$"
+              - "^/meshagents.*$"
+              - "^/meshsettings.*$"
+              - "^/agent.*$"
+              - "^/control.*$"
+              - "^/meshrelay.*$"
+              - "^/wl.*$"
+          - domain:
+              - "${DOMAIN_0}"
+              - "*.${DOMAIN_0}"
+            policy: two_factor
+            subject:
+              - "group:admin"
+          - domain:
+              - "vault.${DOMAIN_0}"
+            policy: two_factor
+            subject:
+              - "group:vaultwarden_users"
+      session:
+        cookies:
+          - domain: '${DOMAIN_0}'
+            authelia_url: 'https://auth.${DOMAIN_0}'
+            default_redirection_url: 'https://home.${DOMAIN_0}'
+      regulation:
+        find_time: 10m
+        ban_time: 12h
+      notifier:
+        smtp:
+          address: 'smtp://${SMTP_PROTON_HOST}:587'
+          username: ${SMTP_PROTON_HOST}
+          password: ${SMTP_PROTON_PASS_AUTHELIA}
+          sender: auth@${DOMAIN_0}
+          startup_check_address: auth@${DOMAIN_0}
+          disable_html_emails: true
+          tls:
+            server_name: ${SMTP_PROTON_HOST}
