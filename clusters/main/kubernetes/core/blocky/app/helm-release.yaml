@@ -38,6 +38,8 @@ spec:
         externalTrafficPolicy: Local
         loadBalancerIP: ${BLOCKY_IP}
         type: LoadBalancer
+    defaultUpstreams:
+      - 192.168.7.1
     k8sgateway:
       # -- list of processed domains
       domains:
