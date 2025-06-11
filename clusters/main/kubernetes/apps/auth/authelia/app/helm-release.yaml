@@ -114,7 +114,7 @@ spec:
           additional_users_dn: ou=people
           users_filter: (&(|({username_attribute}={input})({mail_attribute}={input}))(objectClass=person))
           additional_groups_dn: ou=groups
-          groups_filter: (member={dn})
+          groups_filter: (&(member={dn})(objectclass=groupOfUniqueNames))
           user: ${LLDAP_LDAP_USER_DN__RO_ADMIN}
           password: ${LLDAP_LDAP_USER_PASS__RO_ADMIN}
       access_control:
