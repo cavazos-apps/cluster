@@ -115,8 +115,8 @@ spec:
           users_filter: (&(|({username_attribute}={input})({mail_attribute}={input}))(objectClass=person))
           additional_groups_dn: ou=groups
           groups_filter: (member={dn})
-          user: ${LLDAP_LDAP_USER_DN}
-          password: ${LLDAP_LDAP_USER_PASS}
+          user: ${LLDAP_LDAP_USER_DN__RO_ADMIN}
+          password: ${LLDAP_LDAP_USER_PASS__RO_ADMIN}
       access_control:
         default_policy: "deny"
         rules:

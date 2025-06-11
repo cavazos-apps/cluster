@@ -60,7 +60,7 @@ spec:
                 LLDAP_HTTP_URL: "https://lldap.${DOMAIN_0}"
                 LLDAP_LDAP_BASE_DN: "${LLDAP_LDAP_BASE_DN}"
                 # ADMIN
-                LLDAP_LDAP_USER_DN: "${LLDAP_LDAP_USER_DN}"
+                LLDAP_LDAP_USER_DN: "${LLDAP_LDAP_USER}"
                 LLDAP_LDAP_USER_EMAIL: "${LLDAP_LDAP_USER_EMAIL}"
                 LLDAP_LDAP_USER_PASS: "${LLDAP_LDAP_USER_PASS}"
                 # LOGGING
