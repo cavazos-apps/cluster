@@ -99,10 +99,10 @@ spec:
             credentials: backblaze
             dest:
               enabled: true
-              cacheCapacity: 10Gi
             src:
               enabled: true
-              cacheCapacity: 10Gi
+              trigger:
+                schedule: "10 0 * * *"
     cnpg:
       main:
         cluster:
