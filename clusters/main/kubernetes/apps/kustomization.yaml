@@ -4,3 +4,5 @@ resources:
   - kubernetes-dashboard/ks.yaml
   - auth
   - tools
+  - media
+  - homepage/ks.yaml
