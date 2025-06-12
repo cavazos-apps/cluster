@@ -34,7 +34,7 @@ spec:
       stopAll: false
     service:
       main:
-        type: LoadBalancer
+        type: ClusterIP
         loadBalancerIP: ${DASHBOARD_IP}
         ports:
           main:
