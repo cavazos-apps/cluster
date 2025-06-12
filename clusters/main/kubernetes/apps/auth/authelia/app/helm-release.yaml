@@ -45,7 +45,7 @@ spec:
             enabled: false
           certManager:
             enabled: true
-            certificateIssuer: domain-0-le-prod
+            certificateIssuer: domain-0-le-staging
         hosts:
           - host: auth.${DOMAIN_0}
             paths:
@@ -120,7 +120,7 @@ spec:
       access_control:
         default_policy: "deny"
         rules:
-          - domain: "*.cavazos-apps.com"
+          - domain: "*.${DOMAIN_0}"
             policy: "bypass"
             resources:
               - "^/api([/?].*)?$"
