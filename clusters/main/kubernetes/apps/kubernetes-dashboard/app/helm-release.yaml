@@ -34,7 +34,7 @@ spec:
       stopAll: false
     service:
       main:
-        type: ClusterIP
+        type: LoadBalancer
         ports:
           main:
             port: 80
