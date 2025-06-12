@@ -41,6 +41,8 @@ spec:
                 MEND_RNV_GITHUB_APP_ID: ${RENOVATE_APP_ID}
                 MEND_RNV_GITHUB_APP_KEY: ${RENOVATE_APP_KEY}
                 MEND_RNV_WEBHOOK_SECRET: ${RENOVATE_WEBHOOK_SECRET}
+                MEND_RNV_PLATFORM: github
+                MEND_RNV_AUTODISCOVER_FILTER: "cavazosapps/cluster"
     ingress:
       main:
         enabled: true
