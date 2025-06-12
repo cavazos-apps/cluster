@@ -30,27 +30,27 @@ spec:
   values:
     credentials:
       backblaze:
-          type: s3
-          url: "${BACKBLAZE_URL}"
-          bucket: "${BACKBLAZE_BUCKET}-authelia"
-          accessKey: "${BACKBLAZE_ID}"
-          secretKey: "${BACKBLAZE_KEY}"
-          encrKey: "${BACKBLAZE_KEY}"
+        type: s3
+        url: "${BACKBLAZE_URL}"
+        bucket: "${BACKBLAZE_BUCKET}-authelia"
+        accessKey: "${BACKBLAZE_ID}"
+        secretKey: "${BACKBLAZE_KEY}"
+        encrKey: "${BACKBLAZE_KEY}"
     ingress:
-        main:
-          enabled: true
-          ingressClassName: external
-          integrations:
-            traefik:
-              enabled: false
-            certManager:
-              enabled: true
-              certificateIssuer: domain-0-le-prod
-          hosts:
-            - host: auth.${DOMAIN_0}
-              paths:
-                - path: /
-                  pathType: Prefix
+      main:
+        enabled: true
+        ingressClassName: external
+        integrations:
+          traefik:
+            enabled: false
+          certManager:
+            enabled: true
+            certificateIssuer: domain-0-le-prod
+        hosts:
+          - host: auth.${DOMAIN_0}
+            paths:
+              - path: /
+                pathType: Prefix
     cnpg:
       main:
         annotations:
@@ -145,15 +145,15 @@ spec:
               - "group:vaultwarden_users"
       session:
         cookies:
-          - domain: '${DOMAIN_0}'
-            authelia_url: 'https://auth.${DOMAIN_0}'
-            default_redirection_url: 'https://home.${DOMAIN_0}'
+          - domain: "${DOMAIN_0}"
+            authelia_url: "https://auth.${DOMAIN_0}"
+            default_redirection_url: "https://home.${DOMAIN_0}"
       regulation:
         find_time: 10m
         ban_time: 12h
       notifier:
         smtp:
-          address: 'submission://${SMTP_PROTON_HOST}:587'
+          address: "submission://${SMTP_PROTON_HOST}:587"
           username: ${SMTP_PROTON_EMAIL}
           password: ${SMTP_PROTON_PASS_AUTHELIA}
           sender: auth@${DOMAIN_0}
