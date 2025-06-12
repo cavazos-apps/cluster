@@ -156,7 +156,7 @@ spec:
           address: "submission://${SMTP_PROTON_HOST}:587"
           username: ${SMTP_PROTON_EMAIL}
           password: ${SMTP_PROTON_PASS_AUTHELIA}
-          sender: contact@${DOMAIN_0}
+          sender: "Authelia <contact@${DOMAIN_0}>"
           startup_check_address: contact@${DOMAIN_0}
           disable_html_emails: true
           tls:
