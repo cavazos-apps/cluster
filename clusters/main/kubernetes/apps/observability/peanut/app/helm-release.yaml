@@ -30,12 +30,6 @@ spec:
   values:
     global:
       stopAll: false
-    service:
-      main:
-        type: ClusterIP
-        ports:
-          main:
-            port: 10688
     ingress:
       main:
         enabled: true
