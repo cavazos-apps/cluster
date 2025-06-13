@@ -100,8 +100,6 @@ spec:
         env:
           VPN_TYPE: "wireguard"
           VPN_SERVICE_PROVIDER: "airvpn"
-          WIREGUARD_ENDPOINT_IP: "${WIREGUARD_ENDPOINT_IP}"
-          WIREGUARD_ENDPOINT_PORT: "${WIREGUARD_ENDPOINT_PORT}"
           WIREGUARD_PRESHARED_KEY: "${WIREGUARD_PRESHARED_KEY}"
           WIREGUARD_PRIVATE_KEY: "${WIREGUARD_PRIVATE_KEY}"
           WIREGUARD_ADDRESSES: "${WIREGUARD_ADDRESSES}"
@@ -110,6 +108,7 @@ spec:
           FIREWALL_INPUT_PORTS: '{{ printf "%v,%v,%v" .Values.service.main.ports.main.port .Values.service.gluetun.ports.control.port .Values.service.proxy.ports.gluetun.port}}'
           HTTPPROXY: "on"
           HTTPPROXY_LISTENING_ADDRESS: :8888
+          SERVER_COUNTRIES: ${WIREGUARD_COUNTRIES}
     persistence:
       config:
         volsync:
