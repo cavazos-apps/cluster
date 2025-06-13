@@ -120,4 +120,4 @@ spec:
         port: 587
         security: starttls
         user: ${SMTP_PROTON_EMAIL}
-        password: ${SMTP_PROTON_PASSWORD_VAULTWARDEN}
+        password: ${SMTP_PROTON_PASS_VAULTWARDEN}
