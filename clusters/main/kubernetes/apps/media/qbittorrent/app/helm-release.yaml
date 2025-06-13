@@ -62,6 +62,14 @@ spec:
         ports:
           control:
             port: 8000
+      proxy:
+        ports:
+          gluetun:
+            enabled: true
+            port: 8888
+            protocol: http
+            targetPort: 8888
+          type: ClusterIP
     ingress:
       main:
         enabled: true
@@ -98,7 +106,9 @@ spec:
           WIREGUARD_ADDRESSES: "${WIREGUARD_ADDRESSES}"
           FIREWALL_VPN_INPUT_PORTS: "{{ .Values.service.torrent.ports.torrent.port }}"
           VPN_PORT_FORWARDING_LISTENING_PORT: "{{ .Values.service.torrent.ports.torrent.port }}"
-          FIREWALL_INPUT_PORTS: '{{ printf "%v,%v" .Values.service.main.ports.main.port .Values.service.gluetun.ports.control.port }}'
+          FIREWALL_INPUT_PORTS: '{{ printf "%v,%v,%v" .Values.service.main.ports.main.port .Values.service.gluetun.ports.control.port .Values.service.proxy.ports.gluetun.port}}'
+          HTTPPROXY: "on"
+          HTTPPROXY_PORT: "8888"
     persistence:
       config:
         volsync:
