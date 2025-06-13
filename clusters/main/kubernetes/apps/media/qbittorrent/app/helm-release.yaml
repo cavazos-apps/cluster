@@ -130,12 +130,12 @@ spec:
       downloads:
         enabled: true
         type: nfs
-        server: ${SCALE_IP}
+        server: ${TRUENAS_IP}
         path: ${DOWNLOADS_NFS}
         mountPath: "${DOWNLOADS_LOCAL}"
       temp:
         enabled: true
         type: nfs
-        server: ${SCALE_IP}
+        server: ${TRUENAS_IP}
         path: ${TEMP_NFS}
         mountPath: "${TEMP_LOCAL}"

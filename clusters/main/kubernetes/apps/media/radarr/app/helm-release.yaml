@@ -97,12 +97,12 @@ spec:
       media:
         enabled: true
         type: nfs
-        server: ${SCALE_IP}
+        server: ${TRUENAS_IP}
         path: ${MEDIA_NFS}
         mountPath: "${MEDIA_LOCAL}"
       downloads:
         enabled: true
         type: nfs
-        server: ${SCALE_IP}
+        server: ${TRUENAS_IP}
         path: ${DOWNLOADS_NFS}
         mountPath: "${DOWNLOADS_LOCAL}"
