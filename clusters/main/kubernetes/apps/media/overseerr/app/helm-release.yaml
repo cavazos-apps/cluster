@@ -63,7 +63,7 @@ spec:
         volsync:
           - name: config
             type: restic
-            # credentials: backblaze
+            credentials: backblaze
             dest:
               enabled: true
             src:
