@@ -7,3 +7,4 @@ resources:
   - homepage/ks.yaml
   - external
   - media
+  - observability
