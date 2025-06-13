@@ -55,12 +55,6 @@ spec:
         integrations:
           traefik:
             enabled: false
-          # homepage:
-          #   enabled: true
-          #   group: "Media Requests"
-          #   widget:
-          #     custom:
-          #       key: "${OVERSEER_KEY}"
           certManager:
             enabled: true
             certificateIssuer: domain-0-le-prod
