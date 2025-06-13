@@ -137,5 +137,5 @@ spec:
         enabled: true
         type: nfs
         server: ${TRUENAS_IP}
-        path: ${TEMP_NFS}
-        mountPath: "${TEMP_LOCAL}"
+        path: ${TMP_NFS}
+        mountPath: "${TMP_LOCAL}"
