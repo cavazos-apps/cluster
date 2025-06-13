@@ -50,10 +50,18 @@ spec:
         secretKey: "${BACKBLAZE_KEY}"
         encrKey: "${BACKBLAZE_KEY}"
     service:
+      main:
+        ports:
+          main:
+            port: 8080
       torrent:
         ports:
           torrent:
             port: 22348
+      gluetun:
+        ports:
+          control:
+            port: 8000
     ingress:
       main:
         enabled: true
