@@ -36,7 +36,7 @@ spec:
         bucket: "${BACKBLAZE_BUCKET}-plex"
         accessKey: "${BACKBLAZE_ID}"
         secretKey: "${BACKBLAZE_KEY}"
-        encrKey: "${BACKBLAZE`_KEY}"
+        encrKey: "${BACKBLAZE_KEY}"
     plex:
       serverIP: ${PLEX_IP}
       disableGDM: true
