@@ -105,6 +105,8 @@ spec:
                 schedule: "10 0 * * *"
     cnpg:
       main:
+        annotations:
+          cnpg.io/skipEmptyWalArchiveCheck: "enabled"
         cluster:
           singleNode: true
         backups:
