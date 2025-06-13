@@ -7,3 +7,4 @@ resources:
   - radarr/ks.yaml
   - qbittorrent/ks.yaml
   - bazarr/ks.yaml
+  - overseerr/ks.yaml
