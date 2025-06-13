@@ -63,6 +63,7 @@ spec:
           control:
             port: 8000
       proxy:
+        enabled: true
         ports:
           gluetun:
             enabled: true
@@ -108,7 +109,7 @@ spec:
           VPN_PORT_FORWARDING_LISTENING_PORT: "{{ .Values.service.torrent.ports.torrent.port }}"
           FIREWALL_INPUT_PORTS: '{{ printf "%v,%v,%v" .Values.service.main.ports.main.port .Values.service.gluetun.ports.control.port .Values.service.proxy.ports.gluetun.port}}'
           HTTPPROXY: "on"
-          HTTPPROXY_PORT: "8888"
+          HTTPPROXY_LISTENING_ADDRESS: :8888
     persistence:
       config:
         volsync:
