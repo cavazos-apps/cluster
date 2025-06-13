@@ -3,3 +3,4 @@ kind: Kustomization
 resources:
   - pve/ks.yaml
   - truenas/ks.yaml
+  - pbs/ks.yaml
