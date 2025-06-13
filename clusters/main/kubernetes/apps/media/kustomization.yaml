@@ -6,3 +6,4 @@ resources:
   - sonarr/ks.yaml
   - radarr/ks.yaml
   - qbittorrent/ks.yaml
+  - bazarr/ks.yaml
