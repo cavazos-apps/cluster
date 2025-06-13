@@ -6,3 +6,4 @@ resources:
   - tools
   - homepage/ks.yaml
   - external
+  - media
