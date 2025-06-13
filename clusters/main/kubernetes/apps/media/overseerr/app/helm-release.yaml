@@ -64,7 +64,7 @@ spec:
         volsync:
           - name: connfig
             type: restic
-            credentials: backbaze
+            credentials: backblaze
             dest:
               enabled: true
             src:
