@@ -91,7 +91,7 @@ spec:
             src:
               enabled: true
               trigger:
-              s chedule: 10 0 * * *
+                schedule: 10 0 * * *
       transcode:
         enabled: true
         type: emptyDir
