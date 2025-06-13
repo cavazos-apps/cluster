@@ -27,17 +27,6 @@ spec:
       retries: 3
   uninstall:
     keepHistory: false
-  postRenderers:
-    - kustomize:
-        patches:
-          - target:
-              version: v1
-              kind: Deployment
-              name: qbittorrent
-            patch: |
-              - op: add
-                path: /spec/template/spec/containers/1/resources/limits/truecharts.org~1tun
-                value: 1
   values:
     global:
       stopAll: false
@@ -50,11 +39,6 @@ spec:
         secretKey: "${BACKBLAZE_KEY}"
         encrKey: "${BACKBLAZE_KEY}"
     service:
-      main:
-        type: ClusterIP
-        ports:
-          main:
-            port: 10095
       torrent:
         enabled: true
         type: ClusterIP
@@ -63,10 +47,6 @@ spec:
             enabled: true
             port: 22348
             protocol: tcp
-          torrentudp:
-            enabled: true
-            port: "{{ .Values.service.torrent.ports.torrent.port }}"
-            protocol: udp
       glue:
         enabled: true
         type: ClusterIP
@@ -92,9 +72,6 @@ spec:
         integrations:
           traefik:
             enabled: false
-          # homepage:
-          #   enabled: true
-          #   group: "Media Downloads"
           certManager:
             enabled: true
             certificateIssuer: domain-0-le-staging
