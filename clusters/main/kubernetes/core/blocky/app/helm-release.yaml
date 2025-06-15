@@ -39,10 +39,11 @@ spec:
         loadBalancerIP: ${BLOCKY_IP}
         type: LoadBalancer
     defaultUpstreams:
-      - "https://1.1.1.1/dns-query"
-    bootstrapDns:
-      ips: []
-      upstream: "1.1.1.1"
+      - 192.168.7.1
+    #   - "https://1.1.1.1/dns-query"
+    # bootstrapDns:
+    #   ips: []
+    #   upstream: "1.1.1.1"
     k8sgateway:
       # -- list of processed domains
       domains:
