@@ -72,7 +72,7 @@ spec:
           enabled: true
           ingressClassName: internal
           hosts:
-          - host: homepage.code.${DOMAIN_0}
+          - host: code.home.${DOMAIN_0}
             paths:
             - path: /
               pathType: Prefix
