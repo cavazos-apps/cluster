@@ -52,3 +52,14 @@ spec:
               enabled: true
               trigger:
                 schedule: 30 0 * * *
+      configinc:
+        volsync:
+          - name: configinc
+            type: restic
+            credentials: backblaze
+            dest:
+              enabled: true
+            src:
+              enabled: true
+              trigger:
+                schedule: 40 0 * * *
