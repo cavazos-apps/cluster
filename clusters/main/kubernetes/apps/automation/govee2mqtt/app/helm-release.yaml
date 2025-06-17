@@ -2,8 +2,8 @@
 apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
 metadata:
-  name: ynab-sync
-  namespace: ynab-sync
+  name: govee2mqtt
+  namespace: govee2mqtt
 spec:
   interval: 15m
   chart:
