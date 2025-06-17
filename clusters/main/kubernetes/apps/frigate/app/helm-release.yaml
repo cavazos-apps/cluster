@@ -107,3 +107,12 @@ spec:
         enabled: true
         type: device
         hostPath: /dev/bus/usb
+    workload:
+      main:
+        podSpec:
+          containers:
+            main:
+              advanced: false
+              envList:
+              - name: PLUS_API_KEY
+                value: ${FRIGATE_PLUS_KEY}
