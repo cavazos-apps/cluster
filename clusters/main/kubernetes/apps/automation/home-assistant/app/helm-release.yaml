@@ -39,6 +39,11 @@ spec:
         secretKey: "${BACKBLAZE_KEY}"
         encrKey: "${BACKBLAZE_KEY}"
     service:
+      main:
+        type: ClusterIP
+        ports:
+          main:
+            port: 8123
     homeassistant:
       trusted_proxies: ["172.16.0.0/16"]
     ingress:
