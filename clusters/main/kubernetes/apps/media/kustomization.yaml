@@ -9,3 +9,4 @@ resources:
   - bazarr/ks.yaml
   - overseerr/ks.yaml
   - unpackerr/ks.yaml
+  - maintainerr/ks.yaml
