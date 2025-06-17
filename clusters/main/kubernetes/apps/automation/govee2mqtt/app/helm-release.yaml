@@ -1,0 +1,70 @@
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: ynab-sync
+  namespace: ynab-sync
+spec:
+  interval: 15m
+  chart:
+    spec:
+      chart: app-template
+      version: 14.5.3
+      sourceRef:
+        kind: HelmRepository
+        name: truecharts
+        namespace: flux-system
+      interval: 15m
+  timeout: 20m
+  maxHistory: 3
+  install:
+    createNamespace: true
+    remediation:
+      retries: 3
+  upgrade:
+    cleanupOnFail: true
+    remediation:
+      retries: 3
+  uninstall:
+    keepHistory: false
+  values:
+    global:
+      stopAll: false
+    image:
+      repository: wez/govee2mqtt
+      pullPolicy: IfNotPresent
+      tag: 2025.04.13-17d43d72
+    securityContext:
+      container:
+        readOnlyRootFilesystem: false
+        runAsNonRoot: false
+        runAsUser: 0
+        runAsGroup: 0
+    service:
+      main:
+        enabled: false
+        ports:
+          main:
+            enabled: false
+    workload:
+      main:
+        podSpec:
+          containers:
+            main:
+              probes:
+                liveness:
+                  enabled: false
+                readiness:
+                  enabled: false
+                startup:
+                  enabled: false
+              env:
+                GOVEE_EMAIL: ${GOVEE_EMAIL}
+                GOVEE_PASSWORD: ${GOVEE_PASSWORD}
+                GOVEE_API_KEY: ${GOVEE_API_KEY}
+                GOVEE_MQTT_HOST: ${CLUSTER_URL_MQTT}
+                GOVEE_MQTT_USER: ${MQTT_USER}
+                GOVEE_MQTT_PASSWORD: ${MQTT_PASSWORD}
+    cnpg:
+      main:
+        enabled: false
