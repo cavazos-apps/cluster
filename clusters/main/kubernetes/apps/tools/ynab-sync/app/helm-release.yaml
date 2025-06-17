@@ -29,7 +29,7 @@ spec:
     keepHistory: false
   values:
     global:
-      stopAll: true
+      stopAll: false
     image:
       repository: cavazosapps/ynab-sync
       pullPolicy: IfNotPresent
@@ -37,6 +37,9 @@ spec:
     securityContext:
       container:
         readOnlyRootFilesystem: false
+        runAsNonRoot: false
+        runAsUser: 0
+        runAsGroup: 0
     service:
       main:
         enabled: false
