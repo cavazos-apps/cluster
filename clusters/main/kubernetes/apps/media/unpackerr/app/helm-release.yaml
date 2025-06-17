@@ -44,7 +44,7 @@ spec:
               advanced: false
               envList:
               - name: UN_RADARR_0_URL
-                value: http://radarr.media.svc.cluster.local:7878
+                value: http://radarr.radarr.svc.cluster.local:7878
               - name: UN_RADARR_0_API_KEY
                 value: ${RADARR_KEY}
               # - name: UN_LIDARR_0_URL
@@ -52,7 +52,7 @@ spec:
               # - name: UN_LIDARR_0_API_KEY
               #   value: ${LIDARR_KEY}
               - name: UN_SONARR_0_URL
-                value: http://sonarr.media.svc.cluster.local:8989
+                value: http://sonarr.radarr.svc.cluster.local:8989
               - name: UN_SONARR_0_API_KEY
                 value: ${SONARR_KEY}
               # - name: UN_READARR_0_URL
