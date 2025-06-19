@@ -116,6 +116,7 @@ spec:
               backupOwnerReference: self
               immediate: true
               suspend: false
+        mode: recovery
         recovery:
           method: object_store
           credentials: backblaze
