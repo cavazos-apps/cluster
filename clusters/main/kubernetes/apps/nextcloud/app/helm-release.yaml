@@ -66,13 +66,13 @@ spec:
     persistence:
       config:
         volsync:
-        - name: config
-          type: restic
-          credentials: backblaze
-          dest:
-            enabled: true
-          src:
-            enabled: true
+          - name: config
+            type: restic
+            credentials: backblaze
+            dest:
+              enabled: true
+            src:
+              enabled: true
       data:
         enabled: true
         type: nfs
@@ -80,13 +80,13 @@ spec:
         server: ${TRUENAS_IP}
       html:
         volsync:
-        - name: html
-          type: restic
-          credentials: backblaze
-          dest:
-            enabled: true
-          src:
-            enabled: true
+          - name: html
+            type: restic
+            credentials: backblaze
+            dest:
+              enabled: true
+            src:
+              enabled: true
     nextcloud:
       credentials:
         initialAdminPassword: "${NEXTCLOUD_PASS}"
@@ -96,18 +96,18 @@ spec:
         default_phone_region: US
       previews:
         providers:
-        - BMP
-        - GIF
-        - JPEG
-        - Krita
-        - MarkDown
-        - MP3
-        - OpenDocument
-        - PNG
-        - TXT
-        - XBitmap
-        - Movie
-        - HEIC
+          - BMP
+          - GIF
+          - JPEG
+          - Krita
+          - MarkDown
+          - MP3
+          - OpenDocument
+          - PNG
+          - TXT
+          - XBitmap
+          - Movie
+          - HEIC
     workload:
       main:
         podSpec:
