@@ -55,9 +55,6 @@ spec:
           containers:
             main:
               env:
-                LLDAP_HTTP_PORT: "{{ .Values.service.main.ports.main.port }}"
-                LLDAP_LDAP_PORT: "{{ .Values.service.ldap.ports.ldap.port }}"
-                LLDAP_HTTP_URL: "https://lldap.${DOMAIN_0}"
                 LLDAP_LDAP_BASE_DN: "${LLDAP_LDAP_BASE_DN}"
                 # ADMIN
                 LLDAP_LDAP_USER_DN: "${LLDAP_LDAP_USER}"
@@ -74,8 +71,6 @@ spec:
                 LLDAP_SMTP_OPTIONS__PASSWORD: "${SMTP_PROTON_PASS_LLDAP}"
                 LLDAP_SMTP_OPTIONS__FROM: "${LLDAP_SMTP_OPTIONS__FROM}"
                 LLDAP_SMTP_OPTIONS__REPLY_TO: "${LLDAP_SMTP_OPTIONS__REPLY_TO}"
-                LLDAP_key_file: "/data/private_key"
-
     ingress:
       main:
         enabled: true
