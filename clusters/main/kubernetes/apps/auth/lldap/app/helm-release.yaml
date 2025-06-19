@@ -110,12 +110,6 @@ spec:
         backups:
           enabled: true
           credentials: backblaze
-          scheduledBackups:
-            - name: daily-backup
-              schedule: "0 5 0 * * *"
-              backupOwnerReference: self
-              immediate: true
-              suspend: false
         mode: recovery
         recovery:
           method: object_store

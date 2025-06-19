@@ -90,8 +90,6 @@ spec:
               enabled: true
             src:
               enabled: true
-              trigger:
-                schedule: 10 0 * * *
       transcode:
         enabled: true
         type: emptyDir

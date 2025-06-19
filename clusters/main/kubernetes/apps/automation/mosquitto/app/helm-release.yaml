@@ -50,8 +50,6 @@ spec:
               enabled: true
             src:
               enabled: true
-              trigger:
-                schedule: 30 0 * * *
       configinc:
         volsync:
           - name: configinc
@@ -61,5 +59,3 @@ spec:
               enabled: true
             src:
               enabled: true
-              trigger:
-                schedule: 40 0 * * *
