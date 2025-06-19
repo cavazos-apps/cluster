@@ -59,7 +59,6 @@ spec:
           enabled: true
           credentials: backblaze
         recovery:
-          method: object_store
           credentials: backblaze
     persistence:
       config:
