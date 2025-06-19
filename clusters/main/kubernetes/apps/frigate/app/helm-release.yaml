@@ -81,9 +81,13 @@ spec:
     workload:
       main:
         podSpec:
+          runtimeClassName: nvidia
           containers:
             main:
               advanced: false
               envList:
               - name: PLUS_API_KEY
                 value: ${FRIGATE_PLUS_KEY}
+              resources:
+                limits:
+                  nvidia.com/gpu: 1
