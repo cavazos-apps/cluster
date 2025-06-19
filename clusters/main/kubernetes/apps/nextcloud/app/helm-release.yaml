@@ -54,9 +54,7 @@ spec:
       main:
         annotations:
           cnpg.io/skipEmptyWalArchiveCheck: "enabled"
-        cluster:
-          singleNode: true
-        mode: recovery
+        # mode: recovery
         backups:
           enabled: true
           credentials: backblaze
