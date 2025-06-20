@@ -1,0 +1,23 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: autoremove-torrents
+  namespace: qbittorrent
+spec:
+  schedule: "0 * * * *"
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          containers:
+            - name: autoremove-torrents
+              image: python:3.11-slim
+              command: ["/config/autoremove-torrents/autoremovetorrents", "-c", "/config/autoremove-torrents/config.yaml"]
+              volumeMounts:
+                - name: qbittorrent-config
+                  mountPath: /config
+          restartPolicy: OnFailure
+          volumes:
+            - name: qbittorrent-config
+              persistentVolumeClaim:
+                claimName: qbittorrent-config
