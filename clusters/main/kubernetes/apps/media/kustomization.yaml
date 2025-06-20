@@ -10,3 +10,4 @@ resources:
   - overseerr/ks.yaml
   - unpackerr/ks.yaml
   - maintainerr/ks.yaml
+  - readarr/ks.yaml
