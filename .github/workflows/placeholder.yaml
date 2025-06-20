@@ -8,7 +8,6 @@ concurrency:
   # cancel-in-progress: true
 
 jobs:
-
   placeholder:
     name: Placeholder PR Tests
     runs-on: ubuntu-latest
