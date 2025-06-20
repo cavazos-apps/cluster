@@ -44,7 +44,7 @@ spec:
             enabled: false
           certManager:
             enabled: true
-            certificateIssuer: domain-0-le-staging
+            certificateIssuer: domain-0-le-prod
         hosts:
           - host: nextcloud.${DOMAIN_0}
             paths:
