@@ -11,3 +11,4 @@ resources:
   - unpackerr/ks.yaml
   - maintainerr/ks.yaml
   - readarr/ks.yaml
+  - autobrr/ks.yaml
