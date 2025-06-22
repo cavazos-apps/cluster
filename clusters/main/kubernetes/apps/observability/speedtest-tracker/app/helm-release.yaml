@@ -30,3 +30,31 @@ spec:
   values:
     global:
       stopAll: false
+    credentials:
+      backblaze:
+        type: s3
+        url: "${BACKBLAZE_URL}"
+        bucket: "${BACKBLAZE_BUCKET}-nextcloud"
+        accessKey: "${BACKBLAZE_ID}"
+        secretKey: "${BACKBLAZE_KEY}"
+        encrKey: "${BACKBLAZE_KEY}"
+    cnpg:
+      main:
+        annotations:
+          cnpg.io/skipEmptyWalArchiveCheck: "enabled"
+        # mode: recovery
+        backups:
+          enabled: true
+          credentials: backblaze
+        recovery:
+          credentials: backblaze
+    persistence:
+      config:
+        volsync:
+          - name: config
+            type: restic
+            credentials: backblaze
+            dest:
+              enabled: true
+            src:
+              enabled: true
