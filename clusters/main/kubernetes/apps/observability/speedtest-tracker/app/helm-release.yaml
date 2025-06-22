@@ -78,3 +78,13 @@ spec:
               enabled: true
             src:
               enabled: true
+    workload:
+      main:
+        podSpec:
+          containers:
+            main:
+              env:
+                SPEEDTEST_SCHEDULE: "0 * * * *"
+                SPEEDTEST_SERVERS: 53404,12226,86673,68386,46218,48322,36301,10414,67782,64434
+                PRUNE_RESULTS_OLDER_THAN: 30
+                APP_URL: "https://speedtest.${DOMAIN_0}"
