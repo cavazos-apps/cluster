@@ -37,17 +37,6 @@ spec:
         accessKey: "${BACKBLAZE_ID}"
         secretKey: "${BACKBLAZE_KEY}"
         encrKey: "${BACKBLAZE_KEY}"
-    plex:
-      serverIP: ${PLEX_IP}
-      disableGDM: true
-      requireHTTPS: false
-    service:
-      main:
-        type: LoadBalancer
-        loadBalancerIP: ${PLEX_IP}
-        ports:
-          main:
-            port: 32400
     workload:
       main:
         podSpec:
