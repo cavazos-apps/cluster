@@ -12,3 +12,4 @@ resources:
   - maintainerr/ks.yaml
   - readarr/ks.yaml
   - autobrr/ks.yaml
+  - tautulli/ks.yaml
