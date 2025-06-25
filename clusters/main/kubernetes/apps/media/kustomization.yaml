@@ -13,4 +13,4 @@ resources:
   - readarr/ks.yaml
   - autobrr/ks.yaml
   - tautulli/ks.yaml
-  - calibre/ks.yaml
+#  - calibre/ks.yaml
