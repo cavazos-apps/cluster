@@ -67,9 +67,8 @@ spec:
             enabled: true
           src:
             enabled: true
-      media:
+      audiobooks:
         enabled: true
         type: nfs
         server: ${TRUENAS_IP}
-        path: ${MEDIA_NFS}
-        mountPath: "${MEDIA_LOCAL}"
+        path: ${MEDIA_NFS}/books/audiobooks
