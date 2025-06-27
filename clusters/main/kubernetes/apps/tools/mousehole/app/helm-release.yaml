@@ -85,7 +85,6 @@ spec:
           WIREGUARD_PRESHARED_KEY: "${WIREGUARD_PRESHARED_KEY}"
           WIREGUARD_PRIVATE_KEY: "${WIREGUARD_PRIVATE_KEY}"
           WIREGUARD_ADDRESSES: "${WIREGUARD_ADDRESSES}"
-          FIREWALL_INPUT_PORTS: '{{ printf "%v,%v" .Values.service.main.ports.main.port .Values.service.gluetun.ports.control.port}}'
           SERVER_REGIONS: ${WIREGUARD_REGIONS}
     persistence:
       data:
