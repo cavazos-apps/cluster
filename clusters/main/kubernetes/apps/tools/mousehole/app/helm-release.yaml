@@ -89,6 +89,7 @@ spec:
           SERVER_REGIONS: ${WIREGUARD_REGIONS}
     persistence:
       data:
+        enabled: true
         targetSelector:
           main:
             mountPath: /srv/mousehole
