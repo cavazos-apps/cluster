@@ -62,7 +62,7 @@ spec:
       main:
         annotations:
           cnpg.io/skipEmptyWalArchiveCheck: "enabled"
-        # mode: recovery
+        mode: recovery
         backups:
           enabled: true
           credentials: backblaze
