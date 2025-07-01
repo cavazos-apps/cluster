@@ -61,7 +61,7 @@ spec:
           homepage:
             enabled: true
             name: "Proxmox VE"
-            # description: "Proxmox Virtual Environment"
+            description: "Virtualization platform for managing VMs and containers."
             group: "Server"
             icon: "proxmox.png"
             widget:
