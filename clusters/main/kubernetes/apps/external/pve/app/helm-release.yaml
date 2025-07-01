@@ -59,7 +59,7 @@ spec:
             certificateIssuer: domain-0-le-prod
             enabled: true
           homepage:
-            enabled: true
+            enabled: false
             name: "Proxmox VE"
             description: "Virtualization platform for managing VMs and containers."
             group: "Server"
