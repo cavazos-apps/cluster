@@ -58,12 +58,12 @@ spec:
             enabled: true
           homepage:
             enabled: true
-            name: Proxmox VE
-            group: Server
-            icon: proxmox.png
+            name: "Proxmox VE"
+            group: "Server"
+            icon: "proxmox.png"
             widget:
-              type: proxmox
-              url: https://{PVE_IP}:8006
+              type: "proxmox"
+              url: "https://${PVE_IP}:8006"
               custom:
-                username: ${PVE_API_USER}
-                password: ${PVE_API_KEY}
+                username: "${PVE_API_USER}"
+                password: "${PVE_API_KEY}"
