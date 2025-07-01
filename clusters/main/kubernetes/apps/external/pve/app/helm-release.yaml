@@ -63,6 +63,7 @@ spec:
             icon: proxmox.png
             widget:
               type: proxmox
+              url: https://{PVE_IP}:8006
               custom:
                 username: ${PVE_API_USER}
                 password: ${PVE_API_KEY}
