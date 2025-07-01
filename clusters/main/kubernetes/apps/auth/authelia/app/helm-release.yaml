@@ -130,6 +130,16 @@ spec:
             policy: two_factor
             subject:
               - "group:lldap_admin"
+          - domain:
+              - "nextcloud.${DOMAIN_0}"
+            policy: two_factor
+            subject:
+              - "group:nextcloud"
+          - domain:
+              - "vault.${DOMAIN_0}"
+            policy: two_factor
+            subject:
+              - "group:vaultwarden"
       session:
         cookies:
           - domain: "${DOMAIN_0}"
