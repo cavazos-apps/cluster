@@ -56,8 +56,6 @@ spec:
           certManager:
             certificateIssuer: domain-0-le-prod
             enabled: true
-          traefik:
-            enabled: false
           homepage:
             enabled: true
             name: Proxmox VE
