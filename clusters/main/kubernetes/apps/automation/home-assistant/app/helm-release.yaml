@@ -80,7 +80,6 @@ spec:
         backups:
           enabled: true
           credentials: backblaze
-        # mode: recovery
+        mode: recovery
         recovery:
-          method: object_store
           credentials: backblaze
