@@ -15,4 +15,12 @@ spec:
         name: truecharts
         namespace: flux-system
       interval: 30m
-  values: {}
+  values:
+    resources:
+      requests:
+        cpu: 25m
+        memory: 64Mi
+      limits:
+        cpu: 250m
+        memory: 625Mi
+

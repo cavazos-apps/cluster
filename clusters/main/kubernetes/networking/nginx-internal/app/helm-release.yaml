@@ -30,6 +30,13 @@ spec:
     keepHistory: false
   values:
     controller:
+      resources:
+        requests:
+          cpu: 50m
+          memory: 125Mi
+        limits:
+          cpu: 500m
+          memory: 1250Mi
       replicaCount: 2
       service:
         externalTrafficPolicy: Local
@@ -74,10 +81,5 @@ spec:
       terminationGracePeriodSeconds: 120
       publishService:
         enabled: false
-      resources:
-        requests:
-          cpu: 100m
-        limits:
-          memory: 500Mi
     defaultBackend:
       enabled: false

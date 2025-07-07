@@ -33,6 +33,13 @@ spec:
     # and/or disable its service
     global:
       stopAll: false
+    resources:
+      requests:
+        cpu: 100m
+        memory: 250Mi
+      limits:
+        cpu: 750m
+        memory: 1875Mi
     service:
       dns:
         externalTrafficPolicy: Local

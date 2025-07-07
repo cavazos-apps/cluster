@@ -24,3 +24,10 @@ spec:
     remediation:
       retries: 3
   values:
+    resources:
+      requests:
+        cpu: 50m
+        memory: 125Mi
+      limits:
+        cpu: 500m
+        memory: 1250Mi

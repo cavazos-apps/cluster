@@ -28,3 +28,11 @@ spec:
     dns01RecursiveNameserversOnly: false
     installCRDs: true
     enableCertificateOwnerRef: true
+    resources:
+      requests:
+        cpu: 25m
+        memory: 64Mi
+      limits:
+        cpu: 250m
+        memory: 625Mi
+
