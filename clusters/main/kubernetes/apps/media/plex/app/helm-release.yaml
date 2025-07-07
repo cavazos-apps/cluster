@@ -29,6 +29,10 @@ spec:
   values:
     global:
       stopAll: false
+    resources:
+      limits:
+        cpu: 2000m
+        memory: 2Gi
     credentials:
       backblaze:
         type: s3
@@ -58,14 +62,6 @@ spec:
               - path: /
                 pathType: Prefix
         integrations:
-          traefik:
-            enabled: false
-          # homepage:
-          #   enabled: true
-          #   group: Media Server
-          #   widget:
-          #     custom:
-          #       key: ${PLEX_TOKEN_PAL}
           certManager:
             enabled: true
             certificateIssuer: domain-0-le-prod
