@@ -74,18 +74,19 @@ spec:
             enabled: true
             certificateIssuer: domain-0-le-prod
     addons:
-      vpn:
-        type: gluetun
+      gluetun:
+        enabled: true
         killSwitch: true
         excludedNetworks_IPv4:
-          - "10.0.0.0/8"
-        env:
-          VPN_TYPE: "wireguard"
-          VPN_SERVICE_PROVIDER: "airvpn"
-          WIREGUARD_PRESHARED_KEY: "${WIREGUARD_PRESHARED_KEY}"
-          WIREGUARD_PRIVATE_KEY: "${WIREGUARD_PRIVATE_KEY}"
-          WIREGUARD_ADDRESSES: "${WIREGUARD_ADDRESSES}"
-          SERVER_REGIONS: ${WIREGUARD_REGIONS}
+          - "192.168.0.0/16"
+        container:
+          env:
+            VPN_TYPE: "wireguard"
+            VPN_SERVICE_PROVIDER: "airvpn"
+            WIREGUARD_PRESHARED_KEY: "${WIREGUARD_PRESHARED_KEY}"
+            WIREGUARD_PRIVATE_KEY: "${WIREGUARD_PRIVATE_KEY}"
+            WIREGUARD_ADDRESSES: "${WIREGUARD_ADDRESSES}"
+            SERVER_REGIONS: ${WIREGUARD_REGIONS}
     persistence:
       data:
         enabled: true
