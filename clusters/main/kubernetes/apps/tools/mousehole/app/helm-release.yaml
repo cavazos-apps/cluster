@@ -30,6 +30,13 @@ spec:
   values:
     global:
       stopAll: false
+    resources:
+      requests:
+        cpu: 150m
+        memory: 375Mi
+      limits:
+        cpu: 500m
+        memory: 1250Mi
     credentials:
       backblaze:
         type: s3

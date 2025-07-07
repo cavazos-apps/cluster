@@ -21,3 +21,11 @@ spec:
   upgrade:
     remediation:
       retries: 3
+  values:
+    resources:
+      requests:
+        cpu: 80m
+        memory: 314Mi
+      limits:
+        cpu: 375m
+        memory: 785Mi

@@ -30,6 +30,13 @@ spec:
   values:
     global:
       stopAll: false
+    resources:
+      requests:
+        cpu: 50m
+        memory: 256Mi
+      limits:
+        cpu: 500m
+        memory: 1Gi
     image:
       repository: cavazosapps/ynab-sync
       pullPolicy: IfNotPresent
