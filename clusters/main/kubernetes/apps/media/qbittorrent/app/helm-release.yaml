@@ -9,7 +9,7 @@ spec:
   chart:
     spec:
       chart: qbittorrent
-      version: 22.5.4
+      version: 23.0.5
       sourceRef:
         kind: HelmRepository
         name: truecharts
@@ -92,23 +92,24 @@ spec:
             enabled: true
             certificateIssuer: domain-0-le-prod
     addons:
-      vpn:
-        type: gluetun
+      gluetun:
+        enabled: true
         killSwitch: true
         excludedNetworks_IPv4:
-          - "10.0.0.0/8"
-        env:
-          VPN_TYPE: "wireguard"
-          VPN_SERVICE_PROVIDER: "airvpn"
-          WIREGUARD_PRESHARED_KEY: "${WIREGUARD_PRESHARED_KEY}"
-          WIREGUARD_PRIVATE_KEY: "${WIREGUARD_PRIVATE_KEY}"
-          WIREGUARD_ADDRESSES: "${WIREGUARD_ADDRESSES}"
-          FIREWALL_VPN_INPUT_PORTS: "{{ .Values.service.torrent.ports.torrent.port }}"
-          VPN_PORT_FORWARDING_LISTENING_PORT: "{{ .Values.service.torrent.ports.torrent.port }}"
-          FIREWALL_INPUT_PORTS: '{{ printf "%v,%v,%v" .Values.service.main.ports.main.port .Values.service.gluetun.ports.control.port .Values.service.proxy.ports.gluetun.port}}'
-          HTTPPROXY: "on"
-          HTTPPROXY_LISTENING_ADDRESS: :8888
-          SERVER_REGIONS: ${WIREGUARD_REGIONS}
+          - "192.168.0.0/16"
+        container:
+          env:
+            VPN_TYPE: "wireguard"
+            VPN_SERVICE_PROVIDER: "airvpn"
+            WIREGUARD_PRESHARED_KEY: "${WIREGUARD_PRESHARED_KEY}"
+            WIREGUARD_PRIVATE_KEY: "${WIREGUARD_PRIVATE_KEY}"
+            WIREGUARD_ADDRESSES: "${WIREGUARD_ADDRESSES}"
+            FIREWALL_VPN_INPUT_PORTS: "{{ .Values.service.torrent.ports.torrent.port }}"
+            VPN_PORT_FORWARDING_LISTENING_PORT: "{{ .Values.service.torrent.ports.torrent.port }}"
+            FIREWALL_INPUT_PORTS: '{{ printf "%v,%v,%v" .Values.service.main.ports.main.port .Values.service.gluetun.ports.control.port .Values.service.proxy.ports.gluetun.port}}'
+            HTTPPROXY: "on"
+            HTTPPROXY_LISTENING_ADDRESS: :8888
+            SERVER_REGIONS: ${WIREGUARD_REGIONS}
     persistence:
       config:
         volsync:

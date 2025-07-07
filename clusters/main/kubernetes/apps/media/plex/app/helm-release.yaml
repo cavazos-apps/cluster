@@ -8,7 +8,7 @@ spec:
   chart:
     spec:
       chart: plex
-      version: 19.6.14
+      version: 20.0.5
       sourceRef:
         kind: HelmRepository
         name: truecharts
@@ -58,14 +58,6 @@ spec:
               - path: /
                 pathType: Prefix
         integrations:
-          traefik:
-            enabled: false
-          # homepage:
-          #   enabled: true
-          #   group: Media Server
-          #   widget:
-          #     custom:
-          #       key: ${PLEX_TOKEN_PAL}
           certManager:
             enabled: true
             certificateIssuer: domain-0-le-prod

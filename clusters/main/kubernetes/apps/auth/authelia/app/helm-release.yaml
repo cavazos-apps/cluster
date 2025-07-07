@@ -9,7 +9,7 @@ spec:
   chart:
     spec:
       chart: authelia
-      version: 28.0.6
+      version: 29.0.6
       sourceRef:
         kind: HelmRepository
         name: truecharts
@@ -60,8 +60,6 @@ spec:
                 pathType: Prefix
     cnpg:
       main:
-        annotations:
-          cnpg.io/skipEmptyWalArchiveCheck: "enabled"
         cluster:
           singleNode: true
         backups:

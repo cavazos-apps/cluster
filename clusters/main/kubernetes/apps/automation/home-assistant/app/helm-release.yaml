@@ -9,7 +9,7 @@ spec:
   chart:
     spec:
       chart: home-assistant
-      version: 27.6.3
+      version: 28.0.5
       sourceRef:
         kind: HelmRepository
         name: truecharts
@@ -80,5 +80,4 @@ spec:
           credentials: backblaze
         mode: recovery
         recovery:
-          method: object_store
           credentials: backblaze

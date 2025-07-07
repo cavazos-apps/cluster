@@ -9,7 +9,7 @@ spec:
   chart:
     spec:
       chart: lldap
-      version: 7.6.1
+      version: 8.0.5
       sourceRef:
         kind: HelmRepository
         name: truecharts
@@ -101,8 +101,6 @@ spec:
               enabled: true
     cnpg:
       main:
-        annotations:
-          cnpg.io/skipEmptyWalArchiveCheck: "enabled"
         cluster:
           singleNode: true
         backups:
