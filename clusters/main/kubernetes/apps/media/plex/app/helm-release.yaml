@@ -29,6 +29,13 @@ spec:
   values:
     global:
       stopAll: false
+    resources:
+      limits:
+        cpu: 2000m
+        memory: 2Gi
+      requests:
+        cpu: 100m
+        memory: 200Mi
     credentials:
       backblaze:
         type: s3
@@ -47,13 +54,7 @@ spec:
                 PLEX_CLAIM: "${PLEX_CLAIM_TOKEN}"
               resources:
                 limits:
-                  limits:
-                    cpu: 2000m
-                    memory: 2Gi
-                    nvidia.com/gpu: 1
-                  requests:
-                    cpu: 100m
-                    memory: 200Mi
+                  nvidia.com/gpu: 1
     ingress:
       main:
         enabled: true
