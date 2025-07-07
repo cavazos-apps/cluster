@@ -24,3 +24,10 @@ spec:
   values:
     speaker:
       ignoreExcludeLB: true
+    resources:
+      requests:
+        cpu: 25m
+        memory: 64Mi
+      limits:
+        cpu: 250m
+        memory: 625Mi
