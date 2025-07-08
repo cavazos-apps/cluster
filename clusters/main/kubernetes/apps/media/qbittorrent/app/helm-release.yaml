@@ -66,6 +66,9 @@ spec:
         ingressClassName: internal
         hosts:
           - host: qbit.${DOMAIN_0}
+            paths:
+              - path: /
+                pathType: Prefix
         integrations:
           nginx:
             enabled: true
