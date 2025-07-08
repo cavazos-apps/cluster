@@ -99,10 +99,9 @@ spec:
         backups:
           enabled: true
           credentials: backblaze
-          revision: "2"
+          revision: "1"
         mode: recovery
         recovery:
-          revision: "1"
           credentials: backblaze
     vaultwarden:
       admin:
