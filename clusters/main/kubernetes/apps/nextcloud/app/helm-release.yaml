@@ -59,7 +59,7 @@ spec:
                 pathType: Prefix
     cnpg:
       main:
-        # mode: recovery
+        mode: recovery
         backups:
           enabled: true
           credentials: backblaze
