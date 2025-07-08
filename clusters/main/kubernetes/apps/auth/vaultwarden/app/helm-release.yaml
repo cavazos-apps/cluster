@@ -101,6 +101,7 @@ spec:
           credentials: backblaze
         mode: recovery
         recovery:
+          revision: "1"
           credentials: backblaze
     vaultwarden:
       admin:
