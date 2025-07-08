@@ -30,12 +30,6 @@ spec:
       requests:
         cpu: 10m
         memory: 50Mi
-    service:
-      main:
-        type: ClusterIP
-        ports:
-          main:
-            port: 80
     credentials:
       backblaze:
         type: s3
