@@ -87,6 +87,8 @@ spec:
             limits:
               truecharts.org/tun: 1
           env:
+            FIREWALL: "on"
+            FIREWALL_OUTBOUND_SUBNETS: 10.0.0.0/24,172.16.0.0/16,172.17.0.0/16
             VPN_TYPE: "wireguard"
             VPN_SERVICE_PROVIDER: "airvpn"
             WIREGUARD_PRESHARED_KEY: "${WIREGUARD_PRESHARED_KEY}"
