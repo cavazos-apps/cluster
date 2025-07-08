@@ -66,17 +66,13 @@ spec:
         ingressClassName: internal
         hosts:
           - host: qbit.${DOMAIN_0}
-            paths:
-              - path: /
-                pathType: Prefix
-        annotations:
-          nginx.ingress.kubernetes.io/auth-method: "GET"
-          nginx.ingress.kubernetes.io/auth-url: "http://authelia.authelia.svc.cluster.local:9091/api/verify"
-          nginx.ingress.kubernetes.io/auth-signin: "https://auth.${DOMAIN_0}?rm=$request_method"
-          nginx.ingress.kubernetes.io/auth-response-headers: "Remote-User,Remote-Name,Remote-Groups,Remote-Email"
         integrations:
-          traefik:
-            enabled: false
+          nginx:
+            enabled: true
+            auth:
+              type: "authelia"
+              internalHost: "authelia.authelia.svc.cluster.local:9091"
+              externalHost: "auth.${DOMAIN_0}"
           certManager:
             enabled: true
             certificateIssuer: domain-0-le-prod
@@ -94,8 +90,8 @@ spec:
             WIREGUARD_PRIVATE_KEY: "${WIREGUARD_PRIVATE_KEY}"
             WIREGUARD_ADDRESSES: "${WIREGUARD_ADDRESSES}"
             FIREWALL_VPN_INPUT_PORTS: "{{ .Values.service.torrent.ports.torrent.port }}"
-            VPN_PORT_FORWARDING_LISTENING_PORT: "{{ .Values.service.torrent.ports.torrent.port }}"
-            FIREWALL_INPUT_PORTS: '{{ printf "%v,%v,%v" .Values.service.main.ports.main.port .Values.service.gluetun.ports.control.port .Values.service.proxy.ports.gluetun.port}}'
+            # VPN_PORT_FORWARDING_LISTENING_PORT: "{{ .Values.service.torrent.ports.torrent.port }}"
+            # FIREWALL_INPUT_PORTS: '{{ printf "%v,%v,%v" .Values.service.main.ports.main.port .Values.service.gluetun.ports.control.port .Values.service.proxy.ports.gluetun.port}}'
             HTTPPROXY: "on"
             HTTPPROXY_LISTENING_ADDRESS: :8888
             SERVER_REGIONS: ${WIREGUARD_REGIONS}
