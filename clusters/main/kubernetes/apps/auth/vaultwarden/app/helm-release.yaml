@@ -102,7 +102,7 @@ spec:
           revision: "2"
         mode: recovery
         recovery:
-          revision: "1"
+          revision: "0"
           credentials: backblaze
     vaultwarden:
       admin:
