@@ -91,7 +91,6 @@ spec:
       main:
         cluster:
           singleNode: true
-          skipEmptyWalArchiveCheck: true
           resources:
             requests:
               cpu: 50m
@@ -104,7 +103,6 @@ spec:
           credentials: backblaze
         mode: recovery
         recovery:
-          revision: "1"
           credentials: backblaze
     vaultwarden:
       admin:
