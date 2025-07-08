@@ -94,10 +94,10 @@ spec:
     addons:
       gluetun:
         enabled: true
-        killSwitch: true
-        excludedNetworks_IPv4:
-          - "192.168.0.0/16"
         container:
+          resources:
+            limits:
+              truecharts.org/tun: 1
           env:
             VPN_TYPE: "wireguard"
             VPN_SERVICE_PROVIDER: "airvpn"
