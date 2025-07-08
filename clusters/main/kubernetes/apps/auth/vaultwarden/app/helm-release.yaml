@@ -93,6 +93,7 @@ spec:
       main:
         cluster:
           singleNode: true
+          skipEmptyWalArchiveCheck: true
           resources:
             requests:
               cpu: 50m
