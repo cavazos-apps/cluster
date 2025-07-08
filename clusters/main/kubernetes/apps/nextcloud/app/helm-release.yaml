@@ -29,11 +29,8 @@ spec:
       stopAll: false
     resources:
       requests:
-        cpu: 50m
-        memory: 125Mi
-      limits:
-        cpu: 500m
-        memory: 1250Mi
+        cpu: 10m
+        memory: 50Mi
     credentials:
       backblaze:
         type: s3
@@ -60,14 +57,6 @@ spec:
     cnpg:
       main:
         mode: recovery
-        cluster:
-          resources:
-            requests:
-              cpu: 50m
-              memory: 512Mi
-            limits:
-              cpu: 500m
-              memory: 1500Mi
         backups:
           enabled: true
           credentials: backblaze

@@ -32,11 +32,8 @@ spec:
       stopAll: false
     resources:
       requests:
-        cpu: 80m
-        memory: 375Mi
-      limits:
-        cpu: 500m
-        memory: 1250Mi
+        cpu: 10m
+        memory: 50Mi
     ingress:
       main:
         enabled: true

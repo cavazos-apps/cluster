@@ -29,6 +29,10 @@ spec:
         enabled: false
     global:
       stopAll: false
+    resources:
+      requests:
+        cpu: 10m
+        memory: 50Mi
     credentials:
       backblaze:
         type: s3

@@ -28,11 +28,8 @@ spec:
       stopAll: false
     resources:
       requests:
-        cpu: 50m
-        memory: 100Mi
-      limits:
-        cpu: 250m
-        memory: 300Mi
+        cpu: 10m
+        memory: 50Mi
     service:
       main:
         type: ClusterIP

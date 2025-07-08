@@ -33,10 +33,7 @@ spec:
     resources:
       requests:
         cpu: 10m
-        memory: 64Mi
-      limits:
-        cpu: 50m
-        memory: 160Mi
+        memory: 50Mi
     image:
       repository: ghcr.io/wez/govee2mqtt
       pullPolicy: IfNotPresent
