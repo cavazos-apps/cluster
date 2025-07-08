@@ -60,6 +60,14 @@ spec:
     cnpg:
       main:
         mode: recovery
+        cluster:
+          resources:
+            requests:
+              cpu: 50m
+              memory: 512Mi
+            limits:
+              cpu: 500m
+              memory: 1500Mi
         backups:
           enabled: true
           credentials: backblaze
