@@ -45,7 +45,7 @@ spec:
     image:
       repository: tmmrtn/mousehole
       pullPolicy: IfNotPresent
-      tag: 0.1.10
+      tag: 0.1.11
     securityContext:
       container:
         readOnlyRootFilesystem: false
