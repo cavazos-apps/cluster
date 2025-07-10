@@ -89,7 +89,6 @@ spec:
       admin:
         enabled: true
         token: ${VAULTWARDEN_ADMIN_TOKEN}
-      allowSignups: false
       log:
         level: info
       push:
