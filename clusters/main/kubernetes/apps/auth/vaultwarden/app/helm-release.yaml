@@ -86,6 +86,7 @@ spec:
       requireEmail: true
       allowInvitation: true
       showPasswordHint: true
+      orgCreationUsers: none
       admin:
         enabled: false
         token: ${VAULTWARDEN_ADMIN_TOKEN}
