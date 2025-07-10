@@ -9,7 +9,7 @@ spec:
   chart:
     spec:
       chart: app-template
-      version: 15.1.7
+      version: 15.1.9
       sourceRef:
         kind: HelmRepository
         name: truecharts
@@ -32,11 +32,8 @@ spec:
       stopAll: false
     resources:
       requests:
-        cpu: 150m
-        memory: 375Mi
-      limits:
-        cpu: 500m
-        memory: 1250Mi
+        cpu: 10m
+        memory: 50Mi
     credentials:
       backblaze:
         type: s3
@@ -48,7 +45,7 @@ spec:
     image:
       repository: tmmrtn/mousehole
       pullPolicy: IfNotPresent
-      tag: 0.1.10
+      tag: 0.1.11
     securityContext:
       container:
         readOnlyRootFilesystem: false
@@ -69,14 +66,13 @@ spec:
             paths:
               - path: /
                 pathType: Prefix
-        annotations:
-          nginx.ingress.kubernetes.io/auth-method: "GET"
-          nginx.ingress.kubernetes.io/auth-url: "http://authelia.authelia.svc.cluster.local:9091/api/verify"
-          nginx.ingress.kubernetes.io/auth-signin: "https://auth.${DOMAIN_0}?rm=$request_method"
-          nginx.ingress.kubernetes.io/auth-response-headers: "Remote-User,Remote-Name,Remote-Groups,Remote-Email"
         integrations:
-          traefik:
-            enabled: false
+          nginx:
+            enabled: true
+            auth:
+              type: "authelia"
+              internalHost: "authelia.authelia.svc.cluster.local:9091"
+              externalHost: "auth.${DOMAIN_0}"
           certManager:
             enabled: true
             certificateIssuer: domain-0-le-prod

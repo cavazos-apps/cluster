@@ -24,13 +24,6 @@ spec:
     remediation:
       retries: 3
   values:
-    resources:
-      requests:
-        cpu: 10m
-        memory: 32Mi
-      limits:
-        cpu: 50m
-        memory: 80Mi
     runtimeClassName: nvidia
     config:
       map:

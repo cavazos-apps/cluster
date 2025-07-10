@@ -9,7 +9,7 @@ spec:
   chart:
     spec:
       chart: app-template
-      version: 15.1.7
+      version: 15.1.9
       sourceRef:
         kind: HelmRepository
         name: truecharts
@@ -32,11 +32,8 @@ spec:
       stopAll: false
     resources:
       requests:
-        cpu: 50m
-        memory: 256Mi
-      limits:
-        cpu: 500m
-        memory: 1Gi
+        cpu: 10m
+        memory: 50Mi
     image:
       repository: cavazosapps/ynab-sync
       pullPolicy: IfNotPresent

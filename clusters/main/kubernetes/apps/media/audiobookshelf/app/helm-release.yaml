@@ -8,7 +8,7 @@ spec:
   chart:
     spec:
       chart: audiobookshelf
-      version: 12.0.7
+      version: 12.0.8
       sourceRef:
         kind: HelmRepository
         name: truecharts
@@ -31,11 +31,8 @@ spec:
       stopAll: false
     resources:
       requests:
-        cpu: 50m
-        memory: 128Mi
-      limits:
-        cpu: 200m
-        memory: 512Mi
+        cpu: 10m
+        memory: 50Mi
     credentials:
       backblaze:
         type: s3
@@ -49,8 +46,6 @@ spec:
         enabled: true
         ingressClassName: internal
         integrations:
-          traefik:
-            enabled: false
           certManager:
             enabled: true
             certificateIssuer: domain-0-le-prod

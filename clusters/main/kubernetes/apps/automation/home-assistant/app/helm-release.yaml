@@ -9,7 +9,7 @@ spec:
   chart:
     spec:
       chart: home-assistant
-      version: 28.0.7
+      version: 28.0.8
       sourceRef:
         kind: HelmRepository
         name: truecharts
@@ -32,11 +32,8 @@ spec:
       stopAll: false
     resources:
       requests:
-        cpu: 100m
-        memory: 250Mi
-      limits:
-        cpu: 500m
-        memory: 1250Mi
+        cpu: 10m
+        memory: 50Mi
     credentials:
       backblaze:
         type: s3
@@ -63,8 +60,6 @@ spec:
               - path: /
                 pathType: Prefix
         integrations:
-          traefik:
-            enabled: false
           certManager:
             enabled: true
             certificateIssuer: domain-0-le-prod

@@ -8,7 +8,7 @@ spec:
   chart:
     spec:
       chart: searxng
-      version: 10.0.8
+      version: 10.0.9
       sourceRef:
         kind: HelmRepository
         name: truecharts
@@ -28,17 +28,8 @@ spec:
       stopAll: false
     resources:
       requests:
-        cpu: 50m
-        memory: 100Mi
-      limits:
-        cpu: 250m
-        memory: 300Mi
-    service:
-      main:
-        type: ClusterIP
-        ports:
-          main:
-            port: 80
+        cpu: 10m
+        memory: 50Mi
     credentials:
       backblaze:
         type: s3
@@ -50,10 +41,14 @@ spec:
     ingress:
       main:
         enabled: true
-        ingressClassName: external
+        ingressClassName: internal
         integrations:
-          traefik:
-            enabled: false
+          nginx:
+            enabled: true
+            auth:
+              type: "authelia"
+              internalHost: "authelia.authelia.svc.cluster.local:9091"
+              externalHost: "auth.${DOMAIN_0}"
           certManager:
             enabled: true
             certificateIssuer: domain-0-le-prod

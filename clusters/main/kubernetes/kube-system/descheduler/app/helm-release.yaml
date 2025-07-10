@@ -29,11 +29,8 @@ spec:
   values:
     resources:
       requests:
-        cpu: 100m
-        memory: 250Mi
-      limits:
-        cpu: 750m
-        memory: 1875Mi
+        cpu: 10m
+        memory: 50Mi
     replicas: 2
     kind: Deployment
     deschedulerPolicyAPIVersion: descheduler/v1alpha2

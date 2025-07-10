@@ -9,7 +9,7 @@ spec:
   chart:
     spec:
       chart: mosquitto
-      version: 17.0.7
+      version: 17.0.8
       sourceRef:
         kind: HelmRepository
         name: truecharts
@@ -32,11 +32,8 @@ spec:
       stopAll: false
     resources:
       requests:
-        cpu: 80m
-        memory: 200Mi
-      limits:
-        cpu: 400m
-        memory: 500Mi
+        cpu: 10m
+        memory: 50Mi
     auth:
       enabled: true
     credentials:

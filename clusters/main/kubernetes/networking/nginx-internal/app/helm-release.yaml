@@ -30,13 +30,6 @@ spec:
     keepHistory: false
   values:
     controller:
-      resources:
-        requests:
-          cpu: 50m
-          memory: 125Mi
-        limits:
-          cpu: 500m
-          memory: 1250Mi
       replicaCount: 2
       service:
         externalTrafficPolicy: Local

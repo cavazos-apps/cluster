@@ -9,7 +9,7 @@ spec:
   chart:
     spec:
       chart: app-template
-      version: 15.1.7
+      version: 15.1.9
       sourceRef:
         kind: HelmRepository
         name: truecharts
@@ -33,10 +33,7 @@ spec:
     resources:
       requests:
         cpu: 10m
-        memory: 64Mi
-      limits:
-        cpu: 50m
-        memory: 160Mi
+        memory: 50Mi
     image:
       repository: ghcr.io/wez/govee2mqtt
       pullPolicy: IfNotPresent
