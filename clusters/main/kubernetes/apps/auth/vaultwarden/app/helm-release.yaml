@@ -87,7 +87,7 @@ spec:
       allowInvitation: true
       showPasswordHint: true
       admin:
-        enabled: true
+        enabled: false
         token: ${VAULTWARDEN_ADMIN_TOKEN}
       log:
         level: info
