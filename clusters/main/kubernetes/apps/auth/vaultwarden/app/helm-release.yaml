@@ -46,18 +46,11 @@ spec:
         enabled: true
         ingressClassName: external
         integrations:
-          nginx:
-            enabled: true
-            auth:
-              type: ""
           certManager:
             enabled: true
             certificateIssuer: domain-0-le-prod
         hosts:
           - host: vault.${DOMAIN_0}
-            paths:
-              - path: /
-                pathType: Prefix
       admin:
         enabled: true
         ingressClassName: internal
