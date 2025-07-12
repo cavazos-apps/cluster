@@ -8,7 +8,7 @@ spec:
   chart:
     spec:
       chart: vaultwarden
-      version: 29.0.7
+      version: 29.1.0
       sourceRef:
         kind: HelmRepository
         name: truecharts
@@ -51,30 +51,6 @@ spec:
             certificateIssuer: domain-0-le-prod
         hosts:
           - host: vault.${DOMAIN_0}
-            paths:
-              - path: /
-                pathType: Prefix
-      admin:
-        enabled: true
-        ingressClassName: internal
-        primary: false
-        targetSelector:
-          main: main
-        integrations:
-          nginx:
-            enabled: true
-            auth:
-              type: "authelia"
-              internalHost: "authelia.authelia.svc.cluster.local:9091"
-              externalHost: "auth.${DOMAIN_0}"
-          certManager:
-            enabled: true
-            certificateIssuer: domain-0-le-prod
-        hosts:
-          - host: vault.${DOMAIN_0}
-            paths:
-              - path: /admin
-                pathType: Prefix
     persistence:
       data:
         volsync:
@@ -102,11 +78,17 @@ spec:
         mode: recovery
         recovery:
           credentials: backblaze
+          
     vaultwarden:
-      admin:
-        enabled: true
-        token: ${VAULTWARDEN_ADMIN_TOKEN}
       allowSignups: false
+      verifySignup: true
+      requireEmail: true
+      allowInvitation: true
+      showPasswordHint: true
+      orgCreationUsers: none
+      admin:
+        enabled: false
+        token: ${VAULTWARDEN_ADMIN_TOKEN}
       log:
         level: info
       push:
