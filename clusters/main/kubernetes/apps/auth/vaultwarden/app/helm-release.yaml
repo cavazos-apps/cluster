@@ -99,7 +99,6 @@ spec:
         backups:
           enabled: true
           credentials: backblaze
-          revision: "1"
         mode: recovery
         recovery:
           credentials: backblaze
