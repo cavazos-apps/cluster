@@ -78,6 +78,7 @@ spec:
         mode: recovery
         recovery:
           credentials: backblaze
+          revision: "0"
           
     vaultwarden:
       allowSignups: false
