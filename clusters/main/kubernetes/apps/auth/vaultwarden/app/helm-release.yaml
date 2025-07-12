@@ -48,7 +48,7 @@ spec:
         integrations:
           certManager:
             enabled: true
-            certificateIssuer: domain-0-le-prod
+            certificateIssuer: domain-0-le-staging
         hosts:
           - host: vault.${DOMAIN_0}
     persistence:
