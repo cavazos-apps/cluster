@@ -38,28 +38,17 @@ spec:
       main:
         enabled: true
         ingressClassName: internal
+        annotations:
+          nginx.ingress.kubernetes.io/backend-protocol: "HTTPS"
         hosts:
-        - host: pve.${DOMAIN_0}
+          - host: pve.${DOMAIN_0}
         integrations:
+          certManager:
+            certificateIssuer: domain-0-le-prod
+            enabled: true
           nginx:
             enabled: true
             auth:
               type: "authelia"
               internalHost: "authelia.authelia.svc.cluster.local:9091"
               externalHost: "auth.${DOMAIN_0}"
-          certManager:
-            certificateIssuer: domain-0-le-prod
-            enabled: true
-          # homepage:
-          #   enabled: false
-          #   name: "Proxmox VE"
-          #   description: "Virtualization platform for managing VMs and containers."
-          #   group: "Server"
-          #   icon: "proxmox.png"
-          #   widget:
-          #     type: "proxmox"
-          #     url: "https://${PVE_IP}:8006"
-          #     showStats: false
-          #     custom:
-          #       username: "${PVE_API_USER}"
-          #       password: "${PVE_API_KEY}"
