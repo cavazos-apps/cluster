@@ -24,9 +24,6 @@ spec:
     remediation:
       retries: 3
   values:
-    portal:
-      open:
-        enabled: false
     service:
       main:
         enabled: true
@@ -41,8 +38,10 @@ spec:
       main:
         enabled: true
         ingressClassName: internal
+        annotations:
+          nginx.ingress.kubernetes.io/backend-protocol: "HTTPS"
         hosts:
-        - host: truenas.${DOMAIN_0}
+          - host: truenas.${DOMAIN_0}
         integrations:
           certManager:
             certificateIssuer: domain-0-le-prod
