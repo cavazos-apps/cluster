@@ -43,9 +43,6 @@ spec:
         ingressClassName: internal
         hosts:
         - host: pve.${DOMAIN_0}
-          paths:
-          - path: /
-            pathType: Prefix
         integrations:
           nginx:
             enabled: true
@@ -56,16 +53,16 @@ spec:
           certManager:
             certificateIssuer: domain-0-le-prod
             enabled: true
-          homepage:
-            enabled: false
-            name: "Proxmox VE"
-            description: "Virtualization platform for managing VMs and containers."
-            group: "Server"
-            icon: "proxmox.png"
-            widget:
-              type: "proxmox"
-              url: "https://${PVE_IP}:8006"
-              showStats: false
-              custom:
-                username: "${PVE_API_USER}"
-                password: "${PVE_API_KEY}"
+          # homepage:
+          #   enabled: false
+          #   name: "Proxmox VE"
+          #   description: "Virtualization platform for managing VMs and containers."
+          #   group: "Server"
+          #   icon: "proxmox.png"
+          #   widget:
+          #     type: "proxmox"
+          #     url: "https://${PVE_IP}:8006"
+          #     showStats: false
+          #     custom:
+          #       username: "${PVE_API_USER}"
+          #       password: "${PVE_API_KEY}"
