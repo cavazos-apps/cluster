@@ -57,9 +57,6 @@ spec:
             certificateIssuer: domain-0-le-prod
         hosts:
           - host: calibre.${DOMAIN_0}
-            paths:
-              - path: /
-                pathType: Prefix
     persistence:
       config:
         volsync:
