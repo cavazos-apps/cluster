@@ -12,6 +12,6 @@ resources:
   - maintainerr/ks.yaml
   - autobrr/ks.yaml
   - tautulli/ks.yaml
-#  - calibre/ks.yaml
+  - calibre/ks.yaml
   - audiobookshelf/ks.yaml
   - lazylibrarian/ks.yaml
