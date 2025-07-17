@@ -51,6 +51,27 @@ spec:
             certificateIssuer: domain-0-le-prod
         hosts:
           - host: vault.${DOMAIN_0}
+      admin:
+        enabled: true
+        ingressClassName: external
+        primary: false
+        targetSelector:
+          main: main
+        integrations:
+          nginx:
+            enabled: true
+            auth:
+              type: "authelia"
+              internalHost: "authelia.authelia.svc.cluster.local:9091"
+              externalHost: "auth.${DOMAIN_0}"
+          certManager:
+            enabled: true
+            certificateIssuer: domain-0-le-prod
+        hosts:
+          - host: vault.${DOMAIN_0}
+            paths:
+              - path: /admin
+                pathType: Prefix
     persistence:
       data:
         volsync:
