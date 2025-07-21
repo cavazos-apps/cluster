@@ -46,7 +46,7 @@ spec:
       main:
         ports:
           main:
-            port: 8080
+            port: 10095
       torrent:
         ports:
           torrent:
