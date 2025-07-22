@@ -32,8 +32,8 @@ spec:
       stopAll: false
     resources:
       requests:
-        cpu: 10m
-        memory: 50Mi
+        cpu: 20m
+        memory: 100Mi
     credentials:
       backblaze:
         type: s3
@@ -46,7 +46,7 @@ spec:
       main:
         ports:
           main:
-            port: 8080
+            port: 10095
       torrent:
         ports:
           torrent:
