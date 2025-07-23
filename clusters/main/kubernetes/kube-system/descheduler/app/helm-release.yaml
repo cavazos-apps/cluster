@@ -27,10 +27,6 @@ spec:
   uninstall:
     keepHistory: false
   values:
-    resources:
-      requests:
-        cpu: 10m
-        memory: 50Mi
     replicas: 2
     kind: Deployment
     deschedulerPolicyAPIVersion: descheduler/v1alpha2
