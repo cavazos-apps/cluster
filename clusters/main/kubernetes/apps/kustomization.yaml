@@ -8,6 +8,6 @@ resources:
   - external
   - media
   - observability
-  # - frigate/ks.yaml
+  - frigate/ks.yaml
   - automation
-  # - nextcloud/ks.yaml
+  - nextcloud/ks.yaml
