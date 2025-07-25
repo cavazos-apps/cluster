@@ -58,7 +58,6 @@ spec:
         backups:
           enabled: true
           credentials: backblaze
-          revision: "1"
         recovery:
           credentials: backblaze
     persistence:
