@@ -7,12 +7,12 @@ resources:
   - radarr/ks.yaml
   - qbittorrent/ks.yaml
   - bazarr/ks.yaml
-  - overseerr/ks.yaml
+  # - overseerr/ks.yaml
   - unpackerr/ks.yaml
   - maintainerr/ks.yaml
   - autobrr/ks.yaml
   - tautulli/ks.yaml
-  - calibre/ks.yaml
-  - audiobookshelf/ks.yaml
-  - lazylibrarian/ks.yaml
+  # - calibre/ks.yaml
+  # - audiobookshelf/ks.yaml
+  # - lazylibrarian/ks.yaml
   - jellyseerr/ks.yaml
