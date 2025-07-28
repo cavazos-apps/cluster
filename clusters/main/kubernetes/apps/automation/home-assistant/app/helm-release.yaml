@@ -75,9 +75,6 @@ spec:
               enabled: true
     cnpg:
       main:
-        cluster:
-          singleNode: true
-          skipEmptyWalArchiveCheck: true
         backups:
           enabled: true
           credentials: backblaze
