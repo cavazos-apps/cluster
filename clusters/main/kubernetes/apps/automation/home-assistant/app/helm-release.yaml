@@ -75,9 +75,11 @@ spec:
               enabled: true
     cnpg:
       main:
+        mode: recovery
+        cluster:
+          singleNode: true
         backups:
           enabled: true
           credentials: backblaze
-        mode: recovery
         recovery:
           credentials: backblaze
