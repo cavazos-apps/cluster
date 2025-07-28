@@ -52,7 +52,7 @@ spec:
       trusted_proxies: ["172.16.0.0/16"]
     ingress:
       main:
-        enabled: true
+        enabled: false
         ingressClassName: internal 
         hosts:
           - host: ha.${DOMAIN_0}
