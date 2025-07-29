@@ -28,6 +28,10 @@ spec:
   uninstall:
     keepHistory: false
   values:
+    service:
+      main:
+        type: ExternalIP
+        externalIP: ${FRIGATE_IP}
     global:
       stopAll: false
     resources:
