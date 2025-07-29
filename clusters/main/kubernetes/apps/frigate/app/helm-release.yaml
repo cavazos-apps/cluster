@@ -37,7 +37,7 @@ spec:
             enabled: true
             port: 10500
             protocol: http
-        type: ExternalIP
+        type: LoadBalancer
     global:
       stopAll: false
     resources:
