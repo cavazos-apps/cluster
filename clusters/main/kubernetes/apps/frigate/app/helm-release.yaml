@@ -36,7 +36,7 @@ spec:
           main:
             enabled: true
             port: 10500
-            protocol: https
+            protocol: http
         type: ExternalIP
     global:
       stopAll: false
