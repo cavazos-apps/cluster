@@ -30,8 +30,14 @@ spec:
   values:
     service:
       main:
-        type: ExternalIP
+        enabled: true
         externalIP: ${FRIGATE_IP}
+        ports:
+          main:
+            enabled: true
+            port: 10500
+            protocol: https
+        type: ExternalIP
     global:
       stopAll: false
     resources:
