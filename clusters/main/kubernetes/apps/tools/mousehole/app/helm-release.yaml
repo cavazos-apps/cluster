@@ -79,17 +79,19 @@ spec:
     addons:
       gluetun:
         enabled: true
-        killSwitch: true
-        excludedNetworks_IPv4:
-          - "192.168.0.0/16"
         container:
+          resources:
+            limits:
+              truecharts.org/tun: 1
           env:
+            FIREWALL: "on"
+            FIREWALL_OUTBOUND_SUBNETS: 10.0.0.0/24,172.16.0.0/16,172.17.0.0/16
             VPN_TYPE: "wireguard"
             VPN_SERVICE_PROVIDER: "airvpn"
             WIREGUARD_PRESHARED_KEY: "${WIREGUARD_PRESHARED_KEY}"
             WIREGUARD_PRIVATE_KEY: "${WIREGUARD_PRIVATE_KEY}"
             WIREGUARD_ADDRESSES: "${WIREGUARD_ADDRESSES}"
-            SERVER_REGIONS: ${WIREGUARD_REGIONS}
+            SERVER_CITIES: ${WIREGUARD_CITIES}
     persistence:
       data:
         enabled: true
