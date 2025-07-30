@@ -10,4 +10,4 @@ resources:
   - observability
   - frigate/ks.yaml
   # - automation
-  # - nextcloud/ks.yaml
+  - nextcloud/ks.yaml
