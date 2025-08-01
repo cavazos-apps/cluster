@@ -93,7 +93,7 @@ spec:
             data:
               update-mam.sh: |
                 #!/bin/sh
-                curl -c /path/docker/persists/mam.cookies -b 'mam_id=${MAM_SESSION}' https://t.myanonamouse.net/json/dynamicSeedbox.php
+                curl -c /path/docker/persists/mam.cookies -b 'mam_id="${MAM_SESSION}"' https://t.myanonamouse.net/json/dynamicSeedbox.php
         container:
           resources:
             limits:
