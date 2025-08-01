@@ -112,6 +112,7 @@ spec:
             HTTPPROXY: "on"
             HTTPPROXY_LISTENING_ADDRESS: :8888
             SERVER_CITIES: ${WIREGUARD_CITIES}
+            MAM_SESSION: "${MAM_SESSION}"
     persistence:
       config:
         volsync:
