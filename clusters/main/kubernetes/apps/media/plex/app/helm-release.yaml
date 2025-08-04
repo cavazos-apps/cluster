@@ -33,6 +33,16 @@ spec:
       requests:
         cpu: 250m
         memory: 625Mi
+    service:
+      main:
+        enabled: true
+        externalIP: ${PLEX_IP}
+        ports:
+          main:
+            enabled: true
+            port: 32400
+            protocol: https
+        type: LoadBalancer
     credentials:
       backblaze:
         type: s3
