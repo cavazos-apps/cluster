@@ -59,8 +59,8 @@ spec:
         keep-alive-requests: 10000
         keep-alive: 120
         proxy-body-size: 0
-        proxy-busy-buffers-size: 16k
-        proxy-buffer-size: 32k
+        proxy-busy-buffers-size: 32k
+        proxy-buffer-size: 16k
         ssl-protocols: TLSv1.3 TLSv1.2
         use-forwarded-headers: "true"
       metrics:
