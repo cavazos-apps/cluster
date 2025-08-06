@@ -14,3 +14,5 @@ resources:
   - tautulli/ks.yaml
   # - audiobookshelf/ks.yaml
   - jellyseerr/ks.yaml
+  - calibre/ks.yaml
+  - lazylibrarian/ks.yaml
