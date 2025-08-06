@@ -3,5 +3,4 @@ kind: Kustomization
 resources:
 #  - renovate/ks.yaml
   - searxng/ks.yaml
-  - ynab-sync/ks.yaml
-  # - mousehole/ks.yaml  - sqlitebrowser
+  # - ynab-sync/ks.yaml
