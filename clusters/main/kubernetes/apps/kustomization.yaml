@@ -9,5 +9,4 @@ resources:
   - media
   - observability
   - frigate/ks.yaml
-  # - automation
   - nextcloud/ks.yaml
