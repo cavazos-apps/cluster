@@ -38,6 +38,15 @@ spec:
             port: 10500
             protocol: http
         type: LoadBalancer
+      rtsp:
+        enabled: true
+        externalIP: ${FRIGATE_IP}
+        ports:
+          main:
+            enabled: true
+            port: 8554
+            protocol: http
+        type: LoadBalancer
     global:
       stopAll: false
     resources:
