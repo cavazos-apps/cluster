@@ -8,5 +8,5 @@ resources:
   - external
   - media
   - observability
-  # - frigate/ks.yaml
+  - frigate/ks.yaml
   # - nextcloud/ks.yaml
