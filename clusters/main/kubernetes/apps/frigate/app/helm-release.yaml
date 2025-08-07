@@ -38,34 +38,15 @@ spec:
             port: 10500
             protocol: http
         type: LoadBalancer
-      rtmp:
-        enabled: true
-        ports:
-          rtmp:
-            enabled: true
-            port: 1935
-            targetPort: 1935
       rtsp:
         enabled: true
         externalIP: ${FRIGATE_IP}
         ports:
-          main:
+          rtsp:
             enabled: true
             port: 8554
             protocol: http
         type: LoadBalancer
-      webrtc:
-        enabled: true
-        ports:
-          webrtc-tcp:
-            enabled: true
-            port: 8555
-            targetPort: 8555
-          webrtc-udp:
-            enabled: true
-            port: 8555
-            protocol: udp
-            targetPort: 8555
     global:
       stopAll: false
     resources:
