@@ -10,4 +10,3 @@ resources:
   - observability
   - frigate/ks.yaml
   - nextcloud/ks.yaml
-  - qbittorrent/ks.yaml
