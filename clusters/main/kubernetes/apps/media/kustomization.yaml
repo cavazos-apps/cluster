@@ -11,6 +11,6 @@ resources:
   # - unpackerr/ks.yaml
   # - maintainerr/ks.yaml
   # - autobrr/ks.yaml
-  # - tautulli/ks.yaml
+  - tautulli/ks.yaml
   # - audiobookshelf/ks.yaml
   - jellyseerr/ks.yaml
