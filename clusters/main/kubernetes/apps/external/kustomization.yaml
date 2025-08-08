@@ -5,3 +5,4 @@ resources:
   - truenas/ks.yaml
   - pbs/ks.yaml
   - media
+  - router/ks.yaml
