@@ -6,7 +6,7 @@ resources:
   # - jellyseerr/ks.yaml
   - maintainerr/ks.yaml
   # - plex/ks.yaml
-  - prowlarr/ks.yaml
+  # - prowlarr/ks.yaml
   - qbittorrent/ks.yaml
   - radarr/ks.yaml
   # - sonarr/ks.yaml
