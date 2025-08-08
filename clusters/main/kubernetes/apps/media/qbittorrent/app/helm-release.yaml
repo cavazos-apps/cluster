@@ -66,10 +66,10 @@ spec:
             targetPort: 8888
     ingress:
       main:
-        enabled: false
+        enabled: true
         ingressClassName: internal
         hosts:
-          - host: qbit.${DOMAIN_0}
+          - host: qbittorrent.${DOMAIN_0}
             paths:
               - path: /
                 pathType: Prefix
@@ -86,17 +86,6 @@ spec:
     addons:
       gluetun:
         enabled: true
-        secret:
-          scripts:
-            basePath: /gluetun/scripts
-            defaultMode: "0777"
-            data:
-              update-mam.sh: |
-                #!/bin/sh
-                apk add curl
-                curl -c /path/docker/persists/mam.cookies \
-                -b "mam_id=$MAM_SESSION" \
-                https://t.myanonamouse.net/json/dynamicSeedbox.php
         container:
           resources:
             limits:
@@ -115,7 +104,6 @@ spec:
             HTTPPROXY: "on"
             HTTPPROXY_LISTENING_ADDRESS: :8888
             SERVER_CITIES: ${WIREGUARD_CITIES}
-            MAM_SESSION: "${MAM_SESSION}"
     persistence:
       config:
         volsync:

@@ -141,6 +141,7 @@ spec:
             subject:
               - "group:vaultwarden"
       session:
+        remember_me: "3d"
         cookies:
           - domain: "${DOMAIN_0}"
             authelia_url: "https://auth.${DOMAIN_0}"
