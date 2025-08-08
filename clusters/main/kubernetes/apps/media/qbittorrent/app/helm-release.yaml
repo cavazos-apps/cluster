@@ -66,7 +66,7 @@ spec:
             targetPort: 8888
     ingress:
       main:
-        enabled: false
+        enabled: true
         ingressClassName: internal
         hosts:
           - host: qbittorrent.${DOMAIN_0}
