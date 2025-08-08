@@ -4,4 +4,5 @@ resources:
   - pve/ks.yaml
   - truenas/ks.yaml
   - pbs/ks.yaml
+  - router/ks.yaml
   - media
