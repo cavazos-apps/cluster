@@ -12,4 +12,5 @@ resources:
   - maintainerr/ks.yaml
   - tautulli/ks.yaml
   # - audiobookshelf/ks.yaml
-  - jellyseerr/ks.yaml
+  - jellyseerr/ks.yaml  - recyclarr
+  - recyclarr/ks.yaml
