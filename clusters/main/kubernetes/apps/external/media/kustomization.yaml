@@ -4,3 +4,4 @@ resources:
   - autobrr/ks.yaml
   - qbittorrent/ks.yaml
   - mousehole/ks.yaml
+  - plex/ks.yaml
