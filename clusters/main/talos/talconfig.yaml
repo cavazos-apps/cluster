@@ -32,10 +32,10 @@ nodes:
                     - siderolabs/iscsi-tools
                     - siderolabs/qemu-guest-agent
                     - siderolabs/util-linux-tools
-                    - siderolabs/nonfree-kmod-nvidia-lts
-                    - siderolabs/nvidia-container-toolkit-lts       
-      patches:
-        - "@./patches/nvidia.yaml"
+      #               - siderolabs/nonfree-kmod-nvidia-lts
+      #               - siderolabs/nvidia-container-toolkit-lts       
+      # patches:
+      #   - "@./patches/nvidia.yaml"
       nameservers:
         - 1.1.1.1
         - 8.8.8.8
