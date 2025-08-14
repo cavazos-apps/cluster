@@ -44,15 +44,14 @@ spec:
       main:
         enabled: true
         ingressClassName: external
-        integrations:
-          certManager:
-            enabled: true
-            certificateIssuer: domain-0-le-prod
         hosts:
           - host: auth.${DOMAIN_0}
-            paths:
-              - path: /
-                pathType: Prefix
+        integrations:
+          nginx:
+            enabled: true
+          certManager:
+            certificateIssuer: domain-0-le-prod
+            enabled: true
     cnpg:
       main:
         cluster:
