@@ -101,6 +101,8 @@ spec:
               envList:
               - name: PLUS_API_KEY
                 value: ${FRIGATE_PLUS_KEY}
+              - name: TZ
+                value: America/New_York
               # resources:
               #   limits:
               #     nvidia.com/gpu: 1
