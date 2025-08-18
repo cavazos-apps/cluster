@@ -18,11 +18,8 @@ data:
         oidc:
           hmac_secret: {{ secret "/config/secret/hmac_secret"}}
           jwks:
-            - key_id: "main"
-              use: "sig"
-              algorithm: "RS256"
-              key: |-
-                {{ secret "/config/secret/jwks_key.pem" | mindent 10 "|" msquote }}
+            - key: |
+              {{ secret "/config/secret/jwks_key.pem" | mindent 10 "|" | msquote }}
           authorization_policies:
             admin:
               default_policy: 'deny'
