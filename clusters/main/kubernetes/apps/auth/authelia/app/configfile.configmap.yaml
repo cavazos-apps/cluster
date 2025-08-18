@@ -1,0 +1,90 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: authelia-configfile
+  namespace: authelia
+data:
+  configuration.yaml: |
+      session:
+        remember_me: "3d"
+        cookies:
+          - domain: ${DOMAIN_0}
+            authelia_url: "https://auth.${DOMAIN_0}"
+            default_redirection_url: "https://home.${DOMAIN_0}"
+      regulation:
+        find_time: 10m
+        ban_time: 12h
+      identity_providers:
+        oidc:
+          hmac_secret: {{ secret "/config/secret/hmac_secret"}}
+          jwks:
+            - key_id: "main"
+              use: "sig"
+              algorithm: "RS256"
+              key: |-
+                {{ secret "/config/secret/jwks_key.pem" | mindent 10 "|" msquote }}
+          authorization_policies:
+            admin:
+              default_policy: 'deny'
+              rules:
+                - policy: 'one_factor'
+                  subject: 'group:lldap_admin'
+            nextcloud:
+              default_policy: 'deny'
+              rules:
+                - policy: 'one_factor'
+                  subject: 'group:lldap_admin'
+                - policy: 'two_factor'
+                  subject: 'group:nextcloud'
+          clients:
+            - client_id: "nextcloud"
+              client_name: "Nextcloud"
+              public: true
+              authorization_policy: 'nextcloud'
+              consent_mode: 'implicit'
+              enforce_pkce: false
+              pkce_challenge_method: ''
+              redirect_uris:
+                - 'https://nextcloud.${DOMAIN_0}'
+              client_secret: {{ secret "/config/secret/clients_nextcloud_client_secret" }}
+              public: false
+              redirect_uris:
+                - "https://nextcloud.${DOMAIN_0}/index.php/apps/oidc_login/oidc"
+              grant_types: ["implicit"]
+              response_types: ["id_token"]
+              scopes: ["openid", "profile", "email", "groups"]
+              token_endpoint_auth_method: "none"
+              userinfo_signed_response_alg: 'none'
+              access_token_signed_response_alg: 'none'
+      access_control:
+        default_policy: "deny"
+        rules:
+          - domain: "*.${DOMAIN_0}"
+            policy: "bypass"
+            resources:
+              - "^/api([/?].*)?$"
+              - "^/identity.*$"
+              - "^/triggers.*$"
+              - "^/meshagents.*$"
+              - "^/meshsettings.*$"
+              - "^/agent.*$"
+              - "^/control.*$"
+              - "^/meshrelay.*$"
+              - "^/wl.*$"
+          - domain:
+              - "${DOMAIN_0}"
+              - "*.${DOMAIN_0}"
+            policy: two_factor
+            subject:
+              - "group:lldap_admin"
+          - domain:
+              - "nextcloud.${DOMAIN_0}"
+            policy: two_factor
+            subject:
+              - "group:nextcloud"
+          - domain:
+              - "vault.${DOMAIN_0}"
+            policy: two_factor
+            subject:
+              - "group:vaultwarden"
+
