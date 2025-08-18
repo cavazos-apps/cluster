@@ -34,12 +34,25 @@ data:
             use: "sig"
             algorithm: "RS256"
             key: {{ secret "/config/secret/jwks_key.pem" | mindent 10 "|" | msquote }}
+        authorization_policies:
+          admin:
+            default_policy: 'deny'
+            rules:
+              - policy: 'one_factor'
+                subject: 'group:lldap_admin'
+          nextcloud:
+            default_policy: 'deny'
+            rules:
+              - policy: 'one_factor'
+                subject: 'group:lldap_admin'
+              - policy: 'one_factor'
+                subject: 'group:nextcloud'
         clients:
           - client_id: "nextcloud"
             client_name: "Nextcloud"
             public: false
             client_secret: {{ secret "/config/secret/clients_nextcloud_client_secret" }}
-            authorization_policy: default
+            authorization_policy: nextcloud
             consent_mode: implicit
             redirect_uris:
               - "https://nextcloud.${DOMAIN_0}/index.php/apps/oidc_login/oidc"
