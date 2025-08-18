@@ -57,7 +57,7 @@ data:
               userinfo_signed_response_alg: 'none'
               access_token_signed_response_alg: 'none'
       access_control:
-        default_policy: "deny"
+        default_policy: "one_factor"
         rules:
           - domain: "*.${DOMAIN_0}"
             policy: "bypass"
