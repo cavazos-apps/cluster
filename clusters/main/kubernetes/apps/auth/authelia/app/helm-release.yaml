@@ -81,6 +81,7 @@ spec:
               envFrom:
                 - secretRef:
                     name: authelia-oidc-jwks
+                    expandObjectName: false
               env:
                 AUTHELIA_SESSION_SECRET: ${AUTHELIA_SESSION_KEY}
                 AUTHELIA_IDENTITY_VALIDATION_RESET_PASSWORD_JWT_SECRET: ${AUTHELIA_JWT_KEY}
