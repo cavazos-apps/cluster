@@ -125,7 +125,7 @@ spec:
             - key_id: "main"
               use: "sig"
               algorithm: "RS256"
-              key: '{{ secret "/config/secrets/oidc/jwks/rsa.2048.key" | mindent 10 "|" | msquote }}'
+              key: '{{ secret "/config/secrets/oidc/jwks/rsa.4096.key" | mindent 10 "|" | msquote }}'
           enforce_pkce: public_clients_only
           lifespans:
             access_token: 1h
