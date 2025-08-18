@@ -57,8 +57,6 @@ spec:
             enabled: true
     cnpg:
       main:
-        cluster:
-          singleNode: true
         backups:
           enabled: true
           credentials: backblaze
@@ -78,7 +76,7 @@ spec:
       configfile:
         enabled: true
         type: configmap
-        objectName: authelia-configfile
+        objectName: authelia-configfile  
         expandObjectName: false
         mountPath: /configuration.yaml
         subPath: configuration.yaml
