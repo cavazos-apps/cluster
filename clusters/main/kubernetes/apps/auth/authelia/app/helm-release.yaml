@@ -63,6 +63,16 @@ spec:
         recovery:
           credentials: backblaze
     persistence:
+      jwks:
+        enabled: true
+        type: secret
+        objectName: authelia-oidc-jwks
+        expandObjectName: false
+        mountPath: /config/secrets/oidc/jwks
+        readOnly: true
+        items:
+          - key: rsa.4096.key
+            path: rsa.4096.key
       config:
         volsync:
           - name: config
@@ -115,14 +125,12 @@ spec:
             - key_id: "main"
               use: "sig"
               algorithm: "RS256"
-              key: ${AUTHELIA_OIDC_JWKS_KEY}
+              key: {{ secret "/config/secrets/oidc/jwks/rsa.4096.key" | mindent 10 "|" | msquote }}
           enforce_pkce: public_clients_only
-          discovery_signed_response_alg: none
           lifespans:
             access_token: 1h
             id_token: 1h
             authorize_code: 1m
-            refresh_token: 90m
           clients:
             - client_id: "nextcloud"
               client_secret: "${AUTHELIA_NEXTCLOUD_OIDC_CLIENT_SECRET}"
@@ -130,7 +138,7 @@ spec:
               authorization_policy: two_factor
               redirect_uris:
                 - "https://nextcloud.${DOMAIN_0}/index.php/apps/oidc_login/oidc"
-              grant_types: ["authorization_code", "refresh_token"]
+              grant_types: ["authorization_code"]
               response_types: ["code"]
               scopes: ["openid", "profile", "email", "groups"]
               token_endpoint_auth_method: "client_secret_post"
