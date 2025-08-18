@@ -63,16 +63,6 @@ spec:
         recovery:
           credentials: backblaze
     persistence:
-      jwks:
-        enabled: true
-        type: secret
-        objectName: authelia-oidc-jwks
-        expandObjectName: false
-        mountPath: /config/secrets/oidc/jwks
-        readOnly: true
-        items:
-          - key: rsa.2048.key
-            path: rsa.2048.key
       config:
         volsync:
           - name: config
@@ -88,6 +78,9 @@ spec:
         podSpec:
           containers:
             main:
+              envFrom:
+                - secretRef:
+                    name: authelia-oidc-jwks
               env:
                 AUTHELIA_SESSION_SECRET: ${AUTHELIA_SESSION_KEY}
                 AUTHELIA_IDENTITY_VALIDATION_RESET_PASSWORD_JWT_SECRET: ${AUTHELIA_JWT_KEY}
@@ -125,7 +118,8 @@ spec:
             - key_id: "main"
               use: "sig"
               algorithm: "RS256"
-              key: '{{ secret "/config/secrets/oidc/jwks/rsa.2048.key" | mindent 10 "|" | msquote }}'
+              key: |-
+                ${AUTHELIA_ODIC_JWKS_KEY}
           enforce_pkce: public_clients_only
           lifespans:
             access_token: 1h
