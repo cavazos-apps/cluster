@@ -18,7 +18,7 @@ data:
         - domain:
             - ${DOMAIN_0}
             - '*.${DOMAIN_0}'
-          policy: one_factor
+          policy: two_factor
           subject:
             - 'group:lldap_admin'
 
@@ -38,14 +38,14 @@ data:
           admin:
             default_policy: 'deny'
             rules:
-              - policy: 'one_factor'
+              - policy: 'two_factor'
                 subject: 'group:lldap_admin'
           nextcloud:
             default_policy: 'deny'
             rules:
-              - policy: 'one_factor'
+              - policy: 'two_factor'
                 subject: 'group:lldap_admin'
-              - policy: 'one_factor'
+              - policy: 'two_factor'
                 subject: 'group:nextcloud'
         clients:
           - client_id: "nextcloud"
