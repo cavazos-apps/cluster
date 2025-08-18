@@ -122,7 +122,6 @@ spec:
             access_token: 1h
             id_token: 1h
             authorize_code: 1m
-            refresh_token: 90m
           clients:
             - client_id: "nextcloud"
               client_secret: "${AUTHELIA_NEXTCLOUD_OIDC_CLIENT_SECRET}"
