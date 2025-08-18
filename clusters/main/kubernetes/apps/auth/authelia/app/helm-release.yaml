@@ -71,8 +71,8 @@ spec:
         mountPath: /config/secrets/oidc/jwks
         readOnly: true
         items:
-          - key: rsa.4096.key
-            path: rsa.4096.key
+          - key: rsa.2048.key
+            path: rsa.2048.key
       config:
         volsync:
           - name: config
