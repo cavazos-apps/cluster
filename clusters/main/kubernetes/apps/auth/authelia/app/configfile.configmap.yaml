@@ -25,9 +25,22 @@ data:
     regulation:
       find_time: 10m
       ban_time: 12h
+      
+    definitions:
+      user_attributes:
+        is_nextcloud_admin:
+          expression: '"lldap_admin" in groups'
 
     identity_providers:
       oidc:
+        claims_policies:
+          nextcloud_userinfo:
+            custom_claims:
+              is_nextcloud_admin: {}
+        scopes:
+          nextcloud_userinfo:
+            claims:
+              - 'is_nextcloud_admin'
         hmac_secret: {{ secret "/config/secret/hmac_secret" }}
         jwks:
           - key_id: "main"
@@ -55,13 +68,15 @@ data:
             authorization_policy: nextcloud
             require_pkce: true
             pkce_challenge_method: 'S256'
+            claims_policy: 'nextcloud_userinfo'
             redirect_uris:
-              - 'https://nextcloud.${DOMAIN_0}/apps/user_oidc/code'
+              - 'https://nextcloud.${DOMAIN_0}/apps/oidc_login/oidc'
             scopes:
               - 'openid'
               - 'profile'
               - 'email'
               - 'groups'
+              - 'nextcloud_userinfo'
             response_types:
               - 'code'
             grant_types:
