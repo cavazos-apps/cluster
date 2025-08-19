@@ -48,15 +48,24 @@ data:
               - policy: 'one_factor'
                 subject: 'group:nextcloud'
         clients:
-          - client_id: "nextcloud"
-            client_name: "Nextcloud"
-            public: false
+          - client_id: 'nextcloud'
+            client_name: 'NextCloud'
             client_secret: {{ secret "/config/secret/clients_nextcloud_client_secret" }}
+            public: false
             authorization_policy: nextcloud
-            consent_mode: implicit
+            require_pkce: true
+            pkce_challenge_method: 'S256'
             redirect_uris:
-              - "https://nextcloud.${DOMAIN_0}/index.php/apps/oidc_login/oidc"
-            grant_types: ["authorization_code"]
-            response_types: ["code"]
-            scopes: ["openid", "profile", "email", "groups"]
-            token_endpoint_auth_method: "client_secret_post"
+              - 'https://nextcloud.${DOMAIN_0}.com/apps/user_oidc/code'
+            scopes:
+              - 'openid'
+              - 'profile'
+              - 'email'
+              - 'groups'
+            response_types:
+              - 'code'
+            grant_types:
+              - 'authorization_code'
+            access_token_signed_response_alg: 'none'
+            userinfo_signed_response_alg: 'none'
+            token_endpoint_auth_method: 'client_secret_post'
