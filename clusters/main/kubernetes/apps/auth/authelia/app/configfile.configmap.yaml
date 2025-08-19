@@ -56,7 +56,7 @@ data:
             require_pkce: true
             pkce_challenge_method: 'S256'
             redirect_uris:
-              - 'https://nextcloud.${DOMAIN_0}.com/apps/user_oidc/code'
+              - 'https://nextcloud.${DOMAIN_0}.com/index.php/apps/user_oidc/code'
             scopes:
               - 'openid'
               - 'profile'
