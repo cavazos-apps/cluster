@@ -83,3 +83,25 @@ data:
             userinfo_signed_response_alg: 'none'
             token_endpoint_auth_method: 'client_secret_post'
             pre_configured_consent_duration: '90d'
+          - client_id: 'immich'
+            client_name: 'immich'
+            client_secret: {{ secret "/config/secret/clients_immich_client_secret" }}
+            public: false
+            authorization_policy: 'two_factor'
+            require_pkce: false
+            pkce_challenge_method: ''
+            redirect_uris:
+              - 'https://immich.${DOMAIN_0}.com/auth/login'
+              - 'https://immich.${DOMAIN_0}.com/user-settings'
+              - 'app.immich:///oauth-callback'
+            scopes:
+              - 'openid'
+              - 'profile'
+              - 'email'
+            response_types:
+              - 'code'
+            grant_types:
+              - 'authorization_code'
+            access_token_signed_response_alg: 'none'
+            userinfo_signed_response_alg: 'none'
+            token_endpoint_auth_method: 'client_secret_post'
