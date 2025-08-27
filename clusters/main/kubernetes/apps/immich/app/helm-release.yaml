@@ -83,6 +83,7 @@ spec:
         path: ${IMMICH_NFS}/video
       imports:
         enabled: true
+        type: nfs
         path: ${IMMICH_NFS}/import
         mountPath: /mnt/imports
         server: ${TRUENAS_IP}
