@@ -81,6 +81,11 @@ spec:
         type: nfs
         server: ${TRUENAS_IP}
         path: ${IMMICH_NFS}/video
+      imports:
+        enabled: true
+        path: ${IMMICH_NFS}/imports
+        mountPath: /usr/src/app/upload
+        server: ${TRUENAS_IP}
     # workload:
     #   main:
     #     podSpec:
