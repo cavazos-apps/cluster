@@ -87,6 +87,8 @@ spec:
         path: ${IMMICH_NFS}/import
         mountPath: /mnt/imports
         server: ${TRUENAS_IP}
+        targetSelectAll: true
+        readOnly: true
     # workload:
     #   main:
     #     podSpec:
