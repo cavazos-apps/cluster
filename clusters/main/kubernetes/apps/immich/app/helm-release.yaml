@@ -84,7 +84,7 @@ spec:
       imports:
         enabled: true
         path: ${IMMICH_NFS}/import
-        mountPath: /usr/src/app/upload/imports
+        mountPath: /mnt/imports
         server: ${TRUENAS_IP}
     # workload:
     #   main:
