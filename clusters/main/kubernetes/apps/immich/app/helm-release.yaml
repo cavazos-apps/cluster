@@ -1,0 +1,92 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: immich
+  namespace: immich
+spec:
+  interval: 5m
+  chart:
+    spec:
+      chart: immich
+      version: 19.22.10
+      sourceRef:
+        kind: HelmRepository
+        name: truecharts
+        namespace: flux-system
+      interval: 5m
+  install:
+    createNamespace: true
+    crds: CreateReplace
+    remediation:
+      retries: 3
+  upgrade:
+    crds: CreateReplace
+    remediation:
+      retries: 3
+  timeout: 20m
+  values:
+    global:
+      stopAll: false
+    credentials:
+      backblaze:
+        type: s3
+        url: "${BACKBLAZE_URL}"
+        bucket: "${BACKBLAZE_BUCKET}-immich"
+        accessKey: "${BACKBLAZE_ID}"
+        secretKey: "${BACKBLAZE_KEY}"
+        encrKey: "${BACKBLAZE_KEY}"
+    ingress:
+      main:
+        enabled: true
+        ingressClassName: internal
+        hosts:
+          - host: immich.${DOMAIN_0}
+        integrations:
+          nginx:
+            enabled: true
+          certManager:
+            certificateIssuer: domain-0-le-prod
+            enabled: true
+    cnpg:
+      main:
+        # mode: recovery
+        password: ${IMMICH_CNPG_PASSWORD}
+        backups:
+          enabled: true
+          credentials: backblaze
+        recovery:
+          credentials: backblaze
+    persistence:
+      library:
+        type: nfs
+        server: ${TRUENAS_IP}
+        path: ${IMMICH_NFS}/library
+      uploads:
+        type: nfs
+        server: ${TRUENAS_IP}
+        path: ${IMMICH_NFS}/uploads
+      backups:
+        type: nfs
+        server: ${TRUENAS_IP}
+        path: ${IMMICH_NFS}/backups
+      thumbs:
+        type: nfs
+        server: ${TRUENAS_IP}
+        path: ${IMMICH_NFS}/thumbs
+      profile:
+        type: nfs
+        server: ${TRUENAS_IP}
+        path: ${IMMICH_NFS}/profile
+      video:
+        type: nfs
+        server: ${TRUENAS_IP}
+        path: ${IMMICH_NFS}/video
+    workload:
+      main:
+        podSpec:
+          runtimeClassName: nvidia
+          containers:
+            main:
+              resources:
+                limits:
+                  nvidia.com/gpu: 1
