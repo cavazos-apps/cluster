@@ -91,8 +91,8 @@ data:
             require_pkce: false
             pkce_challenge_method: ''
             redirect_uris:
-              - 'https://immich.${DOMAIN_0}.com/auth/login'
-              - 'https://immich.${DOMAIN_0}.com/user-settings'
+              - 'https://immich.${DOMAIN_0}/auth/login'
+              - 'https://immich.${DOMAIN_0}/user-settings'
               - 'app.immich:///oauth-callback'
             scopes:
               - 'openid'
