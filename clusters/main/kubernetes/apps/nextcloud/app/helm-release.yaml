@@ -87,8 +87,6 @@ spec:
       general:
         accessIP: ${NGINX_EXTERNAL_IP}
         default_phone_region: US
-      notify_push:
-        enabled: false
       previews:
         providers:
           - BMP
