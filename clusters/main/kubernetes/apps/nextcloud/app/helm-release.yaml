@@ -45,11 +45,11 @@ spec:
           nginx:
             enabled: true
           certManager:
-            certificateIssuer: domain-0-le-staging
+            certificateIssuer: domain-0-le-prod
             enabled: true
     cnpg:
       main:
-        # mode: recovery
+        mode: recovery
         password: ${NEXTCLOUD_CNPG_PASSWORD}
         backups:
           enabled: true
