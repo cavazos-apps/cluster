@@ -45,11 +45,12 @@ spec:
           nginx:
             enabled: true
           certManager:
-            certificateIssuer: domain-0-le-prod
+            certificateIssuer: domain-0-le-staging
             enabled: true
     cnpg:
       main:
         # mode: recovery
+        password: ${NEXTCLOUD_CNPG_PASSWORD}
         backups:
           enabled: true
           credentials: backblaze
@@ -86,6 +87,8 @@ spec:
       general:
         accessIP: ${NGINX_EXTERNAL_IP}
         default_phone_region: US
+      notify_push:
+        enabled: false
       previews:
         providers:
           - BMP
