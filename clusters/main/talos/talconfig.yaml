@@ -19,38 +19,38 @@ clusterSvcNets:
 cniConfig:
     name: none
 patches:
-    - '@./patches/all.yaml'
+    - "@./patches/all.yaml"
 nodes:
     # We would adivce to always stick to a "k8s-something-1" style naming scheme
     - hostname: k8s-control-1
       ipAddress: ${MASTER1IP_IP}
       controlPlane: true
       schematic:
-        customization:
-            systemExtensions:
-                officialExtensions:
-                    - siderolabs/iscsi-tools
-                    - siderolabs/qemu-guest-agent
-                    - siderolabs/util-linux-tools
+          customization:
+              systemExtensions:
+                  officialExtensions:
+                      - siderolabs/iscsi-tools
+                      - siderolabs/qemu-guest-agent
+                      - siderolabs/util-linux-tools
       #               - siderolabs/nonfree-kmod-nvidia-lts
-      #               - siderolabs/nvidia-container-toolkit-lts       
+      #               - siderolabs/nvidia-container-toolkit-lts
       # patches:
       #   - "@./patches/nvidia.yaml"
       nameservers:
-        - 1.1.1.1
-        - 8.8.8.8
+          - 1.1.1.1
+          - 8.8.8.8
       installDiskSelector:
-        size: <= 1600GB
+          size: <= 1600GB
       networkInterfaces:
-        # suffix is the adapter mac adres.
-        - interface: eth0
-          addresses:
-            - ${MASTER1IP_CIDR}
-          routes:
-            - network: 0.0.0.0/0
-              gateway: ${GATEWAY}
-          vip:
-            ip: ${VIP}
+          # suffix is the adapter mac adres.
+          - interface: eth0
+            addresses:
+                - ${MASTER1IP_CIDR}
+            routes:
+                - network: 0.0.0.0/0
+                  gateway: ${GATEWAY}
+            vip:
+                ip: ${VIP}
     - hostname: k8s-worker-1
       ipAddress: 192.168.7.4
       controlPlane: false
@@ -66,13 +66,20 @@ nodes:
             routes:
                 - network: 0.0.0.0/0
                   gateway: ${GATEWAY}
+      schematic:
+          customization:
+              systemExtensions:
+                  officialExtensions:
+                      - siderolabs/iscsi-tools
+                      - siderolabs/qemu-guest-agent
+                      - siderolabs/util-linux-tools
 controlPlane:
     patches:
-        - '@./patches/controlplane.yaml'
+        - "@./patches/controlplane.yaml"
     kernelModules:
-     - name: nvme_tcp
-     - name: vfio_pci
-     - name: uio_pci_generic
+        - name: nvme_tcp
+        - name: vfio_pci
+        - name: uio_pci_generic
     schematic:
         customization:
             extraKernelArgs:
@@ -83,29 +90,29 @@ controlPlane:
                     - siderolabs/iscsi-tools
                     - siderolabs/qemu-guest-agent
     machineFiles:
-    - content: |
-        [plugins."io.containerd.cri.v1.images"]
-          discard_unpacked_layers = false
-      permissions: 0
-      path: /etc/cri/conf.d/20-customization.part
-      op: create
-    - content: |
-        [ NFSMount_Global_Options ]
-        nfsvers=4.2
-        hard=True
-        nconnect=16
-        noatime=True
-      permissions: 420
-      path: /etc/nfsmount.conf
-      op: overwrite
+        - content: |
+              [plugins."io.containerd.cri.v1.images"]
+                discard_unpacked_layers = false
+          permissions: 0
+          path: /etc/cri/conf.d/20-customization.part
+          op: create
+        - content: |
+              [ NFSMount_Global_Options ]
+              nfsvers=4.2
+              hard=True
+              nconnect=16
+              noatime=True
+          permissions: 420
+          path: /etc/nfsmount.conf
+          op: overwrite
 
 worker:
     patches:
-        - '@./patches/worker.yaml'
+        - "@./patches/worker.yaml"
     kernelModules:
-     - name: nvme_tcp
-     - name: vfio_pci
-     - name: uio_pci_generic
+        - name: nvme_tcp
+        - name: vfio_pci
+        - name: uio_pci_generic
     schematic:
         customization:
             systemExtensions:
@@ -114,18 +121,18 @@ worker:
                     - siderolabs/iscsi-tools
                     - siderolabs/qemu-guest-agent
     machineFiles:
-    - content: |
-        [plugins."io.containerd.cri.v1.images"]
-          discard_unpacked_layers = false
-      permissions: 0
-      path: /etc/cri/conf.d/20-customization.part
-      op: create
-    - content: |
-        [ NFSMount_Global_Options ]
-        nfsvers=4.2
-        hard=True
-        nconnect=16
-        noatime=True
-      permissions: 420
-      path: /etc/nfsmount.conf
-      op: overwrite
+        - content: |
+              [plugins."io.containerd.cri.v1.images"]
+                discard_unpacked_layers = false
+          permissions: 0
+          path: /etc/cri/conf.d/20-customization.part
+          op: create
+        - content: |
+              [ NFSMount_Global_Options ]
+              nfsvers=4.2
+              hard=True
+              nconnect=16
+              noatime=True
+          permissions: 420
+          path: /etc/nfsmount.conf
+          op: overwrite
