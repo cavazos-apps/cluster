@@ -44,6 +44,8 @@ spec:
       requests:
         cpu: 10m
         memory: 50Mi
+      limits:
+        nvidia.com/gpu: 1
     credentials:
       backblaze:
         type: s3
@@ -101,6 +103,3 @@ spec:
               envList:
               - name: PLUS_API_KEY
                 value: ${FRIGATE_PLUS_KEY}
-              resources:
-                limits:
-                  nvidia.com/gpu: 1
