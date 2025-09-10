@@ -43,5 +43,5 @@ spec:
                                   replicas: 5
         gfd:
             enabled: true
-        nfd:
-            enabled: false
+        # nfd:
+        #     enabled: false
