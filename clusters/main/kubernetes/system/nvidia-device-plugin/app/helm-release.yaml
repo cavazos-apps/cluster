@@ -39,6 +39,4 @@ spec:
                 - name: nvidia.com/gpu
                   replicas: 5
     gfd:
-      enabled: true
-    nfd:
       enabled: false
