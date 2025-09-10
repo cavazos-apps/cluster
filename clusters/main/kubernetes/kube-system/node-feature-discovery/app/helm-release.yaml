@@ -32,7 +32,7 @@ spec:
     worker:
       config:
         core:
-          sources: ["pci", "system", "usb", "nvidia"]
+          sources: ["pci", "system", "usb"]
       tolerations:
         - key: "node-role.kubernetes.io/master"
           operator: "Equal"
