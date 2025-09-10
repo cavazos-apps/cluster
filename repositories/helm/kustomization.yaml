@@ -13,3 +13,4 @@ resources:
   - spegel.yaml
   - truecharts.yaml
   - nvdp.yaml
+  - node-feature-discovery.yaml
