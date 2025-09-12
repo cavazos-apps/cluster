@@ -46,10 +46,16 @@ spec:
           containers:
             main:
               probes:
-                liveness:
-                  enabled: false
-                readiness:
-                  enabled: false
+                livenessProbe:
+                  exec:
+                    command:
+                      - cat
+                      - /tmp/newt-health
+                readinessProbe:
+                  exec:
+                    command:
+                      - cat
+                      - /tmp/newt-health
                 startup:
                   enabled: false
               env:
@@ -57,6 +63,7 @@ spec:
                 NEWT_ID: ${NEWT_ID}
                 NEWT_SECRET: ${NEWT_SECRET}
                 ACCEPT_CLIENTS: true
+                HEALTH_FILE: /tmp/newt-health
     cnpg:
       main:
         enabled: false
