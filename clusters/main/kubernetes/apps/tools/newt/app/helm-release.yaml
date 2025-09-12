@@ -49,6 +49,13 @@ spec:
         podSpec:
           containers:
             main:
+              probes:
+                liveness:
+                  enabled: false
+                readiness:
+                  enabled: false
+                startup:
+                  enabled: false
               env:
                 PANGOLIN_ENDPOINT: ${PANGOLIN_ENDPOINT}
                 NEWT_ID: ${NEWT_ID}
