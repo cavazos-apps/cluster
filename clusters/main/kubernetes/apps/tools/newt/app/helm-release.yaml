@@ -35,9 +35,9 @@ spec:
         cpu: 10m
         memory: 50Mi
     image:
-      repository: cavazosapps/ynab-sync
+      repository: fosrl/newt
       pullPolicy: IfNotPresent
-      tag: latest
+      tag: 1.4.4
     service:
       main:
         enabled: false
