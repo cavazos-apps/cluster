@@ -46,16 +46,18 @@ spec:
           containers:
             main:
               probes:
-                livenessProbe:
-                  exec:
-                    command:
-                      - cat
-                      - /tmp/newt-health
-                readinessProbe:
-                  exec:
-                    command:
-                      - cat
-                      - /tmp/newt-health
+                liveness:
+                  enabled: true
+                  type: exec
+                  command:
+                    - cat
+                    - /tmp/newt-health
+                readiness:
+                  enabled: true
+                  type: exec
+                  command:
+                    - cat
+                    - /tmp/newt-health
                 startup:
                   enabled: false
               env:
