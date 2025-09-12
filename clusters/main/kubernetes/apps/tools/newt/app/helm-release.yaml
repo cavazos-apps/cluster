@@ -40,6 +40,9 @@ spec:
       tag: latest
     workload:
       main:
+        ports:
+          main:
+            enabled: false
         podSpec:
           containers:
             main:
