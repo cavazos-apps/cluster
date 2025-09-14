@@ -31,7 +31,7 @@ spec:
   values:
     tailscale:
       authkey: ${TAILSCALE_AUTHKEY}
-      accept_dns: true
+      accept_dns: false
       routes: 192.168.7.0/24
       advertise_as_exit_node: true
-      hostname: "talos-cluster"
+      hostname: "cluster-tailscale"
