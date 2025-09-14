@@ -34,4 +34,4 @@ spec:
       accept_dns: true
       routes: 192.168.7.0/24
       advertise_as_exit_node: true
-      hostname: "cluster-tailscale"
+      hostname: "talos-cluster"
