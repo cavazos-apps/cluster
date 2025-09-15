@@ -35,3 +35,4 @@ spec:
       routes: 172.17.0.0/16
       advertise_as_exit_node: true
       hostname: "cluster-tailscale"
+      extra_args: "--advertise-tags=tag:cluster"
