@@ -32,7 +32,7 @@ spec:
     tailscale:
       authkey: ${TAILSCALE_AUTHKEY}
       accept_dns: true
-      routes: 172.17.0.0/16
+      routes: 192.168.7.0/24
       advertise_as_exit_node: true
       hostname: "cluster-tailscale"
       extra_args: "--advertise-tags=tag:cluster"
