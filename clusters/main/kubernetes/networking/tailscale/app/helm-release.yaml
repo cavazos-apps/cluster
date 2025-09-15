@@ -35,4 +35,3 @@ spec:
       routes: 192.168.7.0/24
       advertise_as_exit_node: true
       hostname: "talos-cluster"
-      extra_args: "--advertise-tags=tag:cluster --exit-node-allow-lan-access"
