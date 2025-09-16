@@ -6,3 +6,4 @@ resources:
   # - ynab-sync/ks.yaml
   - pgadmin/ks.yaml
   - newt/ks.yaml
+  - actualserver/ks.yaml
