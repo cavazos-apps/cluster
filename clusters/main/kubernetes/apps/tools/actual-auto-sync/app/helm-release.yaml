@@ -31,7 +31,7 @@ spec:
     global:
       stopAll: false
     image:
-      repository:  seriouslag/actual-auto-sync
+      repository: seriouslag/actual-auto-sync
       pullPolicy: IfNotPresent
       tag: 1e55c139
     service:
