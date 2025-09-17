@@ -40,6 +40,12 @@ spec:
         ports:
           main:
             enabled: false
+    persistence:
+      data:
+        enabled: true
+        type: emptyDir
+        mountPath: /data
+        targetSelectAll: true
     workload:
       main:
         podSpec:
@@ -58,3 +64,4 @@ spec:
                 CRON_SCHEDULE: "0 * * * *"
                 ACTUAL_BUDGET_SYNC_IDS: "${ACTUAL_BUDGET_SYNC_IDS}"
                 ENCRYPTION_PASSWORDS: "${ACTUAL_ENCRYPTION_PASSWORDS}"
+                RUN_ON_START: true
