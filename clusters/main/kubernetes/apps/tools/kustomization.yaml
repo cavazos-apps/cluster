@@ -7,3 +7,4 @@ resources:
   - pgadmin/ks.yaml
   - newt/ks.yaml
   - actualserver/ks.yaml
+  - actual-auto-sync/ks.yaml
