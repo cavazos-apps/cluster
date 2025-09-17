@@ -2,8 +2,8 @@
 apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
 metadata:
-  name: newt
-  namespace: newt
+  name: actual-auto-sync
+  namespace: actual-auto-sync
 spec:
   interval: 15m
   chart:
