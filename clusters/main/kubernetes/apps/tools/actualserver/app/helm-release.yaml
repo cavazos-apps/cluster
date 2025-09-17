@@ -59,3 +59,10 @@ spec:
             enabled: true
           src:
             enabled: true
+    workload:
+      main:
+        podSpec:
+          containers:
+            main:
+              env:
+                ACTUAL_OPENID_ENFORCE: true
