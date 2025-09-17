@@ -44,7 +44,7 @@ spec:
       data:
         enabled: true
         type: emptyDir
-        mountPath: /data
+        mountPath: /app/data
         targetSelectAll: true
     workload:
       main:
