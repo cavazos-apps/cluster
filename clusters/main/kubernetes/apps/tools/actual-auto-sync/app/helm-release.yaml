@@ -45,6 +45,13 @@ spec:
         podSpec:
           containers:
             main:
+              probes:
+                liveness:
+                  enabled: false
+                readiness:
+                  enabled: false
+                startup:
+                  enabled: false
               env:
                 ACTUAL_SERVER_URL: http://actualserver.actualserver.svc.cluster.local:10293
                 ACTUAL_SERVER_PASSWORD: "${ACTUAL_SERVER_PASSWORD}"
