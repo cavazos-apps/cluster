@@ -36,13 +36,13 @@ spec:
           containers:
             main:
               env:
-                MEND_RNV_ACCEPT_TOS: y
+                MEND_RNV_ACCEPT_TOS: "Y"
                 MEND_RNV_LICENSE_KEY: ${RENOVATE_LICENSE_KEY}
                 MEND_RNV_GITHUB_APP_ID: ${RENOVATE_GITHUB_APP_ID}
                 MEND_RNV_GITHUB_APP_KEY: ${RENOVATE_GITHUB_APP_KEY}
                 MEND_RNV_WEBHOOK_SECRET: ${RENOVATE_WEBHOOK_SECRET}
                 MEND_RNV_PLATFORM: github
-                MEND_RNV_AUTODISCOVER_FILTER: "cavazosapps/cluster"
+                MEND_RNV_AUTODISCOVER_FILTER: "cavazos-apps/cluster"
     ingress:
       main:
         enabled: true
