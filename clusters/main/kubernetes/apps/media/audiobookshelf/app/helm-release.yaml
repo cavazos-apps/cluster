@@ -42,12 +42,15 @@ spec:
       main:
         enabled: true
         ingressClassName: internal
+        hosts:
+          - host: audiobookshelf.${DOMAIN_0}
+            paths:
+              - path: /
+                pathType: Prefix
         integrations:
           certManager:
             enabled: true
             certificateIssuer: domain-0-le-prod
-        hosts:
-          - host: audiobookshelf.${DOMAIN_0}
     persistence:
       config:
         volsync:
