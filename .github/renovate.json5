@@ -4,5 +4,6 @@
     "config:recommended",
     "github>trueforge-org/truecharts//.github/renovate/main.json5"
   ],
-  "schedule": ["* 0-4 * * *"]
+  "timezone": "America/New_York",
+  "schedule": ["* 2-6 * * *"]
 }
