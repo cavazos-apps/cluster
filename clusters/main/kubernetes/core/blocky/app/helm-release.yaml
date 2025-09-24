@@ -33,6 +33,12 @@ spec:
     # and/or disable its service
     global:
       stopAll: false
+    blocking:
+      blacklist:
+        - name: hagezi
+          lists: 
+            - https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/wildcard/pro.txt
+            - https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/wildcard/tif.txt
     service:
       dns:
         externalTrafficPolicy: Local
