@@ -25,10 +25,6 @@ spec:
       retries: 3
   timeout: 20m
   values:
-    resources:
-      requests:
-        cpu: 10m
-        memory: 50Mi
     global:
       stopAll: false
     credentials:
@@ -110,5 +106,8 @@ spec:
         podSpec:
           runtimeClassName: nvidia
     resources:
+      requests:
+        cpu: 10m
+        memory: 50Mi
       limits:
         nvidia.com/gpu: 1
