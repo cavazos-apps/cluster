@@ -29,6 +29,10 @@ spec:
   uninstall:
     keepHistory: false
   values:
+    resources:
+      requests:
+        cpu: 10m
+        memory: 50Mi
     tailscale:
       authkey: ${TAILSCALE_AUTHKEY}
       accept_dns: false
