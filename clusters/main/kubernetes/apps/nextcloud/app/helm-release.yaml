@@ -25,6 +25,10 @@ spec:
       retries: 3
   timeout: 20m
   values:
+    resources:
+      requests:
+        cpu: 10m
+        memory: 50Mi
     global:
       stopAll: false
     credentials:
