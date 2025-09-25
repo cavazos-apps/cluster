@@ -52,6 +52,19 @@ spec:
         ports:
           main:
             port: 5984
+    ingress:
+      main:
+        enabled: true
+        ingressClassName: internal
+        integrations:
+          certManager:
+            enabled: true
+            certificateIssuer: domain-0-le-prod
+        hosts:
+          - host: couchdb.${DOMAIN_0}
+            paths:
+              - path: /
+                pathType: Prefix
     persistence:
       data:
         enabled: true
