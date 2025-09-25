@@ -46,6 +46,9 @@ spec:
       repository: apache/couchdb
       pullPolicy: IfNotPresent
       tag: 3.5.0
+    securityContext:
+      container:
+        readOnlyRootFilesystem: false
     service:
       main:
         enabled: false
