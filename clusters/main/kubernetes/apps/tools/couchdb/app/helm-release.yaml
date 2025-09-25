@@ -47,7 +47,8 @@ spec:
       pullPolicy: IfNotPresent
       tag: 3.5.0
     securityContext:
-      readOnlyRootFilesystem: false
+      container:
+        readOnlyRootFilesystem: false
     service:
       main:
         ports:
