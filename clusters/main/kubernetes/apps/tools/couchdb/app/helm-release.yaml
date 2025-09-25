@@ -50,7 +50,6 @@ spec:
       readOnlyRootFilesystem: false
     service:
       main:
-        enabled: false
         ports:
           main:
             port: 5984
