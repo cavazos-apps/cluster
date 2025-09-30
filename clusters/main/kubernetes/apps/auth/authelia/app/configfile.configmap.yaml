@@ -6,7 +6,7 @@ metadata:
 data:
   configuration.yaml: |
     session:
-      remember_me: "3d"
+      remember_me: "30d"
       cookies:
         - domain: ${DOMAIN_0}
           authelia_url: "https://auth.${DOMAIN_0}"
