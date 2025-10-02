@@ -95,7 +95,7 @@ spec:
       machinelearning:
         podSpec:
           containers:
-            machinelearning:
+            main:
               resources:
                 limits:
                   nvidia.com/gpu: 1
@@ -103,7 +103,7 @@ spec:
       microservices:
         podSpec:
           containers:
-            microservices:
+            main:
               resources:
                 limits:
                   nvidia.com/gpu: 1
