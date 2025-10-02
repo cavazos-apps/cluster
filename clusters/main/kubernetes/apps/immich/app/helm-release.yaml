@@ -98,6 +98,6 @@ spec:
       machinelearning:
         podSpec:
           runtimeClassName: "nvidia"
-      machinelearning:
+      microservices:
         podSpec:
           runtimeClassName: "nvidia"
