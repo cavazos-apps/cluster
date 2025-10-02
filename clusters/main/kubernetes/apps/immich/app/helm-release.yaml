@@ -101,6 +101,3 @@ spec:
       microservices:
         podSpec:
           runtimeClassName: "nvidia"
-      main:
-        podSpec:
-          runtimeClassName: "nvidia"
