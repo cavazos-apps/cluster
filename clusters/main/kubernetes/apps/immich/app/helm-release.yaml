@@ -91,16 +91,20 @@ spec:
         readOnly: true
     immich:
       mlImageType: mlCudaImage
-    controllers:
-      microservices:
-        resources:
-          limits:
-            nvidia.com/gpu: 1
-        pod:
-          runtimeClassName: nvidia
+    workload:
       machinelearning:
-        resources:
-          limits:
-            nvidia.com/gpu: 1
-        pod:
-          runtimeClassName: nvidia
+          podSpec:
+              containers:
+                  machinelearning:
+                      resources:
+                          limits:
+                              nvidia.com/gpu: 1
+              runtimeClassName: "nvidia"
+      microservices:
+          podSpec:
+              containers:
+                  microservices:
+                      resources:
+                          limits:
+                              nvidia.com/gpu: 1
+              runtimeClassName: "nvidia"
