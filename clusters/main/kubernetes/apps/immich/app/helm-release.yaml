@@ -93,18 +93,18 @@ spec:
       mlImageType: mlCudaImage
     workload:
       machinelearning:
-          podSpec:
-              containers:
-                  machinelearning:
-                      resources:
-                          limits:
-                              nvidia.com/gpu: 1
-              runtimeClassName: "nvidia"
+        podSpec:
+          containers:
+            machinelearning:
+              resources:
+                limits:
+                  nvidia.com/gpu: 1
+          runtimeClassName: "nvidia"
       microservices:
-          podSpec:
-              containers:
-                  microservices:
-                      resources:
-                          limits:
-                              nvidia.com/gpu: 1
-              runtimeClassName: "nvidia"
+        podSpec:
+          containers:
+            microservices:
+              resources:
+                limits:
+                  nvidia.com/gpu: 1
+          runtimeClassName: "nvidia"
