@@ -89,18 +89,18 @@ spec:
         server: ${TRUENAS_IP}
         targetSelectAll: true
         readOnly: true
-  immich:
-    mlImageType: mlCudaImage
-  workload:
-    microservices:
-      podSpec:
-        runtimeClassName: "nvidia"
-      resources:
-        limits:
-          nvidia.com/gpu: 1
-    machinelearning:
-      podSpec:
-        runtimeClassName: "nvidia"
-      resources:
-        limits:
-          nvidia.com/gpu: 1
+    immich:
+      mlImageType: mlCudaImage
+    workload:
+      microservices:
+        podSpec:
+          runtimeClassName: "nvidia"
+        resources:
+          limits:
+            nvidia.com/gpu: 1
+      machinelearning:
+        podSpec:
+          runtimeClassName: "nvidia"
+        resources:
+          limits:
+            nvidia.com/gpu: 1
