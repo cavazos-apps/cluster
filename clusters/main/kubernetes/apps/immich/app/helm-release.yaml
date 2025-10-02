@@ -96,7 +96,7 @@ spec:
         podSpec:
           runtimeClassName: "nvidia"
           containers:
-            immich:
+            machinelearning:
               resources:
                 limits:
                   nvidia.com/gpu: 1
