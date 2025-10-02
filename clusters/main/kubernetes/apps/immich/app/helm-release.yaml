@@ -94,3 +94,10 @@ spec:
     resources:
       limits:
         nvidia.com/gpu: 1
+    workload:
+      machinelearning:
+        podSpec:
+          runtimeClassName: "nvidia"
+      machinelearning:
+        podSpec:
+          runtimeClassName: "nvidia"
