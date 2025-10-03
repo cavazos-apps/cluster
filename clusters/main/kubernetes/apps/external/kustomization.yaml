@@ -6,3 +6,4 @@ resources:
   - pbs/ks.yaml
   - router/ks.yaml
   - media
+  - amp/ks.yaml
