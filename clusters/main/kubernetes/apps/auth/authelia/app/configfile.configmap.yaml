@@ -21,6 +21,10 @@ data:
           policy: two_factor
           subject:
             - 'group:lldap_admin'
+        - domain: '*.${DOMAIN_0}'
+          policy: 'bypass'
+          resources:
+          - '^/api([/?].*)?$'
 
     regulation:
       find_time: 10m
