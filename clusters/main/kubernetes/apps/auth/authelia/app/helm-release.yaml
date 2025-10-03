@@ -112,7 +112,7 @@ spec:
                 AUTHELIA_AUTHENTICATION_BACKEND_LDAP_ATTRIBUTES_USERNAME: uid
                 AUTHELIA_AUTHENTICATION_BACKEND_LDAP_ADDITIONAL_USERS_DN: ou=people
                 AUTHELIA_AUTHENTICATION_BACKEND_LDAP_USERS_FILTER: (&(|({username_attribute}={input})({mail_attribute}={input}))(objectClass=person))
-                AUTHELIA_AUTHENTICATION_BACKEND_LDAP_GROUPS_FILTER: (&(member={dn})(objectclass=groupOfUniqueNames))
+                AUTHELIA_AUTHENTICATION_BACKEND_LDAP_GROUPS_FILTER: (&(member={dn})(objectClass=groupOfNames))
                 AUTHELIA_AUTHENTICATION_BACKEND_LDAP_ADDITIONAL_GROUPS_DN: ou=groups
                 AUTHELIA_NOTIFIER_SMTP_ADDRESS: "submission://${SMTP_PROTON_HOST}:587"
                 AUTHELIA_NOTIFIER_SMTP_USERNAME: ${SMTP_PROTON_EMAIL}
