@@ -8,7 +8,7 @@ spec:
   chart:
     spec:
       chart: immich
-      version: 19.55.0
+      version: 24.0.0
       sourceRef:
         kind: HelmRepository
         name: truecharts
@@ -89,12 +89,10 @@ spec:
         server: ${TRUENAS_IP}
         targetSelectAll: true
         readOnly: true
-    # immich:
-    #   mlImageType: mlCudaImage
-    # resources:
-    #   limits:
-    #     nvidia.com/gpu: 1
-    # workload:
-    #   machinelearning:
-    #     podSpec:
-    #       runtimeClassName: nvidia
+    immich:
+      mlImageType: mlCudaImage
+    resources:
+      limits:
+        nvidia.com/gpu: 1
+    podOptions:
+      runtimeClassName: nvidia

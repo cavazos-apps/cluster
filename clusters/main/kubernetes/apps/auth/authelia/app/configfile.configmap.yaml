@@ -21,6 +21,10 @@ data:
           policy: two_factor
           subject:
             - 'group:lldap_admin'
+        - domain: '*.${DOMAIN_0}'
+          policy: 'bypass'
+          resources:
+          - '^/api([/?].*)?$'
 
     regulation:
       find_time: 10m
@@ -60,6 +64,13 @@ data:
                 subject: 'group:lldap_admin'
               - policy: 'two_factor'
                 subject: 'group:nextcloud'
+          immich:
+            default_policy: 'deny'
+            rules:
+              - policy: 'two_factor'
+                subject: 'group:lldap_admin'
+              - policy: 'two_factor'
+                subject: 'group:immich'
         clients:
           - client_id: 'nextcloud'
             client_name: 'NextCloud'
@@ -87,7 +98,7 @@ data:
             client_name: 'immich'
             client_secret: {{ secret "/config/secret/clients_immich_client_secret" }}
             public: false
-            authorization_policy: 'two_factor'
+            authorization_policy: immich
             require_pkce: false
             pkce_challenge_method: ''
             redirect_uris:
