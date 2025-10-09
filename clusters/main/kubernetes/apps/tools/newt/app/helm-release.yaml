@@ -37,7 +37,7 @@ spec:
     image:
       repository: fosrl/newt
       pullPolicy: IfNotPresent
-      tag: 1.5.1
+      tag: 1.5.2
     service:
       main:
         enabled: false
