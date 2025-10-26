@@ -52,7 +52,7 @@ spec:
             enabled: true
     cnpg:
       main:
-        # type: vectorchord
+        type: vectorchord
         mode: recovery
         password: ${IMMICH_CNPG_PASSWORD}
         backups:
