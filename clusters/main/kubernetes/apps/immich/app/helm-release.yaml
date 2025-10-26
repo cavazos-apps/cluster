@@ -25,9 +25,9 @@ spec:
       retries: 3
   timeout: 20m
   values:
-    workload:
-      main:
-        replicas: 0
+    # workload:
+    #   main:
+    #     replicas: 0
     global:
       stopAll: false
     credentials:
@@ -52,7 +52,7 @@ spec:
             enabled: true
     cnpg:
       main:
-        type: vectorchord
+        # type: vectorchord
         mode: recovery
         password: ${IMMICH_CNPG_PASSWORD}
         backups:
