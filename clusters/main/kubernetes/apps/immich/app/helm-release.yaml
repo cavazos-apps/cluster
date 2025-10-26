@@ -25,6 +25,9 @@ spec:
       retries: 3
   timeout: 20m
   values:
+    workload:
+      main:
+        replicas: 0
     global:
       stopAll: false
     credentials:
