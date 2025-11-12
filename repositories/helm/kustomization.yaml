@@ -14,3 +14,4 @@ resources:
   - truecharts.yaml
   - nvdp.yaml
   - node-feature-discovery.yaml
+  - metallb.yaml
