@@ -45,7 +45,7 @@ spec:
     image:
       repository: apache/couchdb
       pullPolicy: IfNotPresent
-      tag: 3.5.0
+      tag: 3.5.1
     securityContext:
       container:
         readOnlyRootFilesystem: false
