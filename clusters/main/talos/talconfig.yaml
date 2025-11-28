@@ -69,8 +69,8 @@ nodes:
                       - siderolabs/iscsi-tools
                       - siderolabs/qemu-guest-agent
                       - siderolabs/util-linux-tools
-                      - siderolabs/nonfree-kmod-nvidia-lts
-                      - siderolabs/nvidia-container-toolkit-lts
+                    #   - siderolabs/nonfree-kmod-nvidia-lts
+                    #   - siderolabs/nvidia-container-toolkit-lts
       patches:
         - "@./patches/nvidia.yaml"
 controlPlane:
