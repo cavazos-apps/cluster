@@ -44,8 +44,8 @@ spec:
       requests:
         cpu: 10m
         memory: 50Mi
-      limits:
-        nvidia.com/gpu: 1
+      # limits:
+      #   nvidia.com/gpu: 1
     credentials:
       backblaze:
         type: s3
@@ -96,7 +96,7 @@ spec:
     workload:
       main:
         podSpec:
-          runtimeClassName: nvidia
+          # runtimeClassName: nvidia
           containers:
             main:
               advanced: false
