@@ -92,8 +92,8 @@ spec:
         readOnly: true
     immich:
       mlImageType: mlCudaImage
-    # resources:
-    #   limits:
-    #     nvidia.com/gpu: 1
-    # podOptions:
-    #   runtimeClassName: nvidia
+    resources:
+      limits:
+        nvidia.com/gpu: 1
+    podOptions:
+      runtimeClassName: nvidia
