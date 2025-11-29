@@ -39,7 +39,7 @@ nodes:
           size: <= 1600GB
       networkInterfaces:
           # suffix is the adapter mac adres.
-          - interface: eth0
+          - interface: ens18
             addresses:
                 - ${MASTER1IP_CIDR}
             routes:
@@ -56,7 +56,7 @@ nodes:
       installDiskSelector:
           size: ">= 100GB"
       networkInterfaces:
-          - interface: eth0
+          - interface: ens18
             addresses:
                 - 192.168.7.4/24
             routes:
