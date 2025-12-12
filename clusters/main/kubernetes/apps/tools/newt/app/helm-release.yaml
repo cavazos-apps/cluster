@@ -9,7 +9,7 @@ spec:
   chart:
     spec:
       chart: app-template
-      version: 15.29.16
+      version: 15.29.17
       sourceRef:
         kind: HelmRepository
         name: truecharts
@@ -37,7 +37,7 @@ spec:
     image:
       repository: fosrl/newt
       pullPolicy: IfNotPresent
-      tag: 1.6.1
+      tag: 1.7.0
     service:
       main:
         enabled: false
