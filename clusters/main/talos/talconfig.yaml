@@ -32,8 +32,6 @@ nodes:
                       - siderolabs/iscsi-tools
                       - siderolabs/qemu-guest-agent
                       - siderolabs/util-linux-tools
-      patches:
-        - "@./patches/nvidia.yaml"
       nameservers:
           - 1.1.1.1
           - 8.8.8.8
