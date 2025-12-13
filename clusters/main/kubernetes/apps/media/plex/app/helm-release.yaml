@@ -58,6 +58,8 @@ spec:
     resources:
       limits:
         nvidia.com/gpu: 1
+    nodeSelector:
+      gpu: "true"
     ingress:
       main:
         enabled: true

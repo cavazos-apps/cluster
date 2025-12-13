@@ -32,8 +32,6 @@ nodes:
                       - siderolabs/iscsi-tools
                       - siderolabs/qemu-guest-agent
                       - siderolabs/util-linux-tools
-                      - siderolabs/nonfree-kmod-nvidia-lts
-                      - siderolabs/nvidia-container-toolkit-lts
       patches:
         - "@./patches/nvidia.yaml"
       nameservers:
@@ -51,32 +49,34 @@ nodes:
                   gateway: ${GATEWAY}
             vip:
                 ip: ${VIP}
-    # - hostname: k8s-worker-1
-    #   ipAddress: 192.168.7.4
-    #   controlPlane: false
-    #   nameservers:
-    #       - 8.8.8.8
-    #       - 1.1.1.1
-    #   installDiskSelector:
-    #       size: ">= 100GB"
-    #   networkInterfaces:
-    #       - interface: ens18
-    #         addresses:
-    #             - 192.168.7.4/24
-    #         routes:
-    #             - network: 0.0.0.0/0
-    #               gateway: ${GATEWAY}
-    #   schematic:
-    #       customization:
-    #           systemExtensions:
-    #               officialExtensions:
-    #                   - siderolabs/iscsi-tools
-    #                   - siderolabs/qemu-guest-agent
-    #                   - siderolabs/util-linux-tools
-    #                   - siderolabs/nonfree-kmod-nvidia-lts
-    #                   - siderolabs/nvidia-container-toolkit-lts
-    #   patches:
-    #     - "@./patches/nvidia.yaml"
+    - hostname: k8s-worker-1
+      ipAddress: 192.168.7.4
+      controlPlane: false
+      nodeLabels:
+        gpu: "true"
+      nameservers:
+          - 8.8.8.8
+          - 1.1.1.1
+      installDiskSelector:
+          size: ">= 100GB"
+      networkInterfaces:
+          - interface: ens18
+            addresses:
+                - 192.168.7.4/24
+            routes:
+                - network: 0.0.0.0/0
+                  gateway: ${GATEWAY}
+      schematic:
+          customization:
+              systemExtensions:
+                  officialExtensions:
+                      - siderolabs/iscsi-tools
+                      - siderolabs/qemu-guest-agent
+                      - siderolabs/util-linux-tools
+                      - siderolabs/nonfree-kmod-nvidia-lts
+                      - siderolabs/nvidia-container-toolkit-lts
+      patches:
+        - "@./patches/nvidia.yaml"
 controlPlane:
     patches:
         - "@./patches/controlplane.yaml"
