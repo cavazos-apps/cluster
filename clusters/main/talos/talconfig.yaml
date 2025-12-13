@@ -47,6 +47,31 @@ nodes:
                   gateway: ${GATEWAY}
             vip:
                 ip: ${VIP}
+    - hostname: k8s-control-2
+      ipAddress: 192.168.7.5
+      controlPlane: true
+      schematic:
+          customization:
+              systemExtensions:
+                  officialExtensions:
+                      - siderolabs/iscsi-tools
+                      - siderolabs/qemu-guest-agent
+                      - siderolabs/util-linux-tools
+      nameservers:
+          - 1.1.1.1
+          - 8.8.8.8
+      installDiskSelector:
+          size: <= 1600GB
+      networkInterfaces:
+          # suffix is the adapter mac adres.
+          - interface: ens18
+            addresses:
+                - ${MASTER1IP_CIDR}
+            routes:
+                - network: 0.0.0.0/0
+                  gateway: ${GATEWAY}
+            vip:
+                ip: ${VIP}
     - hostname: k8s-worker-1
       ipAddress: 192.168.7.4
       controlPlane: false
