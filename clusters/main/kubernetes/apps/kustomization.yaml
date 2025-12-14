@@ -6,7 +6,7 @@ resources:
   - tools
   - homepage/ks.yaml
   - external
-  # - media
+  - media
   # - observability
   # - frigate/ks.yaml
   # - nextcloud/ks.yaml
