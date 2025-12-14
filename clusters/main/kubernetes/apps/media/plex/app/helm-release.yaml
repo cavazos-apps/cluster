@@ -29,16 +29,16 @@ spec:
   values:
     global:
       stopAll: false
-    service:
-      main:
-        enabled: true
-        externalIP: ${PLEX_IP}
-        ports:
-          main:
-            enabled: true
-            port: 32400
-            protocol: https
-        type: LoadBalancer
+    # service:
+    #   main:
+    #     enabled: true
+    #     externalIP: ${PLEX_IP}
+    #     ports:
+    #       main:
+    #         enabled: true
+    #         port: 32400
+    #         protocol: https
+    #     type: LoadBalancer
     credentials:
       backblaze:
         type: s3
