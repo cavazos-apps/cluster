@@ -3,9 +3,9 @@ kind: Kustomization
 resources:
   - kubernetes-dashboard/ks.yaml
   - auth
-  # - tools
-  # - homepage/ks.yaml
-  # - external
+  - tools
+  - homepage/ks.yaml
+  - external
   # - media
   # - observability
   - frigate/ks.yaml
