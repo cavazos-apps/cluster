@@ -4,10 +4,10 @@ resources:
   - kubernetes-dashboard/ks.yaml
   - auth
   - tools
-  - homepage/ks.yaml
-  - external
-  - media
-  - observability
-  - frigate/ks.yaml
-  - nextcloud/ks.yaml
-  - immich/ks.yaml
+  # - homepage/ks.yaml
+  # - external
+  # - media
+  # - observability
+  # - frigate/ks.yaml
+  # - nextcloud/ks.yaml
+  # - immich/ks.yaml
