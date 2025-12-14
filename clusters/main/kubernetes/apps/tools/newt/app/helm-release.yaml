@@ -45,8 +45,7 @@ spec:
           main:
             enabled: false
     securityContext:
-      container:
-        readOnlyRootFilesystem: false
+      readOnlyRootFilesystem: false
     workload:
       main:
         podSpec:
