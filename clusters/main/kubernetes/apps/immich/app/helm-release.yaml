@@ -95,7 +95,7 @@ spec:
     resources:
       limits:
         nvidia.com/gpu: 1
-    nodeSelector:
-      gpu: "true"
     podOptions:
       runtimeClassName: nvidia
+      nodeSelector:
+        gpu: "true"
