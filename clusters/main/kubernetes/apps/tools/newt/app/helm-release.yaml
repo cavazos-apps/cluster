@@ -70,7 +70,6 @@ spec:
                 PANGOLIN_ENDPOINT: ${PANGOLIN_ENDPOINT}
                 NEWT_ID: ${NEWT_ID}
                 NEWT_SECRET: ${NEWT_SECRET}
-                ACCEPT_CLIENTS: true
                 HEALTH_FILE: /tmp/newt-health
     cnpg:
       main:
