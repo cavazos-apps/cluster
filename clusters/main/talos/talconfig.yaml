@@ -34,7 +34,7 @@ nodes:
                       - siderolabs/util-linux-tools
       nameservers:
           - 1.1.1.1
-          - 8.8.8.8
+          - 1.0.0.1
       installDiskSelector:
           size: <= 1600GB
       networkInterfaces:
@@ -59,7 +59,7 @@ nodes:
                       - siderolabs/util-linux-tools
       nameservers:
           - 1.1.1.1
-          - 8.8.8.8
+          - 1.0.0.1
       installDiskSelector:
           size: <= 1600GB
       networkInterfaces:
@@ -78,8 +78,8 @@ nodes:
       nodeLabels:
         gpu: "true"
       nameservers:
-          - 8.8.8.8
           - 1.1.1.1
+          - 1.0.0.1
       installDiskSelector:
           size: ">= 100GB"
       networkInterfaces:
