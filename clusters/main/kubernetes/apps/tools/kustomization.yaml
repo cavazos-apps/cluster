@@ -7,4 +7,4 @@ resources:
   - newt/ks.yaml
   - actualserver/ks.yaml
   - actual-auto-sync/ks.yaml
-  - couchdb/ks.yaml
+  # - couchdb/ks.yaml
