@@ -27,6 +27,9 @@ spec:
   uninstall:
     keepHistory: false
   values:
+    resources:
+      requests:
+        cpu: 300m
     global:
       stopAll: false
     # service:
