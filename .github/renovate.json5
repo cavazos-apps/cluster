@@ -1,9 +1,11 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "timezone": "America/New_York",
+  "schedule": ["before 06:00 AM"],
   "extends": [
     "config:recommended",
-    "github>trueforge-org/truecharts//.github/renovate/main.json5"
-  ],
-  "timezone": "America/New_York",
-  "schedule": ["* 2-6 * * *"]
+    "github>trueforge-org/truecharts//.github/renovate/main.json5",
+    "github>cavazos-apps/cluster//.github/custom.json5",
+    "github>cavazos-apps/cluster//.github/kubectl.json5"
+  ]
 }
