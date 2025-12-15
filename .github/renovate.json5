@@ -5,7 +5,6 @@
   "extends": [
     "config:recommended",
     "github>trueforge-org/truecharts//.github/renovate/main.json5",
-    "github>cavazos-apps/cluster//.github/custom.json5",
     "github>cavazos-apps/cluster//.github/kubectl.json5"
   ]
 }
