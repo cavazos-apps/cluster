@@ -28,8 +28,8 @@ spec:
       stopAll: false
     resources:
       requests:
-        cpu: 10m
-        memory: 50Mi
+        cpu: 50m
+        memory: 128Mi
       limits:
         cpu: 250m
         memory: 640Mi

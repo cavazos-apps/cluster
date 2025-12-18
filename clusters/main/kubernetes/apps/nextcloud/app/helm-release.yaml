@@ -103,5 +103,9 @@ spec:
           - HEIC
     resources:
       requests:
-        cpu: 10m
-        memory: 50Mi
+        cpu: 500m
+        memory: 2.5Gi
+      limits:
+        cpu: 2
+        memory: 4Gi
+

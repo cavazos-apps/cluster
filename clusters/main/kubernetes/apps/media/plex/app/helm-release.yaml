@@ -27,6 +27,13 @@ spec:
   uninstall:
     keepHistory: false
   values:
+    resources:
+      requests:
+        cpu: 500m
+        memory: 3Gi
+      limits:
+        cpu: 4
+        memory: 8Gi
     global:
       stopAll: false
     # service:

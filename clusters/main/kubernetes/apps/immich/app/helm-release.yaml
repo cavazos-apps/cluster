@@ -25,6 +25,40 @@ spec:
       retries: 3
   timeout: 20m
   values:
+    workload:
+      main:
+        podSpec:
+          containers:
+            main:
+              resources:
+                requests:
+                  cpu: 750m
+                  memory: 2500Mi
+                limits:
+                  cpu: 2
+                  memory: 5Gi
+      machinelearning:
+        podSpec:
+          containers:
+            machinelearning:
+              resources:
+                requests:
+                  cpu: 250m
+                  memory: 1Gi
+                limits:
+                  cpu: 2
+                  memory: 3Gi
+      microservices:
+        podSpec:
+          containers:
+            microservices:
+              resources:
+                requests:
+                  cpu: 250m
+                  memory: 500Mi
+                limits:
+                  cpu: 1
+                  memory: 1Gi
     global:
       stopAll: false
     credentials:

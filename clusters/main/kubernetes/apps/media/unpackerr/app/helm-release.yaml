@@ -31,8 +31,11 @@ spec:
       stopAll: false
     resources:
       requests:
-        cpu: 10m
-        memory: 50Mi
+        cpu: 50m
+        memory: 128Mi
+      limits:
+        cpu: 500m
+        memory: 256Mi
     persistence:
       downloads:
         enabled: true
