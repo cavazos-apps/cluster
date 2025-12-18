@@ -2,14 +2,14 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
   - plex/ks.yaml
-  - prowlarr/ks.yaml
-  - sonarr/ks.yaml
-  - radarr/ks.yaml
-  - qbittorrent/ks.yaml
-  - bazarr/ks.yaml
-  - unpackerr/ks.yaml
-  - maintainerr/ks.yaml
+  # - prowlarr/ks.yaml
+  # - sonarr/ks.yaml
+  # - radarr/ks.yaml
+  # - qbittorrent/ks.yaml
+  # - bazarr/ks.yaml
+  # - unpackerr/ks.yaml
+  # - maintainerr/ks.yaml
   # - tautulli/ks.yaml
   # - audiobookshelf/ks.yaml
-  - jellyseerr/ks.yaml
+  # - jellyseerr/ks.yaml
   # - recyclarr/ks.yaml
