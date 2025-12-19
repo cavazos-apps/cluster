@@ -28,12 +28,7 @@ spec:
     keepHistory: false
   values:
     resources:
-      requests:
-        cpu: 400m
-        memory: 1Gi
       limits:
-        cpu: 1500m
-        memory: 3Gi
         nvidia.com/gpu: 1
     global:
       stopAll: false

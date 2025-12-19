@@ -30,13 +30,6 @@ spec:
   uninstall:
     keepHistory: false
   values:
-    resources:
-      requests:
-        cpu: 50m
-        memory: 256Mi
-      limits:
-        cpu: 300m
-        memory: 768Mi
     ingress:
       main:
         enabled: true

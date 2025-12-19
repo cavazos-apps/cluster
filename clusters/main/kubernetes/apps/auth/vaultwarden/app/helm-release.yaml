@@ -26,13 +26,6 @@ spec:
   values:
     global:
       stopAll: false
-    resources:
-      requests:
-        cpu: 100m
-        memory: 256Mi
-      limits:
-        cpu: 600m
-        memory: 1Gi
     credentials:
       backblaze:
         type: s3
@@ -92,13 +85,6 @@ spec:
         mode: recovery
         recovery:
           credentials: backblaze
-        resources:
-          requests:
-            cpu: 150m
-            memory: 512Mi
-          limits:
-            cpu: 600m
-            memory: 1Gi
           
     vaultwarden:
       allowSignups: false
