@@ -57,6 +57,8 @@ spec:
             enabled: true
           src:
             enabled: true
+            trigger:
+              schedule: "15 * * * *"
       audiobooks:
         enabled: true
         type: nfs

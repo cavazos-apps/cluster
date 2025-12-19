@@ -71,6 +71,8 @@ spec:
               enabled: true
             src:
               enabled: true
+              trigger:
+                schedule: "42 * * * *"
       configfile:
         enabled: true
         type: configmap

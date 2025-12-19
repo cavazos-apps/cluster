@@ -90,6 +90,8 @@ spec:
               enabled: true
             src:
               enabled: true
+              trigger:
+                schedule: "39 * * * *"
     cnpg:
       main:
         mode: recovery

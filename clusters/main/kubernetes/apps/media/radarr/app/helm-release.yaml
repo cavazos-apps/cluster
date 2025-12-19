@@ -85,6 +85,8 @@ spec:
               enabled: true
             src:
               enabled: true
+              trigger:
+                schedule: "30 * * * *"
       media:
         enabled: true
         type: nfs
