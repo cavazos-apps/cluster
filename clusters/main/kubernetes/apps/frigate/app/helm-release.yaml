@@ -42,12 +42,12 @@ spec:
       stopAll: false
     resources:
       requests:
-        cpu: 500m
+        cpu: 300m
         memory: 2Gi
       limits:
         nvidia.com/gpu: 1
-        cpu: 2
-        memory: 4Gi
+        cpu: 1500m
+        memory: 3Gi
     nodeSelector:
       gpu: "true"
     credentials:
