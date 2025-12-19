@@ -32,33 +32,44 @@ spec:
             main:
               resources:
                 requests:
-                  cpu: 750m
-                  memory: 2500Mi
+                  cpu: 500m
+                  memory: 1500Mi
                 limits:
-                  cpu: 2
-                  memory: 5Gi
+                  cpu: 1500m
+                  memory: 3Gi
       machinelearning:
         podSpec:
           containers:
             machinelearning:
               resources:
                 requests:
-                  cpu: 250m
-                  memory: 1Gi
+                  cpu: 400m
+                  memory: 2Gi
                 limits:
-                  cpu: 2
-                  memory: 3Gi
+                  cpu: 1500m
+                  memory: 4Gi
       microservices:
         podSpec:
           containers:
             microservices:
               resources:
                 requests:
-                  cpu: 250m
-                  memory: 500Mi
-                limits:
-                  cpu: 1
+                  cpu: 400m
                   memory: 1Gi
+                limits:
+                  cpu: 1200m
+                  memory: 2Gi
+      redis:
+        podSpec:
+          containers:
+            redis:
+              resources:
+                requests:
+                  cpu: 50m
+                  memory: 256Mi
+                limits:
+                  cpu: 200m
+                  memory: 512Mi
     global:
       stopAll: false
     credentials:
@@ -91,6 +102,13 @@ spec:
           credentials: backblaze
         recovery:
           credentials: backblaze
+        resources:
+          requests:
+            cpu: 150m
+            memory: 512Mi
+          limits:
+            cpu: 600m
+            memory: 1Gi
     persistence:
       library:
         type: nfs

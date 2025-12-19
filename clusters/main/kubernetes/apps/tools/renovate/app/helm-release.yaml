@@ -32,11 +32,11 @@ spec:
   values:
     resources:
       requests:
-        cpu: 200m
+        cpu: 100m
         memory: 512Mi
       limits:
-        cpu: 1
-        memory: 1Gi
+        cpu: 1000m
+        memory: 2Gi
     workload:
       main:
         podSpec:

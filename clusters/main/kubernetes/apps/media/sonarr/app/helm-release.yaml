@@ -31,11 +31,11 @@ spec:
       stopAll: false
     resources:
       requests:
-        cpu: 150m
-        memory: 384Mi
+        cpu: 50m
+        memory: 256Mi
       limits:
-        cpu: 1
-        memory: 1Gi
+        cpu: 400m
+        memory: 768Mi
     credentials:
       backblaze:
         type: s3

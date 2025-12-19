@@ -56,6 +56,13 @@ spec:
           credentials: backblaze
         recovery:
           credentials: backblaze
+        resources:
+          requests:
+            cpu: 150m
+            memory: 512Mi
+          limits:
+            cpu: 600m
+            memory: 1Gi
     persistence:
       config:
         volsync:
@@ -101,11 +108,82 @@ spec:
           - XBitmap
           - Movie
           - HEIC
-    resources:
-      requests:
-        cpu: 500m
-        memory: 2560Mi
-      limits:
-        cpu: 2
-        memory: 4Gi
+    workload:
+      main:
+        podSpec:
+          containers:
+            main:
+              resources:
+                requests:
+                  cpu: 350m
+                  memory: 1Gi
+                limits:
+                  cpu: 1200m
+                  memory: 3Gi
+      nginx:
+        podSpec:
+          containers:
+            nginx:
+              resources:
+                requests:
+                  cpu: 100m
+                  memory: 200Mi
+                limits:
+                  cpu: 300m
+                  memory: 512Mi
+      imaginary:
+        podSpec:
+          containers:
+            imaginary:
+              resources:
+                requests:
+                  cpu: 100m
+                  memory: 512Mi
+                limits:
+                  cpu: 500m
+                  memory: 1Gi
+      cron:
+        podSpec:
+          containers:
+            cron:
+              resources:
+                requests:
+                  cpu: 50m
+                  memory: 128Mi
+                limits:
+                  cpu: 200m
+                  memory: 512Mi
+      preview-cron:
+        podSpec:
+          containers:
+            preview-cron:
+              resources:
+                requests:
+                  cpu: 50m
+                  memory: 128Mi
+                limits:
+                  cpu: 300m
+                  memory: 512Mi
+      notify:
+        podSpec:
+          containers:
+            notify:
+              resources:
+                requests:
+                  cpu: 50m
+                  memory: 128Mi
+                limits:
+                  cpu: 200m
+                  memory: 256Mi
+      redis:
+        podSpec:
+          containers:
+            redis:
+              resources:
+                requests:
+                  cpu: 50m
+                  memory: 256Mi
+                limits:
+                  cpu: 200m
+                  memory: 512Mi
 
