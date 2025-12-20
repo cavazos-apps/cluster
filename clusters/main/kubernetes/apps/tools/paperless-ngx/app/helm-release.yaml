@@ -73,7 +73,7 @@ spec:
                 PAPERLESS_ACCOUNT_SESSION_REMEMBER: true
     cnpg:
       main:
-        # mode: recovery
+        mode: recovery
         password: ${PAPERLESS_CNPG_PASSWORD}
         backups:
           enabled: true
