@@ -24,6 +24,13 @@ spec:
     remediation:
       retries: 3
   values:
+    resources:
+      limits:
+        cpu: 200m
+        memory: 256Mi
+      requests:
+        cpu: 20m
+        memory: 64Mi
     global:
       stopAll: false
     service:

@@ -30,6 +30,13 @@ spec:
   uninstall:
     keepHistory: false
   values:
+    resources:
+      limits:
+        cpu: 600m
+        memory: 768Mi
+      requests:
+        cpu: 60m
+        memory: 160Mi
     workload:
       main:
         podSpec:
