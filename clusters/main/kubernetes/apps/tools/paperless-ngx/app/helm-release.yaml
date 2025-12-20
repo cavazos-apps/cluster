@@ -30,11 +30,11 @@ spec:
   values:
     resources:
       limits:
-        cpu: 800m
-        memory: 1024Mi
+        cpu: 2000m
+        memory: 2048Mi
       requests:
-        cpu: 100m
-        memory: 256Mi
+        cpu: 200m
+        memory: 512Mi
     credentials:
       backblaze:
         type: s3
