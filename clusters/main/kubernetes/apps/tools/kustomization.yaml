@@ -3,7 +3,7 @@ kind: Kustomization
 resources:
   - renovate/ks.yaml
   - searxng/ks.yaml
-  - pgadmin/ks.yaml
+  # - pgadmin/ks.yaml
   - newt/ks.yaml
   - actualserver/ks.yaml
   - actual-auto-sync/ks.yaml
