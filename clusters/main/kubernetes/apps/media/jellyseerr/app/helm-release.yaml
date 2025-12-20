@@ -24,6 +24,13 @@ spec:
     remediation:
       retries: 3
   values:
+    resources:
+      limits:
+        cpu: 300m
+        memory: 384Mi
+      requests:
+        cpu: 30m
+        memory: 96Mi
     global:
       stopAll: false
     credentials:

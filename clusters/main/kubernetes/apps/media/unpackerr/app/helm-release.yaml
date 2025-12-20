@@ -24,6 +24,13 @@ spec:
     remediation:
       retries: 3
   values:
+    resources:
+      limits:
+        cpu: 800m
+        memory: 1024Mi
+      requests:
+        cpu: 100m
+        memory: 256Mi
     portal:
       open:
         enabled: false
