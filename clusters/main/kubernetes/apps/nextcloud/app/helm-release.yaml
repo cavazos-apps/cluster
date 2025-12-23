@@ -66,8 +66,6 @@ spec:
               enabled: true
             src:
               enabled: true
-              trigger:
-                schedule: "0 * * * *"
       data:
         enabled: true
         type: nfs
@@ -82,8 +80,6 @@ spec:
               enabled: true
             src:
               enabled: true
-              trigger:
-                schedule: "3 * * * *"
     nextcloud:
       credentials:
         initialAdminPassword: "${NEXTCLOUD_PASS}"

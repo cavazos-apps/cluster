@@ -79,8 +79,6 @@ spec:
             enabled: true
           src:
             enabled: true
-            trigger:
-              schedule: "57 * * * *"
     cnpg:
       main:
         enabled: false
