@@ -29,9 +29,6 @@ spec:
     keepHistory: false
   values:
     resources:
-      limits:
-        cpu: 500m
-        memory: 768Mi
       requests:
         cpu: 50m
         memory: 192Mi
