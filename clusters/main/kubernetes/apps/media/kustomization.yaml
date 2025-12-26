@@ -9,7 +9,7 @@ resources:
   - bazarr/ks.yaml
   - unpackerr/ks.yaml
   - maintainerr/ks.yaml
-  - tautulli/ks.yaml
+  # - tautulli/ks.yaml
   - audiobookshelf/ks.yaml
   - jellyseerr/ks.yaml
   # - recyclarr/ks.yaml
