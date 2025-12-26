@@ -57,13 +57,13 @@ nodes:
       controlPlane: false
       nodeLabels:
         gpu: "true"
-      nodeTaints:
-        gpu: "true:NoSchedule"
+    #   nodeTaints:
+    #     gpu: "true:NoSchedule"
       nameservers:
           - 1.1.1.1
           - 1.0.0.1
       installDiskSelector:
-          size: ">= 100GB"
+          size: ">= 200GB"
       networkInterfaces:
           - interface: ens18
             addresses:
