@@ -9,7 +9,7 @@ spec:
   chart:
     spec:
       chart: app-template
-      version: 15.29.32
+      version: 15.29.43
       sourceRef:
         kind: HelmRepository
         name: truecharts
@@ -29,9 +29,6 @@ spec:
     keepHistory: false
   values:
     resources:
-      limits:
-        cpu: 500m
-        memory: 768Mi
       requests:
         cpu: 50m
         memory: 192Mi
@@ -82,8 +79,6 @@ spec:
             enabled: true
           src:
             enabled: true
-            trigger:
-              schedule: "57 * * * *"
     cnpg:
       main:
         enabled: false

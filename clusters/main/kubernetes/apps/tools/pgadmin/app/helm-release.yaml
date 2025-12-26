@@ -9,7 +9,7 @@ spec:
   chart:
     spec:
       chart: pgadmin
-      version: 19.19.2
+      version: 19.19.4
       sourceRef:
         kind: HelmRepository
         name: truecharts
@@ -31,9 +31,6 @@ spec:
     keepHistory: false
   values:
     resources:
-      limits:
-        cpu: 300m
-        memory: 384Mi
       requests:
         cpu: 30m
         memory: 96Mi

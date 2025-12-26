@@ -9,7 +9,7 @@ spec:
   chart:
     spec:
       chart: paperless-ngx
-      version: 11.35.7
+      version: 11.35.10
       sourceRef:
         kind: HelmRepository
         name: truecharts
@@ -29,9 +29,6 @@ spec:
     keepHistory: false
   values:
     resources:
-      limits:
-        cpu: 2000m
-        memory: 2048Mi
       requests:
         cpu: 200m
         memory: 512Mi

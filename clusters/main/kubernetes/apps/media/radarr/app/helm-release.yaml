@@ -9,7 +9,7 @@ spec:
   chart:
     spec:
       chart: radarr
-      version: 26.3.4
+      version: 26.3.6
       sourceRef:
         kind: HelmRepository
         name: truecharts
@@ -29,9 +29,6 @@ spec:
     keepHistory: false
   values:
     resources:
-      limits:
-        cpu: 600m
-        memory: 768Mi
       requests:
         cpu: 60m
         memory: 160Mi
@@ -92,8 +89,6 @@ spec:
               enabled: true
             src:
               enabled: true
-              trigger:
-                schedule: "30 * * * *"
       media:
         enabled: true
         type: nfs

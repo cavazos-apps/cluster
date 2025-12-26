@@ -9,7 +9,7 @@ spec:
   chart:
     spec:
       chart: peanut
-      version: 8.22.4
+      version: 8.22.6
       sourceRef:
         kind: HelmRepository
         name: truecharts
@@ -29,9 +29,6 @@ spec:
     keepHistory: false
   values:
     resources:
-      limits:
-        cpu: 200m
-        memory: 256Mi
       requests:
         cpu: 25m
         memory: 64Mi

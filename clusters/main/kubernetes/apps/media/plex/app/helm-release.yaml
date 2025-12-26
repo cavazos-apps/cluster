@@ -8,7 +8,7 @@ spec:
   chart:
     spec:
       chart: plex
-      version: 21.2.4
+      version: 21.2.6
       sourceRef:
         kind: HelmRepository
         name: truecharts
@@ -83,8 +83,6 @@ spec:
               enabled: true
             src:
               enabled: true
-              trigger:
-                schedule: "45 * * * *"
       media:
         enabled: true
         type: nfs

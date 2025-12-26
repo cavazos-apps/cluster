@@ -9,7 +9,7 @@ spec:
   chart:
     spec:
       chart: mend-renovate
-      version: 6.1.0
+      version: 6.1.2
       sourceRef:
         kind: HelmRepository
         name: truecharts
@@ -31,9 +31,6 @@ spec:
     keepHistory: false
   values:
     resources:
-      limits:
-        cpu: 600m
-        memory: 768Mi
       requests:
         cpu: 60m
         memory: 160Mi

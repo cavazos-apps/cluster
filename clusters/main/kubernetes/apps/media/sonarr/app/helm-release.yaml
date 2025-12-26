@@ -8,7 +8,7 @@ spec:
   chart:
     spec:
       chart: sonarr
-      version: 25.2.4
+      version: 25.2.6
       sourceRef:
         kind: HelmRepository
         name: truecharts
@@ -28,9 +28,6 @@ spec:
     keepHistory: false
   values:
     resources:
-      limits:
-        cpu: 600m
-        memory: 768Mi
       requests:
         cpu: 60m
         memory: 160Mi
@@ -91,8 +88,6 @@ spec:
               enabled: true
             src:
               enabled: true
-              trigger:
-                schedule: "27 * * * *"
       media:
         enabled: true
         type: nfs

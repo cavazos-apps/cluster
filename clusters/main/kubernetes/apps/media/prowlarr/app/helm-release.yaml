@@ -9,7 +9,7 @@ spec:
   chart:
     spec:
       chart: prowlarr
-      version: 21.3.5
+      version: 21.3.7
       sourceRef:
         kind: HelmRepository
         name: truecharts
@@ -29,9 +29,6 @@ spec:
     keepHistory: false
   values:
     resources:
-      limits:
-        cpu: 400m
-        memory: 512Mi
       requests:
         cpu: 40m
         memory: 128Mi
@@ -92,5 +89,3 @@ spec:
               enabled: true
             src:
               enabled: true
-              trigger:
-                schedule: "33 * * * *"
