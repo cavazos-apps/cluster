@@ -4,7 +4,7 @@ talosVersion: v1.11.6
 # renovate: datasource=docker depName=ghcr.io/siderolabs/kubelet
 kubernetesVersion: v1.34.3
 endpoint: https://${VIP}:6443
-allowSchedulingOnControlPlanes: false
+allowSchedulingOnControlPlanes: true
 additionalMachineCertSans:
     - 127.0.0.1
     - ${VIP}
@@ -82,28 +82,28 @@ nodes:
                       - siderolabs/nvidia-container-toolkit-lts
       patches:
         - "@./patches/nvidia.yaml"
-    - hostname: k8s-worker-2
-      ipAddress: 192.168.7.7
-      controlPlane: false
-      nameservers:
-          - 1.1.1.1
-          - 1.0.0.1
-      installDiskSelector:
-          size: ">= 100GB"
-      networkInterfaces:
-          - interface: ens18
-            addresses:
-                - 192.168.7.7/24
-            routes:
-                - network: 0.0.0.0/0
-                  gateway: ${GATEWAY}
-      schematic:
-          customization:
-              systemExtensions:
-                  officialExtensions:
-                      - siderolabs/iscsi-tools
-                      - siderolabs/qemu-guest-agent
-                      - siderolabs/util-linux-tools
+    # - hostname: k8s-worker-2
+    #   ipAddress: 192.168.7.7
+    #   controlPlane: false
+    #   nameservers:
+    #       - 1.1.1.1
+    #       - 1.0.0.1
+    #   installDiskSelector:
+    #       size: ">= 100GB"
+    #   networkInterfaces:
+    #       - interface: ens18
+    #         addresses:
+    #             - 192.168.7.7/24
+    #         routes:
+    #             - network: 0.0.0.0/0
+    #               gateway: ${GATEWAY}
+    #   schematic:
+    #       customization:
+    #           systemExtensions:
+    #               officialExtensions:
+    #                   - siderolabs/iscsi-tools
+    #                   - siderolabs/qemu-guest-agent
+    #                   - siderolabs/util-linux-tools
 controlPlane:
     patches:
         - "@./patches/controlplane.yaml"
