@@ -80,15 +80,6 @@ nodes:
                       - siderolabs/nvidia-container-toolkit-lts
       patches:
         - "@./patches/nvidia.yaml"
-        - |-
-            machine:
-              kubelet:
-                extraConfig:
-                    registerWithTaints:
-                      - key: gpu
-                        value: "true"
-                        effect: NoSchedule
-
     - hostname: k8s-worker-2
       ipAddress: 192.168.7.8
       controlPlane: false

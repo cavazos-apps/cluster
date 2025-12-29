@@ -58,8 +58,14 @@ spec:
             main:
               env:
                 PLEX_CLAIM: "${PLEX_CLAIM_TOKEN}"
-    nodeSelector:
-      gpu: "true"
+    affinity:
+      nodeAffinity:
+        requiredDuringSchedulingIgnoredDuringExecution:
+          nodeSelectorTerms:
+            - matchExpressions:
+                - key: gpu
+                  operator: In
+                  values: ["true"]
     ingress:
       main:
         enabled: true

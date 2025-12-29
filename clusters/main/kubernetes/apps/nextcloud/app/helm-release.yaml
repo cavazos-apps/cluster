@@ -27,8 +27,14 @@ spec:
   values:
     global:
       stopAll: false
-    nodeSelector:
-      gpu: "true"
+    affinity:
+      nodeAffinity:
+        requiredDuringSchedulingIgnoredDuringExecution:
+          nodeSelectorTerms:
+            - matchExpressions:
+                - key: gpu
+                  operator: In
+                  values: ["true"]
     credentials:
       backblaze:
         type: s3
