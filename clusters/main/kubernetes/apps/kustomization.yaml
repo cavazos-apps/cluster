@@ -2,7 +2,7 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
   - kubernetes-dashboard/ks.yaml
-  - auth
+  # - auth
   # - tools
   # - homepage/ks.yaml
   # - external
@@ -10,4 +10,4 @@ resources:
   # - observability
   # - frigate/ks.yaml
   # - nextcloud/ks.yaml
-  - immich/ks.yaml
+  # - immich/ks.yaml
