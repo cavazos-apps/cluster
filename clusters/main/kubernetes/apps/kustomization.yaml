@@ -5,7 +5,7 @@ resources:
   # - auth
   # - tools
   # - homepage/ks.yaml
-  # - external
+  - external
   - media
   # - observability
   - frigate/ks.yaml
