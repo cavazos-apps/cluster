@@ -10,4 +10,4 @@ resources:
   # - observability
   # - frigate/ks.yaml
   # - nextcloud/ks.yaml
-  # - immich/ks.yaml
+  - immich/ks.yaml
