@@ -60,11 +60,6 @@ spec:
                 PLEX_CLAIM: "${PLEX_CLAIM_TOKEN}"
     nodeSelector:
       gpu: "true"
-    tolerations:
-      - key: "gpu"
-        operator: "Equal"
-        value: "true"
-        effect: "NoSchedule"
     ingress:
       main:
         enabled: true

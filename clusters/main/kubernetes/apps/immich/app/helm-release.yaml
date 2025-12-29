@@ -103,8 +103,3 @@ spec:
       runtimeClassName: nvidia
       nodeSelector:
         gpu: "true"
-      tolerations:
-        - key: "gpu"
-          operator: "Equal"
-          value: "true"
-          effect: "NoSchedule"

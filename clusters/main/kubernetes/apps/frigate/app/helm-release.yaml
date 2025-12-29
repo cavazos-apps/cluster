@@ -45,11 +45,6 @@ spec:
         nvidia.com/gpu: 1
     nodeSelector:
       gpu: "true"
-    tolerations:
-      - key: "gpu"
-        operator: "Equal"
-        value: "true"
-        effect: "NoSchedule"
     credentials:
       backblaze:
         type: s3

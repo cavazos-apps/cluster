@@ -4,7 +4,7 @@ talosVersion: v1.11.6
 # renovate: datasource=docker depName=ghcr.io/siderolabs/kubelet
 kubernetesVersion: v1.34.3
 endpoint: https://${VIP}:6443
-allowSchedulingOnControlPlanes: true
+allowSchedulingOnControlPlanes: false
 additionalMachineCertSans:
     - 127.0.0.1
     - ${VIP}
@@ -57,8 +57,6 @@ nodes:
       controlPlane: false
       nodeLabels:
         gpu: "true"
-    #   nodeTaints:
-    #     gpu: "true:NoSchedule"
       nameservers:
           - 1.1.1.1
           - 1.0.0.1
@@ -82,28 +80,42 @@ nodes:
                       - siderolabs/nvidia-container-toolkit-lts
       patches:
         - "@./patches/nvidia.yaml"
-    # - hostname: k8s-worker-2
-    #   ipAddress: 192.168.7.7
-    #   controlPlane: false
-    #   nameservers:
-    #       - 1.1.1.1
-    #       - 1.0.0.1
-    #   installDiskSelector:
-    #       size: ">= 100GB"
-    #   networkInterfaces:
-    #       - interface: ens18
-    #         addresses:
-    #             - 192.168.7.7/24
-    #         routes:
-    #             - network: 0.0.0.0/0
-    #               gateway: ${GATEWAY}
-    #   schematic:
-    #       customization:
-    #           systemExtensions:
-    #               officialExtensions:
-    #                   - siderolabs/iscsi-tools
-    #                   - siderolabs/qemu-guest-agent
-    #                   - siderolabs/util-linux-tools
+        - |-
+            machine:
+              kubelet:
+                extraConfig:
+                    registerWithTaints:
+                      - key: gpu
+                        value: "true"
+                        effect: NoSchedule
+
+    - hostname: k8s-worker-2
+      ipAddress: 192.168.7.8
+      controlPlane: false
+      nameservers:
+          - 1.1.1.1
+          - 1.0.0.1
+      installDiskSelector:
+          size: ">= 200GB"
+      machineSpec:
+        mode: metal
+        arch: amd64
+        useUKI: false
+        secureboot: false
+      networkInterfaces:
+          - deviceSelector:
+              hardwareAddr: "f4:39:09:46:08:d2"
+            addresses:
+                - 192.168.7.8/24
+            routes:
+                - network: 0.0.0.0/0
+                  gateway: ${GATEWAY}
+      schematic:
+          customization:
+              systemExtensions:
+                  officialExtensions:
+                      - siderolabs/iscsi-tools
+                      - siderolabs/util-linux-tools
 controlPlane:
     patches:
         - "@./patches/controlplane.yaml"
@@ -119,7 +131,7 @@ controlPlane:
                 officialExtensions:
                     - siderolabs/util-linux-tools
                     - siderolabs/iscsi-tools
-                    - siderolabs/qemu-guest-agent
+                    # - siderolabs/qemu-guest-agent
     machineFiles:
         - content: |
               [plugins."io.containerd.cri.v1.images"]
@@ -153,7 +165,7 @@ worker:
                 officialExtensions:
                     - siderolabs/util-linux-tools
                     - siderolabs/iscsi-tools
-                    - siderolabs/qemu-guest-agent
+                    # - siderolabs/qemu-guest-agent
     machineFiles:
         - content: |
               [plugins."io.containerd.cri.v1.images"]
