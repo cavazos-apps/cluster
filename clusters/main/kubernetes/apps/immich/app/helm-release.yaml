@@ -97,11 +97,5 @@ spec:
         nvidia.com/gpu: 1
     podOptions:
       runtimeClassName: nvidia
-      affinity:
-        nodeAffinity:
-          requiredDuringSchedulingIgnoredDuringExecution:
-            nodeSelectorTerms:
-              - matchExpressions:
-                  - key: gpu
-                    operator: In
-                    values: ["true"]
+      nodeSelector:
+        gpu: "true"
