@@ -49,10 +49,82 @@ spec:
           nginx.ingress.kubernetes.io/force-ssl-redirect: 'true'
         hosts:
           - host: authentik.${DOMAIN_0}
-          # - host: "*.${DOMAIN_0}"
-          #   paths:
-          #     - path: /outpost.goauthentik.io
-          #       pathType: ImplementationSpecific
+          - host: autobrr.${DOMAIN_0}
+            paths:
+              - path: /outpost.goauthentik.io
+                pathType: ImplementationSpecific
+          - host: bazarr.${DOMAIN_0}
+            paths:
+              - path: /outpost.goauthentik.io
+                pathType: ImplementationSpecific
+          - host: code.home.${DOMAIN_0}
+            paths:
+              - path: /outpost.goauthentik.io
+                pathType: ImplementationSpecific
+          - host: frigate.${DOMAIN_0}
+            paths:
+              - path: /outpost.goauthentik.io
+                pathType: ImplementationSpecific
+          - host: home.${DOMAIN_0}
+            paths:
+              - path: /outpost.goauthentik.io
+                pathType: ImplementationSpecific
+          - host: kube.${DOMAIN_0}
+            paths:
+              - path: /outpost.goauthentik.io
+                pathType: ImplementationSpecific
+          - host: maintainerr.${DOMAIN_0}
+            paths:
+              - path: /outpost.goauthentik.io
+                pathType: ImplementationSpecific
+          - host: mousehole.${DOMAIN_0}
+            paths:
+              - path: /outpost.goauthentik.io
+                pathType: ImplementationSpecific
+          - host: pbs.${DOMAIN_0}
+            paths:
+              - path: /outpost.goauthentik.io
+                pathType: ImplementationSpecific
+          - host: peanut.${DOMAIN_0}
+            paths:
+              - path: /outpost.goauthentik.io
+                pathType: ImplementationSpecific
+          - host: prowlarr.${DOMAIN_0}
+            paths:
+              - path: /outpost.goauthentik.io
+                pathType: ImplementationSpecific
+          - host: pve.${DOMAIN_0}
+            paths:
+              - path: /outpost.goauthentik.io
+                pathType: ImplementationSpecific
+          - host: qbittorrent.${DOMAIN_0}
+            paths:
+              - path: /outpost.goauthentik.io
+                pathType: ImplementationSpecific
+          - host: radarr.${DOMAIN_0}
+            paths:
+              - path: /outpost.goauthentik.io
+                pathType: ImplementationSpecific
+          - host: search.${DOMAIN_0}
+            paths:
+              - path: /outpost.goauthentik.io
+                pathType: ImplementationSpecific
+          - host: seedbox.${DOMAIN_0}
+            paths:
+              - path: /outpost.goauthentik.io
+                pathType: ImplementationSpecific
+          - host: sonarr.${DOMAIN_0}
+            paths:
+              - path: /outpost.goauthentik.io
+                pathType: ImplementationSpecific
+          - host: truenas.${DOMAIN_0}
+            paths:
+              - path: /outpost.goauthentik.io
+                pathType: ImplementationSpecific
+          - host: vault.${DOMAIN_0}
+            paths:
+              - path: /outpost.goauthentik.io
+                pathType: ImplementationSpecific
         integrations:
           nginx:
             enabled: true
