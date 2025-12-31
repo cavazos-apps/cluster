@@ -49,6 +49,7 @@ spec:
           nginx:
             enabled: true
             auth:
-              type: "authentik"
-              internalHost: "authentik-http.authentik.svc.cluster.local:10230"
-              externalHost: "authentik.${DOMAIN_0}"
+              type: "authelia"
+              internalHost: "authelia.authelia.svc.cluster.local:9091"
+              externalHost: "auth.${DOMAIN_0}"
+
