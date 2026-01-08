@@ -53,6 +53,21 @@ spec:
             paths:
               - path: /
                 pathType: Prefix
+    paperless:
+      openid_connect:
+        SCOPE:
+          - openid
+          - profile
+          - email
+        OAUTH_PKCE_ENABLED: true
+        APPS:
+          - provider_id: authelia
+            name: Authelia
+            client_id: paperless
+            secret: ${AUTHELIA_CLIENT_PAPERLESS_SECRET}
+            settings:
+              server_url: https://auth.${DOMAIN_0}
+              token_auth_method: client_secret_basic
     workload:
       main:
         podSpec:
@@ -69,6 +84,8 @@ spec:
                 PAPERLESS_REDIRECT_LOGIN_TO_SSO: false
                 PAPERLESS_ACCOUNT_SESSION_REMEMBER: true
                 PAPERLESS_URL: https://paperless.${DOMAIN_0}
+                PAPERLESS_APPS: 'allauth.socialaccount.providers.openid_connect'
+                PAPERLESS_SOCIALACCOUNT_PROVIDERS: "{{ .Values.paperless | toJson }}"
     cnpg:
       main:
         mode: recovery
