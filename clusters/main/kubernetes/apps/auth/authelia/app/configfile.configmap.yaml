@@ -85,6 +85,13 @@ data:
                 subject: 'group:lldap_admin'
               - policy: 'two_factor'
                 subject: 'group:audiobookshelf'
+          paperless:
+            default_policy: 'deny'
+            rules:
+              - policy: 'two_factor'
+                subject: 'group:lldap_admin'
+              - policy: 'two_factor'
+                subject: 'group:paperless'
         clients:
             ### Nextcloud ###
 
