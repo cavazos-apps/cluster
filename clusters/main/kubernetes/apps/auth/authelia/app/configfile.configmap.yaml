@@ -74,8 +74,8 @@ data:
           actual_budget:
             default_policy: 'deny'
             rules:
-              - policy: 'two_factor'
-                subject: 'group:lldap_admin'
+              # - policy: 'two_factor'
+              #   subject: 'group:lldap_admin'
               - policy: 'two_factor'
                 subject: 'group:actual_budget'
           audiobookshelf:
