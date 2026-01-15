@@ -68,5 +68,5 @@ spec:
                 CRON_SCHEDULE: "0 */6 * * *"
                 ACTUAL_BUDGET_SYNC_IDS: "${ACTUAL_BUDGET_SYNC_IDS}"
                 ENCRYPTION_PASSWORDS: "${ACTUAL_ENCRYPTION_PASSWORDS}"
-                RUN_ON_START: false
+                RUN_ON_START: true
                 TIMEZONE: "America/New_York"
