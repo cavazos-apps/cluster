@@ -35,9 +35,9 @@ spec:
     global:
       stopAll: false
     image:
-      repository: seriouslag/actual-auto-sync
+      repository: cavazosapps/actual-auto-sync
       pullPolicy: IfNotPresent
-      tag: 26.1.0.24
+      tag: 26.1.0.1
     service:
       main:
         enabled: false
