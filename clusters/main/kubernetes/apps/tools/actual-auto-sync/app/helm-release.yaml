@@ -37,7 +37,7 @@ spec:
     image:
       repository: cavazosapps/actual-auto-sync
       pullPolicy: IfNotPresent
-      tag: 9b2dcc06
+      tag: 26.1.0.3
     service:
       main:
         enabled: false
