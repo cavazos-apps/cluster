@@ -6,6 +6,7 @@ resources:
   # - pgadmin/ks.yaml
   - newt/ks.yaml
   - actualserver/ks.yaml
-  # - actual-auto-sync/ks.yaml
+  - actual-auto-sync/ks.yaml
   # - couchdb/ks.yaml
   - paperless-ngx/ks.yaml
+  - actual-auto-sync-copy/ks.yaml
