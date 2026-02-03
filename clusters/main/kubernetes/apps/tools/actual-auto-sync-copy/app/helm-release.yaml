@@ -37,7 +37,7 @@ spec:
     image:
       repository: seriouslag/actual-auto-sync
       pullPolicy: IfNotPresent
-      tag: 26.1.0.24
+      tag: 26.2.0.25
     service:
       main:
         enabled: false
