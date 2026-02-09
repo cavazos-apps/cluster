@@ -38,19 +38,16 @@ spec:
         accessKey: "${BACKBLAZE_ID}"
         secretKey: "${BACKBLAZE_KEY}"
         encrKey: "${BACKBLAZE_KEY}"
-    ingress:
+    service:
       main:
         enabled: true
-        ingressClassName: external
-        integrations:
-          certManager:
+        externalIP: ${TEAMSPEAK_IP}
+        ports:
+          main:
             enabled: true
-            certificateIssuer: domain-0-le-prod
-        hosts:
-          - host: ts.${DOMAIN_0}
-            paths:
-              - path: /
-                pathType: Prefix
+            port: 10500
+            protocol: http
+        type: LoadBalancer
     persistence:
       data:
         volsync:
