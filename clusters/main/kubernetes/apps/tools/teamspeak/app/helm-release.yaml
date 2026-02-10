@@ -83,8 +83,6 @@ spec:
           #   targetPort: 10080
           #   protocol: tcp
 
-
-
     persistence:
       data:
         enabled: true
