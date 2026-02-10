@@ -66,6 +66,8 @@ spec:
         type: LoadBalancer
         externalIP: ${TEAMSPEAK_IP}
         ports:
+          main:
+            enabled: false
           voice:
             enabled: true
             port: 9987
