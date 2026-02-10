@@ -8,28 +8,34 @@ spec:
   interval: 15m
   chart:
     spec:
-      chart: teamspeak3
-      version: 13.13.16
+      chart: app-template
+      version: 15.29.83
       sourceRef:
         kind: HelmRepository
         name: truecharts
         namespace: flux-system
       interval: 15m
+
   timeout: 20m
   maxHistory: 3
-  driftDetection:
-    mode: warn
+
   install:
     createNamespace: true
     remediation:
       retries: 3
+
   upgrade:
     cleanupOnFail: true
     remediation:
       retries: 3
+
   uninstall:
     keepHistory: false
+
   values:
+    global:
+      stopAll: false
+
     credentials:
       backblaze:
         type: s3
@@ -38,18 +44,45 @@ spec:
         accessKey: "${BACKBLAZE_ID}"
         secretKey: "${BACKBLAZE_KEY}"
         encrKey: "${BACKBLAZE_KEY}"
+
+    image:
+      repository: teamspeaksystems/teamspeak6-server
+      tag: latest
+      pullPolicy: IfNotPresent
+
+    resources:
+      requests:
+        cpu: 50m
+        memory: 256Mi
+      limits:
+        memory: 512Mi
+
+    securityContext:
+      container:
+        readOnlyRootFilesystem: false
+
     service:
       main:
-        enabled: true
+        type: LoadBalancer
         externalIP: ${TEAMSPEAK_IP}
         ports:
-          main:
+          voice:
             enabled: true
-            port: 10500
-            protocol: http
-        type: LoadBalancer
+            port: 9987
+            protocol: udp
+          filetransfer:
+            enabled: true
+            port: 30033
+            protocol: tcp
+          # webquery:
+          #   enabled: true
+          #   port: 10080
+          #   protocol: tcp
+
     persistence:
       data:
+        enabled: true
+        mountPath: /var/tsserver
         volsync:
         - name: data
           type: restic
@@ -58,12 +91,18 @@ spec:
             enabled: true
           src:
             enabled: true
-      config:
-        volsync:
-        - name: config
-          type: restic
-          credentials: backblaze
-          dest:
-            enabled: true
-          src:
-            enabled: true
+
+    workload:
+      main:
+        podSpec:
+          containers:
+            main:
+              env:
+                TSSERVER_LICENSE_ACCEPTED: accept
+              probes:
+                liveness:
+                  enabled: false
+                readiness:
+                  enabled: false
+                startup:
+                  enabled: false
