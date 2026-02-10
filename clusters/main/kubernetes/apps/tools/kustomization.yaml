@@ -10,4 +10,4 @@ resources:
   # - couchdb/ks.yaml
   - paperless-ngx/ks.yaml
   - actual-auto-sync-copy/ks.yaml
-  - teamspeak/ks.yaml
+  # - teamspeak/ks.yaml
