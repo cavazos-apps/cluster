@@ -47,7 +47,7 @@ spec:
 
     image:
       repository: teamspeaksystems/teamspeak6-server
-      tag: latest
+      tag: v6.0.0-beta8
       pullPolicy: IfNotPresent
 
     resources:
@@ -67,7 +67,7 @@ spec:
         type: LoadBalancer
         externalIP: ${TEAMSPEAK_IP}
         ports:
-          voice:
+          main:
             enabled: true
             port: 9987
             targetPort: 9987
@@ -82,6 +82,7 @@ spec:
           #   port: 10080
           #   targetPort: 10080
           #   protocol: tcp
+
 
 
     persistence:
