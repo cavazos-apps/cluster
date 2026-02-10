@@ -63,23 +63,26 @@ spec:
 
     service:
       main:
+        enabled: true
         type: LoadBalancer
         externalIP: ${TEAMSPEAK_IP}
         ports:
-          main:
-            enabled: false
           voice:
             enabled: true
             port: 9987
+            targetPort: 9987
             protocol: udp
           filetransfer:
             enabled: true
             port: 30033
+            targetPort: 30033
             protocol: tcp
           # webquery:
           #   enabled: true
           #   port: 10080
+          #   targetPort: 10080
           #   protocol: tcp
+
 
     persistence:
       data:
