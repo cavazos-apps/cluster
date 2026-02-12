@@ -31,6 +31,13 @@ spec:
   values:
     ## set stopAll to "true" if you do not want to use blocky
     # and/or disable its service
+    topologySpreadConstraints:
+      - maxSkew: 1
+        topologyKey: kubernetes.io/hostname
+        whenUnsatisfiable: DoNotSchedule
+        labelSelector:
+          matchLabels:
+            app.kubernetes.io/name: blocky
     global:
       stopAll: false
     blocking:
