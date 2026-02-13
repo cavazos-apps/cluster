@@ -11,3 +11,4 @@ resources:
   - paperless-ngx/ks.yaml
   - actual-auto-sync-copy/ks.yaml
   # - teamspeak/ks.yaml
+  - mumble/ks.yaml
