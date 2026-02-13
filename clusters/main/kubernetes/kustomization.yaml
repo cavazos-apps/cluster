@@ -8,3 +8,4 @@ resources:
   - system
   - networking
   - apps
+  # - testing
