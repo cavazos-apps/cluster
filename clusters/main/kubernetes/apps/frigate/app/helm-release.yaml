@@ -55,7 +55,7 @@ spec:
       backblaze:
         type: s3
         url: "${BACKBLAZE_URL}"
-        bucket: "${BACKBLAZE_BUCKET}-frigate"
+        bucket: "${BACKBLAZE_BUCKET}"
         accessKey: "${BACKBLAZE_ID}"
         secretKey: "${BACKBLAZE_KEY}"
         encrKey: "${BACKBLAZE_KEY}"
