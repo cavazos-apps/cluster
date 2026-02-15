@@ -1,14 +1,14 @@
 apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
 metadata:
-  name: jellyseerr
-  namespace: jellyseerr
+  name: seerr
+  namespace: seerr
 spec:
   interval: 5m
   chart:
     spec:
-      chart: jellyseerr
-      version: 13.13.24
+      chart: seerr
+      version: 13.13.21
       sourceRef:
         kind: HelmRepository
         name: truecharts
@@ -34,7 +34,7 @@ spec:
       backblaze:
         type: s3
         url: "${BACKBLAZE_URL}"
-        bucket: "${BACKBLAZE_BUCKET}-jellyseerr"
+        bucket: "${BACKBLAZE_BUCKET}"
         accessKey: "${BACKBLAZE_ID}"
         secretKey: "${BACKBLAZE_KEY}"
         encrKey: "${BACKBLAZE_KEY}"
@@ -47,7 +47,7 @@ spec:
             enabled: true
             certificateIssuer: domain-0-le-prod
         hosts:
-          - host: jellyseerr.${DOMAIN_0}
+          - host: seerr.${DOMAIN_0}
     persistence:
       config:
         volsync:
