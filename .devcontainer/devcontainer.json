@@ -35,5 +35,8 @@
         "GitHub.copilot"
       ]
     }
-  }
+  },
+  "mounts": [
+    "source=${localEnv:HOME}/.kube/config,target=/root/.kube/config,type=bind"
+  ]
 }
