@@ -38,6 +38,12 @@ spec:
         accessKey: "${BACKBLAZE_ID}"
         secretKey: "${BACKBLAZE_KEY}"
         encrKey: "${BACKBLAZE_KEY}"
+    workload:
+      main:
+        podSpec:
+          initContainers:
+            initconfig:
+              enabled: false
     addons:
       codeserver:
         enabled: true
