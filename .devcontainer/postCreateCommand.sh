@@ -16,3 +16,19 @@ fisher install PatrickF1/fzf.fish
 if ! grep -q "venv /workspaces/" .venv/pyvenv.cfg; then
     rm -rf .venv
 fi
+
+# Ensure GitHub SSH config is present (use port 443 for restricted networks)
+ssh_config="$HOME/.ssh/config"
+mkdir -p "$HOME/.ssh"
+touch "$ssh_config"
+chmod 700 "$HOME/.ssh"
+chmod 600 "$ssh_config"
+
+if ! grep -q "^Host github.com$" "$ssh_config"; then
+    cat >>"$ssh_config" <<'EOF'
+Host github.com
+    Hostname ssh.github.com
+    Port 443
+    User git
+EOF
+fi
