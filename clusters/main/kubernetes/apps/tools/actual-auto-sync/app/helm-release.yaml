@@ -70,3 +70,4 @@ spec:
                 ENCRYPTION_PASSWORDS: "${ACTUAL_ENCRYPTION_PASSWORD_USER_1},${ACTUAL_ENCRYPTION_PASSWORD_USER_2}"
                 RUN_ON_START: true
                 TIMEZONE: "America/New_York"
+                LOG_LEVEL: "error"
