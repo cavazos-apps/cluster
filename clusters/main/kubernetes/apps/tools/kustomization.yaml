@@ -9,4 +9,4 @@ resources:
   - actual-auto-sync/ks.yaml
   # - couchdb/ks.yaml
   # - paperless-ngx/ks.yaml
-  - actual-auto-sync-copy/ks.yaml
+  # - actual-auto-sync-copy/ks.yaml
