@@ -37,7 +37,7 @@ spec:
     image:
       repository: seriouslag/actual-auto-sync
       pullPolicy: IfNotPresent
-      tag: v26.2.0.30
+      tag: pr-72-550dd305
     service:
       main:
         enabled: false
@@ -66,8 +66,8 @@ spec:
                 ACTUAL_SERVER_URL: http://actualserver.actualserver.svc.cluster.local:10293
                 ACTUAL_SERVER_PASSWORD: "${ACTUAL_SERVER_PASSWORD}"
                 CRON_SCHEDULE: "0 */6 * * *"
-                ACTUAL_BUDGET_SYNC_IDS: "${ACTUAL_BUDGET_SYNC_ID_USER_1}"
-                ENCRYPTION_PASSWORDS: "${ACTUAL_ENCRYPTION_PASSWORD_USER_1}"
+                ACTUAL_BUDGET_SYNC_IDS: "${ACTUAL_BUDGET_SYNC_ID_USER_1},${ACTUAL_BUDGET_SYNC_ID_USER_2}"
+                ENCRYPTION_PASSWORDS: "${ACTUAL_ENCRYPTION_PASSWORD_USER_1},${ACTUAL_ENCRYPTION_PASSWORD_USER_2}"
                 RUN_ON_START: true
                 TIMEZONE: "America/New_York"
-                LOG_LEVEL: "error"
+                LOG_LEVEL: "debug"
