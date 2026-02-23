@@ -10,7 +10,7 @@ data:
       cookies:
         - domain: ${DOMAIN_0}
           authelia_url: "https://auth.${DOMAIN_0}"
-          default_redirection_url: "https://home.${DOMAIN_0}"
+          default_redirection_url: "https://google.com"
 
     access_control:
       default_policy: deny
