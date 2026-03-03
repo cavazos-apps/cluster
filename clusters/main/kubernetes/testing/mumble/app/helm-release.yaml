@@ -47,7 +47,7 @@ spec:
 
     image:
       repository: mumblevoip/mumble-server
-      tag: v1.5.857
+      tag: v1.6.870
       pullPolicy: IfNotPresent
 
     resources:
