@@ -96,15 +96,15 @@ spec:
         recovery:
           credentials: backblaze
     persistence:
-      data:
-        volsync:
-          - name: data
-            type: restic
-            credentials: backblaze
-            dest:
-              enabled: true
-            src:
-              enabled: true
+      # data:
+      #   volsync:
+      #     - name: data
+      #       type: restic
+      #       credentials: backblaze
+      #       dest:
+      #         enabled: true
+      #       src:
+      #         enabled: true
       consume:
         enabled: true
         type: nfs
