@@ -12,4 +12,4 @@ resources:
   - audiobookshelf/ks.yaml
   - seerr/ks.yaml
   - recyclarr/ks.yaml
-  # - tautulli/ks.yaml
+  # - tautulli/ks.yaml  - fetcharr/ks.yaml

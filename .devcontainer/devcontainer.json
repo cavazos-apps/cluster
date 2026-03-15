@@ -35,6 +35,6 @@
     }
   },
   "mounts": [
-    "source=${localEnv:HOME}/.kube/config,target=/root/.kube/config,type=bind"
+    "source=${localEnv:HOME}/.kube/config,target=/config/.kube/config,type=bind"
   ]
 }
