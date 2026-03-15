@@ -44,6 +44,11 @@ spec:
         ports:
           main:
             enabled: false
+    persistence:
+      cache:
+        enabled: true
+        type: emptyDir
+        mountPath: /cache
     workload:
       main:
         podSpec:
