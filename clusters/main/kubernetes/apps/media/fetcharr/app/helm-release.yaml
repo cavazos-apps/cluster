@@ -65,6 +65,7 @@ spec:
                 VERIFY_CERTS: false
                 SEARCH_AMOUNT: 5
                 USE_CACHE: false
+                USE_CUTOFF: true
                 RADARR_0_URL: http://radarr.radarr.svc.cluster.local:7878
                 RADARR_0_API_KEY: ${RADARR_KEY}
                 SONARR_0_URL: http://sonarr.sonarr.svc.cluster.local:8989
