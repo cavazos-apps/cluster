@@ -27,10 +27,10 @@ spec:
   uninstall:
     keepHistory: false
   values:
-    resources:
-      requests:
-        cpu: 512m
-        memory: 1024Mi
+    # resources:
+    #   requests:
+    #     cpu: 512m
+    #     memory: 1024Mi
     global:
       stopAll: false
     credentials:
