@@ -3,7 +3,7 @@ kind: Kustomization
 resources:
   - plex/ks.yaml
   - prowlarr/ks.yaml
-  # - sonarr/ks.yaml
+  - sonarr/ks.yaml
   - radarr/ks.yaml
   - qbittorrent/ks.yaml
   - bazarr/ks.yaml
