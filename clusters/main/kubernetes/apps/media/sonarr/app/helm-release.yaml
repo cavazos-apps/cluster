@@ -46,9 +46,8 @@ spec:
         podSpec:
           containers:
             main:
-              probes:
-                liveness:
-                  enabled: false
+              env:
+                SONARR__LOG__SYSLOGLEVEL: "trace"
     ingress:
       main:
         enabled: true
