@@ -43,6 +43,14 @@ spec:
         accessKey: "${BACKBLAZE_ID}"
         secretKey: "${BACKBLAZE_KEY}"
         encrKey: "${BACKBLAZE_KEY}"
+    workload:
+      main:
+        podSpec:
+          containers:
+            main:
+              probes:
+                liveness:
+                  enabled: false
     ingress:
       main:
         enabled: true
