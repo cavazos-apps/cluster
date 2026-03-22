@@ -29,8 +29,8 @@ spec:
   values:
     resources:
       requests:
-        cpu: 128m
-        memory: 500Mi
+        # cpu: 128m
+        memory: 2500Mi
     global:
       stopAll: false
     credentials:
