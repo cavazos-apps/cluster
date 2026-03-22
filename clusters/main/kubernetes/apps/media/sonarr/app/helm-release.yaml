@@ -32,7 +32,7 @@ spec:
         cpu: 128m
         memory: 256Mi
       limits:
-        memory: 12Gi
+        memory: 8Gi
     global:
       stopAll: false
     credentials:
