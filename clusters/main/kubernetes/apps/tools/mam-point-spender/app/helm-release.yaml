@@ -64,4 +64,4 @@ spec:
                   enabled: false
               env:
                 MAM_ID: ${MAM_ID}
-                MAM_VIP: 1
+                MAM_VIP: 0
