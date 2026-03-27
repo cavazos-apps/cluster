@@ -14,3 +14,4 @@ resources:
   - generic-device-plugin/ks.yaml
   - nvidia-device-plugin/ks.yaml
   # - openebs/ks.yaml
+  - system-upgrade
