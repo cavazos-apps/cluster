@@ -19,8 +19,6 @@ data:
             - ${DOMAIN_0}
             - '*.${DOMAIN_0}'
           policy: two_factor
-          subject:
-            - 'group:lldap_admin'
         - domain: '*.${DOMAIN_0}'
           policy: 'bypass'
           resources:
