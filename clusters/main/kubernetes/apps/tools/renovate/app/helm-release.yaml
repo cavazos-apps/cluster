@@ -46,8 +46,9 @@ spec:
                 MEND_RNV_GITHUB_APP_KEY: ${RENOVATE_GITHUB_APP_KEY}
                 MEND_RNV_WEBHOOK_SECRET: ${RENOVATE_WEBHOOK_SECRET}
                 MEND_RNV_PLATFORM: github
-                MEND_RNV_AUTODISCOVER_FILTER: "cavazos-apps/cluster"
+                MEND_RNV_AUTODISCOVER_FILTER: ${RENOVATE_REPOS}
                 MEND_RNV_SERVER_PORT: "{{ .Values.service.main.ports.main.port }}"
+                MEND_RNV_USERNAME: ${RENOVATE_USERNAME}
     ingress:
       main:
         enabled: true
