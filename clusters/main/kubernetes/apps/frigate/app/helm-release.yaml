@@ -28,10 +28,6 @@ spec:
   uninstall:
     keepHistory: false
   values:
-    image:
-      repository: ghcr.io/blakeblackshear/frigate
-      pullPolicy: IfNotPresent
-      tag: 0.17.1-tensorrt@sha256:a8d21fae3d49aea25384d56eec20a0414e24bae91b17d5f9e8f9b2f89d574a3f
     service:
       main:
         enabled: true
@@ -104,6 +100,7 @@ spec:
           runtimeClassName: nvidia
           containers:
             main:
+              imageSelector: tensorrtImage
               advanced: false
               envList:
               - name: PLUS_API_KEY
