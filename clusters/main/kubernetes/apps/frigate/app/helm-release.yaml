@@ -98,10 +98,6 @@ spec:
         server: ${TRUENAS_IP}
         path: ${MEDIA_NFS}/nvr
         mountPath: "/media"
-      coral:
-        enabled: true
-        type: device
-        hostPath: /dev/bus/usb
     workload:
       main:
         podSpec:
