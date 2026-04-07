@@ -37,7 +37,7 @@ spec:
     image:
       repository: egg82/fetcharr
       pullPolicy: IfNotPresent
-      tag: 2.1.1
+      tag: 2.2.0
     service:
       main:
         enabled: false
