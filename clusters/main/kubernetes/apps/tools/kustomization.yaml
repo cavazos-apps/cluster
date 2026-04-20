@@ -5,8 +5,8 @@ resources:
   - searxng/ks.yaml
   # - pgadmin/ks.yaml
   - newt/ks.yaml
-  - actualserver/ks.yaml
-  - actual-auto-sync/ks.yaml
+  # - actualserver/ks.yaml
+  # - actual-auto-sync/ks.yaml
   # - couchdb/ks.yaml
   # - paperless-ngx/ks.yaml
   # - mam-point-spender/ks.yaml
