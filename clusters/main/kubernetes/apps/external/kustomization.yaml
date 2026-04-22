@@ -8,3 +8,4 @@ resources:
   - media
   - amp/ks.yaml
   - immich/ks.yaml
+  - komodo/ks.yaml
