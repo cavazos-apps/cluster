@@ -8,5 +8,5 @@ resources:
   - actualserver/ks.yaml
   - actual-auto-sync/ks.yaml
   # - couchdb/ks.yaml
-  # - paperless-ngx/ks.yaml
+  - paperless-ngx/ks.yaml
   # - mam-point-spender/ks.yaml
