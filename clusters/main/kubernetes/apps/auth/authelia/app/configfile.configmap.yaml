@@ -231,7 +231,6 @@ data:
             authorization_policy: 'vaultwarden'
             require_pkce: true
             pkce_challenge_method: 'S256'
-            claims_policy: 'vaultwarden'
             redirect_uris:
               - 'https://vault.${DOMAIN_0}/identity/connect/oidc-signin'
             scopes:
