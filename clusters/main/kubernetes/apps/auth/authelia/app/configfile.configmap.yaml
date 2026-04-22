@@ -90,6 +90,14 @@ data:
                 subject: 'group:lldap_admin'
               - policy: 'two_factor'
                 subject: 'group:paperless'
+          vaultwarden:
+            default_policy: 'deny'
+            rules:
+              - policy: 'two_factor'
+                subject: 'group:lldap_admin'
+              - policy: 'two_factor'
+                subject: 'group:vaultwarden_users'
+
         clients:
             ### Nextcloud ###
           - client_id: 'nextcloud'
