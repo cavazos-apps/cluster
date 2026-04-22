@@ -39,8 +39,8 @@ nodes:
       machineSpec:
         mode: metal
         arch: amd64
-        useUKI: false
-        secureboot: false
+        useUKI: true
+        secureboot: true
       networkInterfaces:
           # suffix is the adapter mac adres.
           - deviceSelector:
@@ -81,7 +81,7 @@ nodes:
     #   patches:
     #     - "@./patches/nvidia.yaml"
     - hostname: k8s-worker-1
-      ipAddress: 192.168.7.8
+      ipAddress: 192.168.7.20
       controlPlane: false
       nameservers:
           - 1.1.1.1
@@ -91,8 +91,8 @@ nodes:
       machineSpec:
         mode: metal
         arch: amd64
-        useUKI: false
-        secureboot: false
+        useUKI: true
+        secureboot: true
       networkInterfaces:
           - deviceSelector:
               hardwareAddr: "f4:39:09:46:08:d2"
