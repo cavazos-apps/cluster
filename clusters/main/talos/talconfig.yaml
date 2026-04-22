@@ -80,7 +80,7 @@ nodes:
     #                   - siderolabs/nvidia-container-toolkit-lts
     #   patches:
     #     - "@./patches/nvidia.yaml"
-    - hostname: k8s-worker-2
+    - hostname: k8s-worker-1
       ipAddress: 192.168.7.8
       controlPlane: false
       nameservers:
@@ -97,7 +97,7 @@ nodes:
           - deviceSelector:
               hardwareAddr: "f4:39:09:46:08:d2"
             addresses:
-                - 192.168.7.8/24
+                - 192.168.7.20/24
             routes:
                 - network: 0.0.0.0/0
                   gateway: ${GATEWAY}
