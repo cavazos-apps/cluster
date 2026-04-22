@@ -7,7 +7,7 @@ resources:
   - radarr/ks.yaml
   - qbittorrent/ks.yaml
   - bazarr/ks.yaml
-  # - unpackerr/ks.yaml
+  - unpackerr/ks.yaml
   - maintainerr/ks.yaml
   - audiobookshelf/ks.yaml
   - seerr/ks.yaml
