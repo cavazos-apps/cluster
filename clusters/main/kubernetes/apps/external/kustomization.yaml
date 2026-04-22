@@ -7,3 +7,4 @@ resources:
   - router/ks.yaml
   - media
   - amp/ks.yaml
+  - immich/ks.yaml
