@@ -9,3 +9,4 @@ resources:
   - amp/ks.yaml
   - immich/ks.yaml
   - komodo/ks.yaml
+  - plex/ks.yaml
