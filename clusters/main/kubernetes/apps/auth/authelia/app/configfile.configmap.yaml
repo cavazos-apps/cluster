@@ -92,7 +92,6 @@ data:
                 subject: 'group:paperless'
         clients:
             ### Nextcloud ###
-
           - client_id: 'nextcloud'
             client_name: 'NextCloud'
             client_secret: {{ secret "/config/secret/clients_nextcloud_client_secret" }}
@@ -118,7 +117,6 @@ data:
             pre_configured_consent_duration: '90d'
 
             ### Immich ###
-
           - client_id: 'immich'
             client_name: 'immich'
             client_secret: {{ secret "/config/secret/clients_immich_client_secret" }}
@@ -144,7 +142,6 @@ data:
             pre_configured_consent_duration: '90d'
 
             ### Actual Budget ###
-
           - client_id: 'actual-budget'
             client_name: 'Actual Budget'
             client_secret: {{ secret "/config/secret/clients_actual_budget_client_secret" }}
@@ -169,7 +166,6 @@ data:
             pre_configured_consent_duration: '90d'
 
             ### Audiobookshelf ###
-
           - client_id: 'audiobookshelf'
             client_name: 'audiobookshelf'
             client_secret: {{ secret "/config/secret/clients_audiobookshelf_client_secret" }}
@@ -196,7 +192,6 @@ data:
             pre_configured_consent_duration: '90d'
 
             ### Paperless-NGX ###
-
           - client_id: 'paperless'
             client_name: 'Paperless'
             client_secret: {{ secret "/config/secret/clients_paperless_client_secret" }}
@@ -219,3 +214,28 @@ data:
             userinfo_signed_response_alg: 'none'
             token_endpoint_auth_method: 'client_secret_basic'
             pre_configured_consent_duration: '90d'
+
+            ### Vaultwarden
+          - client_id: 'vaultwarden'
+            client_name: 'Vaultwarden'
+            client_secret: {{ secret "/config/secret/clients_vaultwarden_client_secret" }}
+            public: false
+            authorization_policy: 'vaultwarden'
+            require_pkce: true
+            pkce_challenge_method: 'S256'
+            claims_policy: 'vaultwarden'
+            redirect_uris:
+              - 'https://vault.${DOMAIN_0}/identity/connect/oidc-signin'
+            scopes:
+              - 'openid'
+              - 'offline_access'
+              - 'profile'
+              - 'email'
+            response_types:
+              - 'code'
+            grant_types:
+              - 'authorization_code'
+              - 'refresh_token'
+            access_token_signed_response_alg: 'none'
+            userinfo_signed_response_alg: 'none'
+            token_endpoint_auth_method: 'client_secret_basic'
