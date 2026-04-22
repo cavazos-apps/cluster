@@ -114,3 +114,25 @@ spec:
         security: starttls
         user: ${SMTP_PROTON_EMAIL}
         password: ${SMTP_PROTON_PASS_VAULTWARDEN}
+
+    workload:
+      main:
+        podSpec:
+          containers:
+            main:
+              probes:
+                liveness:
+                  enabled: false
+                readiness:
+                  enabled: false
+                startup:
+                  enabled: false
+              env:
+                SSO_ENABLED: true
+                SSO_ONLY: false
+                SSO_SIGNUPS_MATCH_EMAIL: true
+                SSO_AUTHORITY: https://auth.${DOMAIN_0}
+                SSO_SCOPES: "email profile offline_access openid"
+                SSO_PKCE: true
+                SSO_CLIENT_ID: vaultwarden
+                SSO_CLIENT_SECRET: "${AUTHELIA_CLIENT_VAULTWARDEN_SECRET}"
