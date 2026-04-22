@@ -73,7 +73,7 @@ spec:
               port: 36107
         ingress:
           enabled: true
-          ingressClassName: internal
+          ingressClassName: external
           hosts:
           - host: code.home.${DOMAIN_0}
             paths:

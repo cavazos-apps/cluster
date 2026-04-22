@@ -63,7 +63,7 @@ spec:
     ingress:
       main:
         enabled: true
-        ingressClassName: internal
+        ingressClassName: external
         hosts:
           - host: qbittorrent.${DOMAIN_0}
             paths:
