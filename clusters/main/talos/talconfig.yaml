@@ -4,7 +4,7 @@ talosVersion: v1.12.6
 # renovate: datasource=docker depName=ghcr.io/siderolabs/kubelet
 kubernetesVersion: v1.35.3
 endpoint: https://${VIP}:6443
-allowSchedulingOnControlPlanes: false
+allowSchedulingOnControlPlanes: true
 additionalMachineCertSans:
     - 127.0.0.1
     - ${VIP}
@@ -52,34 +52,34 @@ nodes:
                   gateway: ${GATEWAY}
             vip:
                 ip: ${VIP}
-    - hostname: k8s-worker-1
-      ipAddress: 192.168.7.6
-      controlPlane: false
-      nodeLabels:
-        gpu: "true"
-      nameservers:
-          - 1.1.1.1
-          - 1.0.0.1
-      installDiskSelector:
-          size: ">= 200GB"
-      networkInterfaces:
-          - interface: ens18
-            addresses:
-                - 192.168.7.6/24
-            routes:
-                - network: 0.0.0.0/0
-                  gateway: ${GATEWAY}
-      schematic:
-          customization:
-              systemExtensions:
-                  officialExtensions:
-                      - siderolabs/iscsi-tools
-                      - siderolabs/qemu-guest-agent
-                      - siderolabs/util-linux-tools
-                      - siderolabs/nonfree-kmod-nvidia-lts
-                      - siderolabs/nvidia-container-toolkit-lts
-      patches:
-        - "@./patches/nvidia.yaml"
+    # - hostname: k8s-worker-1
+    #   ipAddress: 192.168.7.6
+    #   controlPlane: false
+    #   nodeLabels:
+    #     gpu: "true"
+    #   nameservers:
+    #       - 1.1.1.1
+    #       - 1.0.0.1
+    #   installDiskSelector:
+    #       size: ">= 200GB"
+    #   networkInterfaces:
+    #       - interface: ens18
+    #         addresses:
+    #             - 192.168.7.6/24
+    #         routes:
+    #             - network: 0.0.0.0/0
+    #               gateway: ${GATEWAY}
+    #   schematic:
+    #       customization:
+    #           systemExtensions:
+    #               officialExtensions:
+    #                   - siderolabs/iscsi-tools
+    #                   - siderolabs/qemu-guest-agent
+    #                   - siderolabs/util-linux-tools
+    #                   - siderolabs/nonfree-kmod-nvidia-lts
+    #                   - siderolabs/nvidia-container-toolkit-lts
+    #   patches:
+    #     - "@./patches/nvidia.yaml"
     - hostname: k8s-worker-2
       ipAddress: 192.168.7.8
       controlPlane: false
