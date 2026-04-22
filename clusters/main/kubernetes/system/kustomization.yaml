@@ -11,7 +11,7 @@ resources:
   # - spegel/ks.yaml
   - system-upgrade-controller/ks.yaml
   - volsync/ks.yaml
-  - generic-device-plugin/ks.yaml
-  - nvidia-device-plugin/ks.yaml
+  # - generic-device-plugin/ks.yaml
+  # - nvidia-device-plugin/ks.yaml
   # - openebs/ks.yaml
   - system-upgrade
