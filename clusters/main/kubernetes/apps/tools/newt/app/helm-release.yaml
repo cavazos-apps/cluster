@@ -71,7 +71,12 @@ spec:
                 NEWT_ID: ${NEWT_ID}
                 NEWT_SECRET: ${NEWT_SECRET}
                 HEALTH_FILE: /tmp/newt-health
-                XDG_CONFIG_HOME: /tmp
     cnpg:
       main:
         enabled: false
+    persistence:
+      config:
+        enabled: true
+        type: emptyDir
+        mountPath: /.config
+        targetSelectAll: true
