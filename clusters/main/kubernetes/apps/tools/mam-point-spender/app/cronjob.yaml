@@ -38,7 +38,7 @@ data:
       cat ${WORKDIR}/MAM.json
       echo "=== end ==="
 
-MAMUID=`jq .uid < ${WORKDIR}/MAM.json 2>/dev/null`
+      MAMUID=`jq .uid < ${WORKDIR}/MAM.json 2>/dev/null`
 
       echo "=== Raw response ==="
       cat ${WORKDIR}/MAM.json
