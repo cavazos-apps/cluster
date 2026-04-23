@@ -32,6 +32,11 @@ data:
       fi
 
       MAMUID=`curl -s -b "mam_id=${MAMID}" -c ${WORKDIR}/MAM.cookies https://www.myanonamouse.net/jsonLoad.php?snatch_summary | tee ${WORKDIR}/MAM.json | jq .uid 2>/dev/null`
+
+      echo "=== Raw response ==="
+      cat ${WORKDIR}/MAM.json
+      echo "=== End response ==="
+
       if [ "${MAMUID}x" = "x" ]
       then
         echo " => Cannot create new session!"
