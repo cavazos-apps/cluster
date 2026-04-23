@@ -51,6 +51,13 @@ spec:
           certManager:
             enabled: true
             certificateIssuer: domain-0-le-prod
+    service:
+      main:
+        enabled: true
+        ports:
+          main:
+            enabled: true
+            port: 8181
     persistence:
       config:
         volsync:
