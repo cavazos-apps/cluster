@@ -10,3 +10,4 @@ resources:
   - immich/ks.yaml
   - komodo/ks.yaml
   - plex/ks.yaml
+  - frigate/ks.yaml
