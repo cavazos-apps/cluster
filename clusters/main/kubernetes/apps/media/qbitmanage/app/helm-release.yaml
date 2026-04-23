@@ -77,3 +77,9 @@ spec:
             enabled: true
           src:
             enabled: true
+      downloads:
+        enabled: true
+        type: nfs
+        server: ${TRUENAS_IP}
+        path: ${DOWNLOADS_NFS}
+        mountPath: ${DOWNLOADS_LOCAL}
