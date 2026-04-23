@@ -85,3 +85,15 @@ spec:
               enabled: true
             src:
               enabled: true
+    workload:
+      main:
+        podSpec:
+          containers:
+            main:
+              probes:
+                liveness:
+                  enabled: false
+                readiness:
+                  enabled: false
+                startup:
+                  enabled: false
