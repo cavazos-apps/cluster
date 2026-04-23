@@ -10,4 +10,4 @@ resources:
   # - couchdb/ks.yaml
   - paperless-ngx/ks.yaml
   # - mam-point-spender/ks.yaml
-  - mousehole/ks.yaml
+  # - mousehole/ks.yaml
