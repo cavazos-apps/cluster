@@ -10,7 +10,7 @@ metadata:
   name: mam-points-script
   namespace: mam-point-spender
 data:
-  points.sh: |
+  Spend.sh: |
     #!/bin/sh
     set -u
 
@@ -119,13 +119,13 @@ spec:
                 - |
                   apk add --no-cache curl jq coreutils >/dev/null
                   mkdir -p /opt/MAM
-                  exec /scripts/points.sh
+                  exec /opt/MAM/Spend.sh
               env:
                 - name: MAMID
                   value: "${MAMID}"
               volumeMounts:
                 - name: script
-                  mountPath: /scripts
+                  mountPath: /opt/MAM
                 - name: workdir
                   mountPath: /opt/MAM
               resources:
