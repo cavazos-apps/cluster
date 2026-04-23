@@ -1,10 +1,5 @@
 ---
 apiVersion: v1
-kind: Namespace
-metadata:
-  name: mam-points
----
-apiVersion: v1
 kind: ConfigMap
 metadata:
   name: mam-points-script
@@ -118,16 +113,18 @@ spec:
                 - -c
                 - |
                   apk add --no-cache curl jq coreutils >/dev/null
-                  mkdir -p /opt/MAM
+                  chmod +x /opt/MAM/Spend.sh
                   exec /opt/MAM/Spend.sh
               env:
                 - name: MAMID
                   value: "${MAMID}"
               volumeMounts:
-                - name: script
-                  mountPath: /opt/MAM
                 - name: workdir
                   mountPath: /opt/MAM
+                - name: script
+                  mountPath: /opt/MAM/Spend.sh
+                  subPath: Spend.sh
+                  readOnly: true
               resources:
                 requests:
                   cpu: 10m
@@ -136,9 +133,12 @@ spec:
                   cpu: 200m
                   memory: 128Mi
           volumes:
+            - name: workdir
+              emptyDir: {}
             - name: script
               configMap:
                 name: mam-points-script
                 defaultMode: 0755
-            - name: workdir
-              emptyDir: {}
+                items:
+                  - key: Spend.sh
+                    path: Spend.sh
