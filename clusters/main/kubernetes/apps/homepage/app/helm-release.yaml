@@ -48,6 +48,11 @@ spec:
       main:
         enabled: true
         ingressClassName: external
+        hosts:
+          - host: home.${DOMAIN_0}
+            paths:
+              - path: /
+                pathType: Prefix
         integrations:
           nginx:
             enabled: true
@@ -58,11 +63,6 @@ spec:
           certManager:
             enabled: true
             certificateIssuer: domain-0-le-prod
-        hosts:
-          - host: home.${DOMAIN_0}
-            paths:
-              - path: /
-                pathType: Prefix
     addons:
       codeserver:
         enabled: true
@@ -70,7 +70,7 @@ spec:
           enabled: true
           ingressClassName: external
           hosts:
-            - host: code.home.${DOMAIN_0}
+            - host: editor.home.${DOMAIN_0}
               paths:
                 - path: /
                   pathType: Prefix
