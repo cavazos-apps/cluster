@@ -11,4 +11,3 @@ resources:
   # - frigate/ks.yaml
   - nextcloud/ks.yaml
   # - immich/ks.yaml
-  - mousehole/ks.yaml
