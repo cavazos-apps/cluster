@@ -31,7 +31,14 @@ data:
         exit 1
       fi
 
-      MAMUID=`curl -s -b "mam_id=${MAMID}" -c ${WORKDIR}/MAM.cookies https://www.myanonamouse.net/jsonLoad.php?snatch_summary | tee ${WORKDIR}/MAM.json | jq .uid 2>/dev/null`
+      echo "=== curl attempt ==="
+      curl -v -b "mam_id=${MAMID}" -c ${WORKDIR}/MAM.cookies https://www.myanonamouse.net/jsonLoad.php?snatch_summary -o ${WORKDIR}/MAM.json 2>&1
+      echo "=== exit code: $? ==="
+      echo "=== response file ==="
+      cat ${WORKDIR}/MAM.json
+      echo "=== end ==="
+
+MAMUID=`jq .uid < ${WORKDIR}/MAM.json 2>/dev/null`
 
       echo "=== Raw response ==="
       cat ${WORKDIR}/MAM.json
