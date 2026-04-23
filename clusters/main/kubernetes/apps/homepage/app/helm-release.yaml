@@ -66,29 +66,19 @@ spec:
     addons:
       codeserver:
         enabled: true
-        service:
-          type: ClusterIP
-          ports:
-            codeserver:
-              port: 36107
         ingress:
-          enabled: true
-          ingressClassName: external
-          hosts:
-          - host: code.home.${DOMAIN_0}
-            paths:
-            - path: /
-              pathType: Prefix
-          integrations:
-            certManager:
-              certificateIssuer: domain-0-le-prod
-              enabled: true
-            nginx:
-              enabled: true
-              auth:
-                type: "authelia"
-                internalHost: "authelia.authelia.svc.cluster.local:9091"
-                externalHost: "auth.${DOMAIN_0}"
+          main:
+            enabled: true
+            ingressClassName: external
+            hosts:
+              - host: code.home.${DOMAIN_0}
+                paths:
+                  - path: /
+                    pathType: Prefix
+            integrations:
+              certManager:
+                enabled: true
+                certificateIssuer: domain-0-le-prod
     persistence:
       config:
         volsync:
