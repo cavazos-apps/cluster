@@ -95,7 +95,7 @@ metadata:
   name: mam-points
   namespace: mam-point-spender
 spec:
-  schedule: "0 0 * * 7"
+  schedule: "0 0 * * 6"
   concurrencyPolicy: Forbid
   successfulJobsHistoryLimit: 3
   failedJobsHistoryLimit: 3
