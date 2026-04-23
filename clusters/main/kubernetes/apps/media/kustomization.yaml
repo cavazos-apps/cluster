@@ -14,3 +14,4 @@ resources:
   - recyclarr/ks.yaml
   # - tautulli/ks.yaml  
   - fetcharr/ks.yaml
+  - qbitmanage/ks.yaml
