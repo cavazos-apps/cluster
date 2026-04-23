@@ -31,15 +31,13 @@ spec:
         ports:
           main:
             enabled: true
-            port: 8971
-            protocol: https
+            port: 5000
+            protocol: http
         type: ExternalIP
     ingress:
       main:
         enabled: true
         ingressClassName: external
-        annotations:
-          nginx.ingress.kubernetes.io/backend-protocol: "HTTPS"
         hosts:
           - host: frigate.${DOMAIN_0}
         integrations:
