@@ -1,0 +1,31 @@
+{
+  "$schema": "https://raw.githubusercontent.com/devcontainers/spec/main/schemas/devContainer.schema.json",
+  "name": "TalosCluster",
+  "image": "oci.trueforge.org/containerforge/devcontainer:3.0.2@sha256:4d34a8effcb036669561f429b4b89cb0a53d56ec253e6c0ced5a5b399f59cba0",
+  "postCreateCommand": {
+      "setup": "bash ${containerWorkspaceFolder}/.devcontainer/postCreateCommand.sh"
+    },
+  "postStartCommand": {
+      "git": "git config --global --add safe.directory ${containerWorkspaceFolder}",
+      "scripts": "git config --global --add safe.directory ${containerWorkspaceFolder}/scripts"
+    },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "albert.TabOut",
+        "mikestead.dotenv",
+        "signageos.signageos-vscode-sops",
+        "usernamehw.errorlens",
+        "redhat.vscode-yaml",
+        "ms-kubernetes-tools.vscode-kubernetes-tools",
+        "streetsidesoftware.code-spell-checker",
+        "mhutchie.git-graph",
+        "GitHub.copilot",
+        "anthropic.claude-code"
+      ]
+    }
+  },
+  "mounts": [
+    "source=${localEnv:HOME}/.kube/config,target=/config/.kube/config,type=bind"
+  ]
+}

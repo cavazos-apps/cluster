@@ -1,0 +1,11 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "timezone": "America/New_York",
+  "schedule": ["* 2-6 * * *"],
+  "extends": [
+    "config:recommended",
+    "github>trueforge-org/truecharts//.github/renovate/main.json5",
+    "github>cavazos-apps/cluster//.github/kubectl.json5"
+  ],
+  "dependencyDashboardApproval": false
+}

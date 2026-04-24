@@ -1,0 +1,107 @@
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: frigate
+  namespace: frigate
+spec:
+  interval: 15m
+  chart:
+    spec:
+      chart: frigate
+      version: 19.1.1
+      sourceRef:
+        kind: HelmRepository
+        name: truecharts
+        namespace: flux-system
+      interval: 15m
+  timeout: 20m
+  maxHistory: 3
+  install:
+    createNamespace: true
+    remediation:
+      retries: 3
+  upgrade:
+    cleanupOnFail: true
+    remediation:
+      retries: 3
+  uninstall:
+    keepHistory: false
+  values:
+    global:
+      stopAll: false
+    resources:
+      limits:
+        nvidia.com/gpu: 1
+    credentials:
+      backblaze:
+        type: s3
+        url: "${BACKBLAZE_URL}"
+        bucket: "${BACKBLAZE_BUCKET}"
+        accessKey: "${BACKBLAZE_ID}"
+        secretKey: "${BACKBLAZE_KEY}"
+        encrKey: "${BACKBLAZE_KEY}"
+    workload:
+      main:
+        podSpec:
+          runtimeClassName: nvidia
+          containers:
+            main:
+              imageSelector: tensorrtImage
+              advanced: false
+              envList:
+                - name: PLUS_API_KEY
+                  value: ${FRIGATE_PLUS_KEY}
+    service:
+      main:
+        enabled: true
+        externalIP: ${FRIGATE_IP}
+        ports:
+          main:
+            enabled: true
+            port: 10500
+            protocol: http
+        type: LoadBalancer
+    ingress:
+      main:
+        enabled: true
+        ingressClassName: external
+        hosts:
+          - host: frigate.${DOMAIN_0}
+            paths:
+              - path: /
+                pathType: Prefix
+        integrations:
+          nginx:
+            enabled: true
+            auth:
+              type: "authelia"
+              internalHost: "authelia.authelia.svc.cluster.local:9091"
+              externalHost: "auth.${DOMAIN_0}"
+          certManager:
+            enabled: true
+            certificateIssuer: domain-0-le-prod
+    persistence:
+      config:
+        volsync:
+          - name: config
+            type: restic
+            credentials: backblaze
+            dest:
+              enabled: true
+            src:
+              enabled: true
+      media:
+        enabled: true
+        type: nfs
+        server: ${TRUENAS_IP}
+        path: ${MEDIA_NFS}/nvr
+        mountPath: "/media"
+    affinity:
+      nodeAffinity:
+        requiredDuringSchedulingIgnoredDuringExecution:
+          nodeSelectorTerms:
+            - matchExpressions:
+                - key: gpu
+                  operator: In
+                  values: ["true"]

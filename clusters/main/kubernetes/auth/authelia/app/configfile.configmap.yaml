@@ -1,0 +1,248 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: authelia-configfile
+  namespace: authelia
+data:
+  configuration.yaml: |
+    session:
+      remember_me: "30d"
+      cookies:
+        - domain: ${DOMAIN_0}
+          authelia_url: "https://auth.${DOMAIN_0}"
+          default_redirection_url: "https://home.${DOMAIN_0}"
+
+    access_control:
+      default_policy: deny
+      rules:
+        - domain:
+            - ${DOMAIN_0}
+            - '*.${DOMAIN_0}'
+          policy: two_factor
+        - domain: '*.${DOMAIN_0}'
+          policy: 'bypass'
+          resources:
+          - '^/api([/?].*)?$'
+
+    regulation:
+      find_time: 10m
+      ban_time: 12h
+      
+    definitions:
+      user_attributes:
+        is_nextcloud_admin:
+          expression: '"lldap_admin" in groups'
+
+    identity_providers:
+      oidc:
+        claims_policies:
+          nextcloud_userinfo:
+            custom_claims:
+              is_nextcloud_admin: {}
+        scopes:
+          nextcloud_userinfo:
+            claims:
+              - 'is_nextcloud_admin'
+        hmac_secret: {{ secret "/config/secret/hmac_secret" }}
+        jwks:
+          - key_id: "main"
+            use: "sig"
+            algorithm: "RS256"
+            key: {{ secret "/config/secret/jwks_key.pem" | mindent 10 "|" | msquote }}
+        authorization_policies:
+          admin:
+            default_policy: 'deny'
+            rules:
+              - policy: 'two_factor'
+                subject: 'group:lldap_admin'
+          nextcloud:
+            default_policy: 'deny'
+            rules:
+              - policy: 'two_factor'
+                subject: 'group:lldap_admin'
+              - policy: 'two_factor'
+                subject: 'group:nextcloud'
+          immich:
+            default_policy: 'deny'
+            rules:
+              - policy: 'two_factor'
+                subject: 'group:lldap_admin'
+              - policy: 'two_factor'
+                subject: 'group:immich'
+          actual_budget:
+            default_policy: 'deny'
+            rules:
+              - policy: 'two_factor'
+                subject: 'group:lldap_admin'
+              - policy: 'two_factor'
+                subject: 'group:actual_budget'
+          audiobookshelf:
+            default_policy: 'deny'
+            rules:
+              - policy: 'two_factor'
+                subject: 'group:lldap_admin'
+              - policy: 'two_factor'
+                subject: 'group:audiobookshelf'
+          paperless:
+            default_policy: 'deny'
+            rules:
+              - policy: 'two_factor'
+                subject: 'group:lldap_admin'
+              - policy: 'two_factor'
+                subject: 'group:paperless'
+          vaultwarden:
+            default_policy: 'deny'
+            rules:
+              - policy: 'two_factor'
+                subject: 'group:lldap_admin'
+              - policy: 'two_factor'
+                subject: 'group:vaultwarden_users'
+
+        clients:
+            ### Nextcloud ###
+          - client_id: 'nextcloud'
+            client_name: 'NextCloud'
+            client_secret: {{ secret "/config/secret/clients_nextcloud_client_secret" }}
+            public: false
+            authorization_policy: nextcloud
+            require_pkce: true
+            pkce_challenge_method: 'S256'
+            claims_policy: 'nextcloud_userinfo'
+            redirect_uris:
+              - 'https://nextcloud.${DOMAIN_0}/apps/user_oidc/code'
+            scopes:
+              - 'openid'
+              - 'profile'
+              - 'email'
+              - 'groups'
+            response_types:
+              - 'code'
+            grant_types:
+              - 'authorization_code'
+            access_token_signed_response_alg: 'none'
+            userinfo_signed_response_alg: 'none'
+            token_endpoint_auth_method: 'client_secret_post'
+            pre_configured_consent_duration: '90d'
+
+            ### Immich ###
+          - client_id: 'immich'
+            client_name: 'immich'
+            client_secret: {{ secret "/config/secret/clients_immich_client_secret" }}
+            public: false
+            authorization_policy: immich
+            require_pkce: false
+            pkce_challenge_method: ''
+            redirect_uris:
+              - 'https://immich.${DOMAIN_0}/auth/login'
+              - 'https://immich.${DOMAIN_0}/user-settings'
+              - 'app.immich:///oauth-callback'
+            scopes:
+              - 'openid'
+              - 'profile'
+              - 'email'
+            response_types:
+              - 'code'
+            grant_types:
+              - 'authorization_code'
+            access_token_signed_response_alg: 'none'
+            userinfo_signed_response_alg: 'none'
+            token_endpoint_auth_method: 'client_secret_post'
+            pre_configured_consent_duration: '90d'
+
+            ### Actual Budget ###
+          - client_id: 'actual-budget'
+            client_name: 'Actual Budget'
+            client_secret: {{ secret "/config/secret/clients_actual_budget_client_secret" }}
+            public: false
+            authorization_policy: 'actual_budget'
+            require_pkce: false
+            pkce_challenge_method: ''
+            redirect_uris:
+              - 'https://actual.${DOMAIN_0}/openid/callback'
+            scopes:
+              - 'openid'
+              - 'profile'
+              - 'groups'
+              - 'email'
+            response_types:
+              - 'code'
+            grant_types:
+              - 'authorization_code'
+            access_token_signed_response_alg: 'none'
+            userinfo_signed_response_alg: 'none'
+            token_endpoint_auth_method: 'client_secret_basic'
+            pre_configured_consent_duration: '90d'
+
+            ### Audiobookshelf ###
+          - client_id: 'audiobookshelf'
+            client_name: 'audiobookshelf'
+            client_secret: {{ secret "/config/secret/clients_audiobookshelf_client_secret" }}
+            public: false
+            authorization_policy: 'audiobookshelf'
+            require_pkce: true
+            pkce_challenge_method: 'S256'
+            redirect_uris:
+              - 'https://audiobookshelf.${DOMAIN_0}/auth/openid/callback'
+              - 'https://audiobookshelf.${DOMAIN_0}/auth/openid/mobile-redirect'
+              - 'audiobookshelf://oauth'
+            scopes:
+              - 'openid'
+              - 'profile'
+              - 'groups'
+              - 'email'
+            response_types:
+              - 'code'
+            grant_types:
+              - 'authorization_code'
+            access_token_signed_response_alg: 'none'
+            userinfo_signed_response_alg: 'none'
+            token_endpoint_auth_method: 'client_secret_basic'
+            pre_configured_consent_duration: '90d'
+
+            ### Paperless-NGX ###
+          - client_id: 'paperless'
+            client_name: 'Paperless'
+            client_secret: {{ secret "/config/secret/clients_paperless_client_secret" }}
+            public: false
+            authorization_policy: 'paperless'
+            require_pkce: true
+            pkce_challenge_method: 'S256'
+            redirect_uris:
+              - 'https://paperless.${DOMAIN_0}/accounts/oidc/authelia/login/callback/'
+            scopes:
+              - 'openid'
+              - 'profile'
+              - 'email'
+              - 'groups'
+            response_types:
+              - 'code'
+            grant_types:
+              - 'authorization_code'
+            access_token_signed_response_alg: 'none'
+            userinfo_signed_response_alg: 'none'
+            token_endpoint_auth_method: 'client_secret_basic'
+            pre_configured_consent_duration: '90d'
+
+            ### Vaultwarden
+          - client_id: 'vaultwarden'
+            client_name: 'Vaultwarden'
+            client_secret: {{ secret "/config/secret/clients_vaultwarden_client_secret" }}
+            public: false
+            authorization_policy: 'vaultwarden'
+            require_pkce: true
+            pkce_challenge_method: 'S256'
+            redirect_uris:
+              - 'https://vault.${DOMAIN_0}/identity/connect/oidc-signin'
+            scopes:
+              - 'openid'
+              - 'offline_access'
+              - 'profile'
+              - 'email'
+            response_types:
+              - 'code'
+            grant_types:
+              - 'authorization_code'
+              - 'refresh_token'
+            access_token_signed_response_alg: 'none'
+            userinfo_signed_response_alg: 'none'
+            token_endpoint_auth_method: 'client_secret_basic'

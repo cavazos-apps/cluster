@@ -1,0 +1,141 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: vaultwarden
+  namespace: vaultwarden
+spec:
+  interval: 15m
+  chart:
+    spec:
+      chart: vaultwarden
+      version: 30.1.1
+      sourceRef:
+        kind: HelmRepository
+        name: truecharts
+        namespace: flux-system
+      interval: 15m
+  timeout: 20m
+  maxHistory: 3
+  install:
+    createNamespace: true
+    remediation:
+      retries: 3
+  upgrade:
+    cleanupOnFail: true
+    remediation:
+      retries: 3
+  uninstall:
+    keepHistory: false
+  values:
+    global:
+      stopAll: false
+    resources:
+      requests:
+        cpu: 40m
+        memory: 128Mi
+    credentials:
+      backblaze:
+        type: s3
+        url: "${BACKBLAZE_URL}"
+        bucket: "${BACKBLAZE_BUCKET}"
+        accessKey: "${BACKBLAZE_ID}"
+        secretKey: "${BACKBLAZE_KEY}"
+        encrKey: "${BACKBLAZE_KEY}"
+    workload:
+      main:
+        podSpec:
+          containers:
+            main:
+              probes:
+                liveness:
+                  enabled: false
+                readiness:
+                  enabled: false
+                startup:
+                  enabled: false
+              env:
+                SSO_ENABLED: true
+                SSO_ONLY: true
+                SSO_SIGNUPS_MATCH_EMAIL: true
+                SSO_AUTHORITY: https://auth.${DOMAIN_0}
+                SSO_SCOPES: "email profile offline_access openid"
+                SSO_PKCE: true
+                SSO_CLIENT_ID: vaultwarden
+                SSO_CLIENT_SECRET: "${AUTHELIA_CLIENT_VAULTWARDEN_SECRET}"
+    ingress:
+      main:
+        enabled: true
+        ingressClassName: external
+        integrations:
+          certManager:
+            enabled: true
+            certificateIssuer: domain-0-le-prod
+        hosts:
+          - host: vault.${DOMAIN_0}
+      admin:
+        enabled: true
+        ingressClassName: external
+        primary: false
+        targetSelector:
+          main: main
+        integrations:
+          nginx:
+            enabled: true
+            auth:
+              type: "authelia"
+              internalHost: "authelia.authelia.svc.cluster.local:9091"
+              externalHost: "auth.${DOMAIN_0}"
+          certManager:
+            enabled: true
+            certificateIssuer: domain-0-le-prod
+        hosts:
+          - host: vault.${DOMAIN_0}
+            paths:
+              - path: /admin
+                pathType: Prefix
+    persistence:
+      data:
+        volsync:
+          - name: data
+            type: restic
+            credentials: backblaze
+            dest:
+              enabled: true
+            src:
+              enabled: true
+    cnpg:
+      main:
+        cluster:
+          singleNode: true
+        backups:
+          enabled: true
+          credentials: backblaze
+        mode: recovery
+        recovery:
+          credentials: backblaze
+
+    vaultwarden:
+      allowSignups: false
+      verifySignup: true
+      requireEmail: true
+      allowInvitation: true
+      showPasswordHint: true
+      orgCreationUsers: none
+      admin:
+        enabled: false
+        token: ${VAULTWARDEN_ADMIN_TOKEN}
+      log:
+        level: info
+      push:
+        enabled: true
+        installationId: ${VAULTWARDEN_PUSH_ID}
+        installationKey: ${VAULTWARDEN_PUSH_KEY}
+      smtp:
+        enabled: true
+        host: ${SMTP_PROTON_HOST}
+        from: contact@${DOMAIN_0}
+        port: 587
+        security: starttls
+        user: ${SMTP_PROTON_EMAIL}
+        password: ${SMTP_PROTON_PASS_VAULTWARDEN}
+

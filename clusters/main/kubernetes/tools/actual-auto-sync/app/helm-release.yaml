@@ -1,0 +1,73 @@
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: actual-auto-sync
+  namespace: actual-auto-sync
+spec:
+  interval: 15m
+  chart:
+    spec:
+      chart: app-template
+      version: 18.2.3
+      sourceRef:
+        kind: HelmRepository
+        name: truecharts
+        namespace: flux-system
+      interval: 15m
+  timeout: 20m
+  maxHistory: 3
+  install:
+    createNamespace: true
+    remediation:
+      retries: 3
+  upgrade:
+    cleanupOnFail: true
+    remediation:
+      retries: 3
+  uninstall:
+    keepHistory: false
+  values:
+    global:
+      stopAll: false
+    image:
+      repository: seriouslag/actual-auto-sync
+      pullPolicy: IfNotPresent
+      tag: v26.3.0.1
+    resources:
+      requests:
+        cpu: 25m
+        memory: 64Mi
+    workload:
+      main:
+        podSpec:
+          containers:
+            main:
+              probes:
+                liveness:
+                  enabled: false
+                readiness:
+                  enabled: false
+                startup:
+                  enabled: false
+              env:
+                ACTUAL_SERVER_URL: http://actualserver.actualserver.svc.cluster.local:10293
+                ACTUAL_SERVER_PASSWORD: "${ACTUAL_SERVER_PASSWORD}"
+                CRON_SCHEDULE: "0 */6 * * *"
+                ACTUAL_BUDGET_SYNC_IDS: "${ACTUAL_BUDGET_SYNC_ID_USER_1},${ACTUAL_BUDGET_SYNC_ID_USER_2}"
+                ENCRYPTION_PASSWORDS: "${ACTUAL_ENCRYPTION_PASSWORD_USER_1},${ACTUAL_ENCRYPTION_PASSWORD_USER_2}"
+                RUN_ON_START: true
+                TIMEZONE: "America/New_York"
+                LOG_LEVEL: "debug"
+    service:
+      main:
+        enabled: false
+        ports:
+          main:
+            enabled: false
+    persistence:
+      data:
+        enabled: true
+        type: emptyDir
+        mountPath: /app/data
+        targetSelectAll: true
