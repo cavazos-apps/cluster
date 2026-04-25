@@ -37,6 +37,29 @@ spec:
         accessKey: "${BACKBLAZE_ID}"
         secretKey: "${BACKBLAZE_KEY}"
         encrKey: "${BACKBLAZE_KEY}"
+    workload:
+      notify:
+        podSpec:
+          affinity:
+            podAffinity:
+              requiredDuringSchedulingIgnoredDuringExecution:
+                - labelSelector:
+                    matchLabels:
+                      app.kubernetes.io/instance: nextcloud
+                      app.kubernetes.io/name: nextcloud
+                      pod.name: main
+                  topologyKey: kubernetes.io/hostname
+      nginx:
+        podSpec:
+          affinity:
+            podAffinity:
+              requiredDuringSchedulingIgnoredDuringExecution:
+                - labelSelector:
+                    matchLabels:
+                      app.kubernetes.io/instance: nextcloud
+                      app.kubernetes.io/name: nextcloud
+                      pod.name: main
+                  topologyKey: kubernetes.io/hostname
     ingress:
       main:
         enabled: true
