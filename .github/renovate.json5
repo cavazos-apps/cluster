@@ -2,6 +2,8 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "timezone": "America/New_York",
   "schedule": ["* 2-6 * * *"],
+  "gitAuthor": "cavazos-cluster-renovate[bot] <215909190+cavazos-cluster-renovate[bot]@users.noreply.github.com>",
+  "rebaseWhen": "conflicted",
   "extends": [
     "config:recommended",
     "github>trueforge-org/truecharts//.github/renovate/main.json5",
