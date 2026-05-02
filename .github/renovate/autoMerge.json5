@@ -13,7 +13,7 @@
         "!/longhorn/",
         "!/cilium/"
       ],
-      "automerge": false,
+      "automerge": true,
       "addLabels": ["automerge"]  
     },
     {
