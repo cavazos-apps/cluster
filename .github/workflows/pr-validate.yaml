@@ -52,8 +52,8 @@ jobs:
           args: >-
             diff ${{ matrix.resources }}
             --unified 6
-            --path /github/workspace/pull/
-            --path-orig /github/workspace/pull/${{ env.KUBERNETES_DIR }}/
+            --path /github/workspace/pull/${{ env.KUBERNETES_DIR }}/
+            --path-orig /github/workspace/default/${{ env.KUBERNETES_DIR }}/
             --strip-attrs "helm.sh/chart,checksum/config,checksum/redis,checksum/secrets,app.kubernetes.io/version,chart,app"
             --limit-bytes 10000
             --all-namespaces
