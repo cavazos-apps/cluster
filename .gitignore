@@ -10,4 +10,4 @@ sopssecret*
 *sopssecret*
 mounts/
 scripts/
-!.github/scripts/
+!.github/workflows/scripts/
