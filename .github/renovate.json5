@@ -1,30 +1,15 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "dependencyDashboardTitle": "Renovate Dashboard 🤖",
-  "gitAuthor": "cavazos-cluster-renovate[bot] <215909190+cavazos-cluster-renovate[bot]@users.noreply.github.com>",
   "schedule": ["before 06:00 AM"],
-  "rebaseWhen": "conflicted",
-  "prHourlyLimit": 0,
-  "commitHourlyLimit": 0,
-
+  "gitAuthor": "cavazos-cluster-renovate[bot] <215909190+cavazos-cluster-renovate[bot]@users.noreply.github.com>",
   "extends": [
     "config:recommended",
     ":timezone(America/New_York)",    
     ":disableRateLimiting",
     ":semanticCommits",
     ":configMigration",
-    "helpers:pinGitHubActionDigests",
-    "github>cavazos-apps/cluster//.github/renovate/customManagers.json5",
-    "github>cavazos-apps/cluster//.github/renovate/kinds.json5",
-    "github>cavazos-apps/cluster//.github/renovate/semanticCommits.json5",
-    "github>cavazos-apps/cluster//.github/renovate/labels.json5",
-    "github>cavazos-apps/cluster//.github/renovate/autoMerge.json5"
-  ],
-
-  "ignorePaths": [
-    "**/*.sops.*",
-    "**/.archive/**",
-    "**/archive/**",
-    "**/resources/**"
+    "github>trueforge-org/truecharts//.github/renovate/main.json5",
+    "github>cavazos-apps/cluster//.github/renovate/custom.json5",
+    "github>cavazos-apps/cluster//.github/renovate/kubectl.json5"
   ]
 }
