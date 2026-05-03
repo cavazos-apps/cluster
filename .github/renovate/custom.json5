@@ -10,7 +10,7 @@
       {
         "description": ["Block automerge for Kubelet and Talos version Patch"],
         "matchUpdateTypes": ["patch"],
-        "automerge": false,
+        "automerge": true,
         "matchPackageNames": ["ghcr.io/siderolabs/kubelet", "ghcr.io/siderolabs/installer"],
         "labels": ["type/patch", "system-upgrade"]
       },
