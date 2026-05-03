@@ -1,0 +1,6 @@
+dummyEnv:
+  BASE_DOMAIN: base.dummy.local
+  DOMAIN: dummy.local
+  PODNET: 10.42.0.0/16
+  METALLB_RANGE: 192.168.20.211-192.168.20.219
+  NGINX_EXTERNAL_IP: 192.168.20.215
