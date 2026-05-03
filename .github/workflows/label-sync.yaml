@@ -11,6 +11,7 @@ jobs:
     name: Label Sync
     runs-on: ubuntu-latest
     permissions:
+      contents: read
       issues: write   # << move inside job
     steps:
       - name: Checkout
