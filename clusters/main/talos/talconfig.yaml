@@ -52,6 +52,8 @@ nodes:
                   gateway: ${GATEWAY}
             vip:
                 ip: ${VIP}
+      patches:
+        - "@./patches/gc.yaml"
     # - hostname: k8s-worker-1
     #   ipAddress: 192.168.7.6
     #   controlPlane: false
@@ -107,6 +109,8 @@ nodes:
                   officialExtensions:
                       - siderolabs/iscsi-tools
                       - siderolabs/util-linux-tools
+      patches:
+        - "@./patches/gc.yaml"
 controlPlane:
     patches:
         - "@./patches/controlplane.yaml"
