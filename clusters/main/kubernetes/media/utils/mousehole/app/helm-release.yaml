@@ -61,8 +61,8 @@ spec:
                 startup:
                   enabled: false
               env:
-                HTTP_PROXY: "http://qbittorrent.qbittorrent.svc.cluster.local:8888"
-                HTTPS_PROXY: "http://qbittorrent.qbittorrent.svc.cluster.local:8888"
+                HTTP_PROXY: "http://qbittorrent-proxy.qbittorrent.svc.cluster.local:8888"
+                HTTPS_PROXY: "http://qbittorrent-proxy.qbittorrent.svc.cluster.local:8888"
     service:
       main:
         enabled: true
