@@ -31,9 +31,9 @@ spec:
     global:
       stopAll: false
     image:
-      repository: tmmrtn/mousehole
+      repository: cavazosapps/mousehole
       pullPolicy: IfNotPresent
-      tag: 0.2.0
+      tag: latest
     resources:
       requests:
         cpu: 60m
@@ -60,6 +60,9 @@ spec:
                   enabled: false
                 startup:
                   enabled: false
+              env:
+                HTTP_PROXY: "http://qbittorrent.qbittorrent.svc.cluster.local:8888"
+                HTTPS_PROXY: "http://qbittorrent.qbittorrent.svc.cluster.local:8888"
     service:
       main:
         enabled: true
@@ -101,19 +104,3 @@ spec:
     cnpg:
       main:
         enabled: false
-    addons:
-      gluetun:
-        enabled: true
-        container:
-          resources:
-            limits:
-              truecharts.org/tun: 1
-          env:
-            FIREWALL: "on"
-            FIREWALL_OUTBOUND_SUBNETS: 10.0.0.0/24,172.16.0.0/16,172.17.0.0/16
-            VPN_TYPE: "wireguard"
-            VPN_SERVICE_PROVIDER: "airvpn"
-            WIREGUARD_PRESHARED_KEY: "${WIREGUARD_PRESHARED_KEY}"
-            WIREGUARD_PRIVATE_KEY: "${WIREGUARD_PRIVATE_KEY}"
-            WIREGUARD_ADDRESSES: "${WIREGUARD_ADDRESSES}"
-            SERVER_CITIES: ${WIREGUARD_CITIES}
