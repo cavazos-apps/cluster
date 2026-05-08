@@ -82,6 +82,9 @@ spec:
         ingressClassName: external
         hosts:
           - host: auth.${DOMAIN_0}
+            paths:
+              - path: /
+                pathType: Prefix
         integrations:
           nginx:
             enabled: true
