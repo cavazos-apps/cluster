@@ -118,7 +118,7 @@ spec:
             WIREGUARD_ADDRESSES: "${WIREGUARD_ADDRESSES}"
             FIREWALL_VPN_INPUT_PORTS: "{{ .Values.service.torrent.ports.torrent.port }}"
             # VPN_PORT_FORWARDING_LISTENING_PORT: "{{ .Values.service.torrent.ports.torrent.port }}"
-            FIREWALL_INPUT_PORTS: '{{ printf "%v,%v,%v" .Values.service.main.ports.main.port .Values.service.gluetun.ports.control.port .Values.service.proxy.ports.gluetun.port}}'
+            FIREWALL_INPUT_PORTS: "{{ .Values.service.main.ports.main.port }},{{ .Values.service.gluetun.ports.control.port }},{{ .Values.service.proxy.ports.gluetun.port }}"
             HTTPPROXY: "on"
             HTTPPROXY_LISTENING_ADDRESS: :8888
             SERVER_CITIES: ${WIREGUARD_CITIES}
