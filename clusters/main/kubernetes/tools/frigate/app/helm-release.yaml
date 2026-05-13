@@ -41,6 +41,14 @@ spec:
         accessKey: "${BACKBLAZE_ID}"
         secretKey: "${BACKBLAZE_KEY}"
         encrKey: "${BACKBLAZE_KEY}"
+    podOptions:
+      runtimeClassName: nvidia
+      nodeSelector:
+        gpu: "true"
+      tolerations:
+        - key: nvidia.com/gpu
+          operator: Exists
+          effect: NoSchedule
     workload:
       main:
         podSpec:
@@ -97,11 +105,3 @@ spec:
         server: ${TRUENAS_IP}
         path: ${MEDIA_NFS}/nvr
         mountPath: "/media"
-    affinity:
-      nodeAffinity:
-        requiredDuringSchedulingIgnoredDuringExecution:
-          nodeSelectorTerms:
-            - matchExpressions:
-                - key: gpu
-                  operator: In
-                  values: ["true"]
