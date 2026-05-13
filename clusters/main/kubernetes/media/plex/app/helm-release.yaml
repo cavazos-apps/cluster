@@ -32,12 +32,14 @@ spec:
     resources:
       limits:
         nvidia.com/gpu: 1
-    nodeSelector:
+    podOptions:
+      runtimeClassName: nvidia
+      nodeSelector:
         gpu: "true"
-    tolerations:
-      - key: nvidia.com/gpu
-        operator: Exists
-        effect: NoSchedule
+      tolerations:
+        - key: nvidia.com/gpu
+          operator: Exists
+          effect: NoSchedule
     credentials:
       backblaze:
         type: s3
@@ -49,7 +51,6 @@ spec:
     workload:
       main:
         podSpec:
-          runtimeClassName: nvidia
           containers:
             main:
               env:
