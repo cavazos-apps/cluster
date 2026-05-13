@@ -35,8 +35,7 @@ spec:
         gpu: "true"
       tolerations:
         - key: nvidia.com/gpu
-          operator: Equal
-          value: "true"
+          operator: Exists
           effect: NoSchedule
     credentials:
       backblaze:
