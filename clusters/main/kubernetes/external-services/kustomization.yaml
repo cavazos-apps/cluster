@@ -7,4 +7,3 @@ resources:
   - router/ks.yaml
   - amp/ks.yaml
   - komodo/ks.yaml
-  - frigate/ks.yaml
