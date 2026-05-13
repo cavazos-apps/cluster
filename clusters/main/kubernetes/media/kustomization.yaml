@@ -12,3 +12,4 @@ resources:
   - recyclarr/ks.yaml
   - autobrr/ks.yaml
   - utils
+  - plex/ks.yaml
