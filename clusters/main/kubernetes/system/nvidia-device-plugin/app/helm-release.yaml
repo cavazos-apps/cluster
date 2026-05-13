@@ -25,6 +25,12 @@ spec:
       retries: 3
   values:
     runtimeClassName: nvidia
+    nodeSelector:
+      gpu: "true"
+    tolerations:
+      - key: nvidia.com/gpu
+        operator: Exists
+        effect: NoSchedule
     config:
       map:
         default: |-
