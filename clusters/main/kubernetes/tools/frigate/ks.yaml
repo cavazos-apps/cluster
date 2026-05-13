@@ -5,7 +5,7 @@ metadata:
   namespace: flux-system
 spec:
   interval: 10m
-  path: clusters/main/kubernetes/frigate/app
+  path: clusters/main/kubernetes/tools/frigate/app
   prune: true
   sourceRef:
     kind: GitRepository
