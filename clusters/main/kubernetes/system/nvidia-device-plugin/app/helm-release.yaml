@@ -46,3 +46,13 @@ spec:
                   replicas: 5
     gfd:
       enabled: true
+      tolerations:
+        - key: nvidia.com/gpu
+          operator: Exists
+          effect: NoSchedule
+    nfd:
+      worker:
+        tolerations:
+          - key: nvidia.com/gpu
+            operator: Exists
+            effect: NoSchedule
