@@ -3,3 +3,4 @@ kind: Kustomization
 resources:
   - nextcloud/ks.yaml
   - paperless-ngx/ks.yaml
+  - immich/ks.yaml

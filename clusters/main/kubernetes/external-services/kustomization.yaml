@@ -6,7 +6,6 @@ resources:
   - pbs/ks.yaml
   - router/ks.yaml
   - amp/ks.yaml
-  - immich/ks.yaml
   - komodo/ks.yaml
   - plex/ks.yaml
   - frigate/ks.yaml

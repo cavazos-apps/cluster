@@ -1,0 +1,112 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: immich
+  namespace: immich
+spec:
+  interval: 15m
+  chart:
+    spec:
+      chart: immich
+      version: 28.4.0
+      sourceRef:
+        kind: HelmRepository
+        name: truecharts
+        namespace: flux-system
+      interval: 15m
+  timeout: 20m
+  maxHistory: 3
+  install:
+    createNamespace: true
+    remediation:
+      retries: 3
+  upgrade:
+    cleanupOnFail: true
+    remediation:
+      retries: 3
+  uninstall:
+    keepHistory: false
+  values:
+    global:
+      stopAll: false
+    podOptions:
+      runtimeClassName: nvidia
+      nodeSelector:
+        gpu: "true"
+    credentials:
+      backblaze:
+        type: s3
+        url: "${BACKBLAZE_URL}"
+        bucket: "${BACKBLAZE_BUCKET}"
+        accessKey: "${BACKBLAZE_ID}"
+        secretKey: "${BACKBLAZE_KEY}"
+        encrKey: "${BACKBLAZE_KEY}"
+    workload:
+      machinelearning:
+        containers:
+          machinelearning:
+            resources:
+              limits:
+                limits:
+                  cpu: 2000m
+                  memory: 6Gi
+    ingress:
+      main:
+        enabled: true
+        ingressClassName: external
+        hosts:
+          - host: immich.${DOMAIN_0}
+        integrations:
+          nginx:
+            enabled: true
+          certManager:
+            certificateIssuer: domain-0-le-prod
+            enabled: true
+    persistence:
+      library:
+        type: nfs
+        server: ${TRUENAS_IP}
+        path: ${IMMICH_NFS}/library
+      uploads:
+        type: nfs
+        server: ${TRUENAS_IP}
+        path: ${IMMICH_NFS}/uploads
+      backups:
+        type: nfs
+        server: ${TRUENAS_IP}
+        path: ${IMMICH_NFS}/backups
+      thumbs:
+        type: nfs
+        server: ${TRUENAS_IP}
+        path: ${IMMICH_NFS}/thumbs
+      profile:
+        type: nfs
+        server: ${TRUENAS_IP}
+        path: ${IMMICH_NFS}/profile
+      video:
+        type: nfs
+        server: ${TRUENAS_IP}
+        path: ${IMMICH_NFS}/video
+      imports:
+        enabled: true
+        type: nfs
+        path: ${IMMICH_NFS}/import
+        mountPath: /mnt/imports
+        server: ${TRUENAS_IP}
+        targetSelectAll: true
+        readOnly: true
+    cnpg:
+      main:
+        type: vectorchord
+        mode: recovery
+        password: ${IMMICH_CNPG_PASSWORD}
+        backups:
+          enabled: true
+          credentials: backblaze
+        recovery:
+          credentials: backblaze
+    immich:
+      mlImageType: mlCudaImage
+    resources:
+      limits:
+        nvidia.com/gpu: 1

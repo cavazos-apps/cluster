@@ -1,0 +1,8 @@
+machine:
+  kubelet:
+    extraConfig:
+      registerNode: true
+      registerWithTaints:
+        - key: nvidia.com/gpu
+          value: "true"
+          effect: NoSchedule
