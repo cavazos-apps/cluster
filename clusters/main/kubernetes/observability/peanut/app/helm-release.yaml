@@ -44,6 +44,8 @@ spec:
                 NUT_PORT: 3493
                 USERNAME: "${NUT_ROUTER_USER}"
                 PASSWORD: "${NUT_ROUTER_PASS}"
+                WEB_USERNAME: "${NUT_WEB_USER}"
+                WEB_PASSWORD: "${NUT_WEB_PASS}"
     ingress:
       main:
         enabled: true
