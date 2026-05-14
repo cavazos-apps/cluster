@@ -6,13 +6,10 @@
     "dependencyDashboardApproval": false
     },
     "ignore": [],
+    "ignorePaths": [
+      "clusters/main/kubernetes/media/qbittorrent/**"
+    ],
     "packageRules": [
-      {
-        "description": ["Temporarily pin qbittorrent chart to keep app at 5.1.3"],
-        "matchDatasources": ["helm"],
-        "matchPackageNames": ["qbittorrent"],
-        "enabled": false
-      },
       {
         "description": ["Block automerge for Kubelet and Talos version Patch"],
         "matchUpdateTypes": ["patch"],
