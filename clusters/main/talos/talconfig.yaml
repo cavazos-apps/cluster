@@ -4,7 +4,7 @@ talosVersion: v1.12.7
 # renovate: datasource=docker depName=ghcr.io/siderolabs/kubelet
 kubernetesVersion: v1.35.5
 endpoint: https://${VIP}:6443
-allowSchedulingOnControlPlanes: true
+allowSchedulingOnControlPlanes: false
 additionalMachineCertSans:
     - 127.0.0.1
     - ${VIP}
@@ -117,6 +117,35 @@ nodes:
         - "@./patches/nvidia.yaml"
         - "@./patches/gc.yaml"
         - "@./patches/gpu-taint.yaml"
+    - hostname: k8s-worker-3
+      ipAddress: 192.168.7.22
+      controlPlane: false
+      nameservers:
+          - 1.1.1.1
+          - 1.0.0.1
+      installDiskSelector:
+          size: ">= 200GB"
+      machineSpec:
+        mode: metal
+        arch: amd64
+        useUKI: true
+        secureboot: true
+      networkInterfaces:
+          - deviceSelector:
+              hardwareAddr: "ac:e2:d3:10:ff:e1"
+            addresses:
+                - 192.168.7.22/24
+            routes:
+                - network: 0.0.0.0/0
+                  gateway: ${GATEWAY}
+      schematic:
+          customization:
+              systemExtensions:
+                  officialExtensions:
+                      - siderolabs/iscsi-tools
+                      - siderolabs/util-linux-tools
+      patches:
+        - "@./patches/gc.yaml"
 controlPlane:
     patches:
         - "@./patches/controlplane.yaml"
