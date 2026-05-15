@@ -61,7 +61,7 @@ spec:
                 startup:
                   enabled: false
               env:
-                MAM_ID: ${MAM_ID}
+                MAMID: ${MAM_ID}
                 BUFFER: 5000
                 VIP: 1
                 CRON_SCHEDULE: 0 0 * * FRI
