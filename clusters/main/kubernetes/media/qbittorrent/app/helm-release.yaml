@@ -9,7 +9,7 @@ spec:
   chart:
     spec:
       chart: qbittorrent
-      version: 25.2.8
+      version: 25.4.0
       sourceRef:
         kind: HelmRepository
         name: truecharts
@@ -30,6 +30,8 @@ spec:
   values:
     global:
       stopAll: false
+    image:
+      tag: 5.1.4
     credentials:
       backblaze:
         type: s3
