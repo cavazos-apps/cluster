@@ -4,4 +4,5 @@ resources:
   - mousehole/ks.yaml
   - qbitmanage/ks.yaml
   - unpackerr/ks.yaml
-  - fetcharr/ks.yaml
+  - fetcharr/ks.yaml  
+  - mam-spender/ks.yaml
