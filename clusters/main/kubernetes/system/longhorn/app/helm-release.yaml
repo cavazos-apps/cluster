@@ -31,6 +31,7 @@ spec:
       storageOverProvisioningPercentage: "100000"
       storageReservedPercentageForDefaultDisk: "10"
       # v2DataEngine: true
+      taintToleration: "nvidia.com/gpu=true:NoSchedule"
     csi:
       attacherReplicaCount: 1
       provisionerReplicaCount: 1
