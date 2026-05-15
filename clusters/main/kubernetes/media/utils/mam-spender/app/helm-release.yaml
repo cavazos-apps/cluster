@@ -72,6 +72,18 @@ spec:
         ports:
           main:
             enabled: false
+    persistence:
+      config:
+        enabled: true
+        mountPath: /opt/MAM
+        volsync:
+          - name: config
+            type: restic
+            credentials: backblaze
+            dest:
+              enabled: true
+            src:
+              enabled: true
     cnpg:
       main:
         enabled: false
