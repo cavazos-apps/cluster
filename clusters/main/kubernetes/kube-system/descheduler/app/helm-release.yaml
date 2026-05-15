@@ -34,6 +34,9 @@ spec:
     kind: Deployment
     deschedulerPolicyAPIVersion: descheduler/v1alpha2
     deschedulerPolicy:
+      # Use real node utilization from metrics-server, not Pod requests
+      metricsProviders:
+        - source: KubernetesMetrics
       profiles:
         - name: Default
           pluginConfig:
@@ -42,16 +45,20 @@ spec:
                 evictFailedBarePods: true
                 evictLocalStoragePods: true
                 evictSystemCriticalPods: true
+                # Only evict if the pod can actually be placed elsewhere
+                nodeFit: true
             - name: LowNodeUtilization
               args:
+                metricsUtilization:
+                  source: KubernetesMetrics
+                # pods % omitted on purpose: with few nodes it would gate
+                # eviction before cpu/memory ever trips
                 thresholds:
-                  cpu: 50
+                  cpu: 40
                   memory: 50
-                  pods: 50
                 targetThresholds:
-                  cpu: 70
+                  cpu: 60
                   memory: 70
-                  pods: 70
             - name: RemoveFailedPods
               args:
                 reasons:
