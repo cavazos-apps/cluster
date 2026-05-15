@@ -33,7 +33,7 @@ spec:
     image:
       repository: cavazosapps/mam-spender
       pullPolicy: IfNotPresent
-      tag: 0.0.2
+      tag: 0.0.3
     resources:
       requests:
         cpu: 128m
