@@ -6,9 +6,6 @@
     "dependencyDashboardApproval": false
     },
     "ignore": [],
-    "ignorePaths": [
-      "clusters/main/kubernetes/media/qbittorrent/**"
-    ],
     "packageRules": [
       {
         "description": ["Block automerge for Kubelet and Talos version Patch"],
