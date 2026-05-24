@@ -33,7 +33,7 @@ spec:
     image:
       repository: tmmrtn/mousehole
       pullPolicy: IfNotPresent
-      tag: 0.3.0
+      tag: 0.3.1
     resources:
       requests:
         cpu: 128m
