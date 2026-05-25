@@ -68,9 +68,9 @@ spec:
             enabled: true
             certificateIssuer: domain-0-le-prod
     persistence:
-      config:
+      appdata:
         volsync:
-          - name: config
+          - name: appdata
             type: restic
             credentials: backblaze
             dest:
