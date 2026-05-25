@@ -1,0 +1,101 @@
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: glance
+  namespace: glance
+spec:
+  interval: 15m
+  chart:
+    spec:
+      chart: app-template
+      version: 18.6.2
+      sourceRef:
+        kind: HelmRepository
+        name: truecharts
+        namespace: flux-system
+      interval: 15m
+  timeout: 20m
+  maxHistory: 3
+  install:
+    createNamespace: true
+    remediation:
+      retries: 3
+  upgrade:
+    cleanupOnFail: true
+    remediation:
+      retries: 3
+  uninstall:
+    keepHistory: false
+  values:
+    global:
+      stopAll: false
+    image:
+      repository: glanceapp/glance
+      pullPolicy: IfNotPresent
+      tag: v0.8.4
+    resources:
+      requests:
+        cpu: 25m
+        memory: 64Mi
+    workload:
+      main:
+        podSpec:
+          containers:
+            main:
+              probes:
+                liveness:
+                  enabled: true
+                  custom: true
+                  spec:
+                    httpGet:
+                      path: /api/healthz
+                      port: 8080
+                    initialDelaySeconds: 10
+                    periodSeconds: 15
+                    timeoutSeconds: 5
+                    failureThreshold: 5
+                readiness:
+                  enabled: true
+                  custom: true
+                  spec:
+                    httpGet:
+                      path: /api/healthz
+                      port: 8080
+                    initialDelaySeconds: 10
+                    periodSeconds: 15
+                    timeoutSeconds: 5
+                    failureThreshold: 5
+                startup:
+                  enabled: true
+                  custom: true
+                  spec:
+                    httpGet:
+                      path: /api/healthz
+                      port: 8080
+                    initialDelaySeconds: 0
+                    periodSeconds: 5
+                    timeoutSeconds: 5
+                    failureThreshold: 30
+              env:
+                MY_SECRET_TOKEN: ${GLANCE_SECRET_TOKEN}
+    service:
+      main:
+        enabled: true
+        ports:
+          main:
+            enabled: true
+            port: 8080
+            protocol: http
+    persistence:
+      enabled: true
+      mountPath: /app/data
+      config:
+        volsync:
+          - name: config
+            type: restic
+            credentials: backblaze
+            dest:
+              enabled: true
+            src:
+              enabled: true
