@@ -88,9 +88,10 @@ spec:
             port: 8080
             protocol: http
     persistence:
-      enabled: true
-      mountPath: /app/data
       config:
+        enabled: true
+        type: pvc
+        mountPath: /app/data
         volsync:
           - name: config
             type: restic
