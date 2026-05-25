@@ -38,6 +38,14 @@ spec:
       requests:
         cpu: 25m
         memory: 64Mi
+    credentials:
+      backblaze:
+        type: s3
+        url: "${BACKBLAZE_URL}"
+        bucket: "${BACKBLAZE_BUCKET}"
+        accessKey: "${BACKBLAZE_ID}"
+        secretKey: "${BACKBLAZE_KEY}"
+        encrKey: "${BACKBLAZE_KEY}"
     workload:
       main:
         podSpec:
