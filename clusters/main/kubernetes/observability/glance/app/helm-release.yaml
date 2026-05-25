@@ -95,6 +95,25 @@ spec:
             enabled: true
             port: 8080
             protocol: http
+    ingress:
+      main:
+        enabled: true
+        ingressClassName: external
+        hosts:
+          - host: glance.${DOMAIN_0}
+            paths:
+              - path: /
+                pathType: Prefix
+        integrations:
+          nginx:
+            enabled: true
+            auth:
+              type: "authelia"
+              internalHost: "authelia.authelia.svc.cluster.local:9091"
+              externalHost: "auth.${DOMAIN_0}"
+          certManager:
+            enabled: true
+            certificateIssuer: domain-0-le-prod
     persistence:
       config:
         enabled: true
@@ -108,3 +127,20 @@ spec:
               enabled: true
             src:
               enabled: true
+    addons:
+      codeserver:
+        enabled: true
+        ingress:
+          enabled: true
+          ingressClassName: external
+          hosts:
+            - host: editor.glance.${DOMAIN_0}
+              paths:
+                - path: /
+                  pathType: Prefix
+          integrations:
+            nginx:
+              enabled: true
+            certManager:
+              enabled: true
+              certificateIssuer: domain-0-le-prod
