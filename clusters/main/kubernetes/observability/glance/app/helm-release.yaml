@@ -59,7 +59,7 @@ spec:
               command:
                 - sh
                 - -c
-                - touch /app/config/glance.yml
+                - mkdir -p /app/config && touch /app/config/glance.yml
           containers:
             main:
               probes:
