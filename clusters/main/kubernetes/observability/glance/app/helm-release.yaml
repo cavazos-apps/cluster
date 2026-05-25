@@ -49,6 +49,18 @@ spec:
     workload:
       main:
         podSpec:
+          initContainers:
+            init-config:
+              image:
+                repository: busybox
+                tag: latest
+              command:
+                - sh
+                - -c
+                - |
+                  if [ ! -f /app/config/glance.yml ]; then
+                    cp /app/config-default/glance.yml /app/config/glance.yml
+                  fi
           containers:
             main:
               probes:
@@ -118,7 +130,7 @@ spec:
       config:
         enabled: true
         type: pvc
-        mountPath: /app/data
+        mountPath: /app/config
         volsync:
           - name: config
             type: restic
