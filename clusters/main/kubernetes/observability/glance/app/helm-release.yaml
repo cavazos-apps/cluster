@@ -59,10 +59,7 @@ spec:
               command:
                 - sh
                 - -c
-                - |
-                  if [ ! -f /app/config/glance.yml ]; then
-                    cp /app/config-default/glance.yml /app/config/glance.yml
-                  fi
+                - touch /app/config/glance.yml
           containers:
             main:
               probes:
