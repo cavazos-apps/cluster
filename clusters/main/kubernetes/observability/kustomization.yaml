@@ -4,4 +4,5 @@ resources:
   - peanut/ks.yaml
   - homepage/ks.yaml
   - headlamp/ks.yaml
-  # - kube-prometheus-stack/ks.yaml  - glance/ks.yaml
+  # - kube-prometheus-stack/ks.yaml  
+  - glance/ks.yaml
