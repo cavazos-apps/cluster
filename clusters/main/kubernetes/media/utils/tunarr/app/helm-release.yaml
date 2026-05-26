@@ -64,6 +64,8 @@ spec:
         podSpec:
           containers:
             main:
+              env:
+                TUNARR_DATABASE_NAME: /config/tunarr
               probes:
                 liveness:
                   enabled: true
