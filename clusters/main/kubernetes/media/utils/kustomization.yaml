@@ -6,3 +6,4 @@ resources:
   - unpackerr/ks.yaml
   - fetcharr/ks.yaml  
   - mam-spender/ks.yaml
+  - tunarr/ks.yaml

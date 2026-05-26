@@ -1,0 +1,123 @@
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: tunarr
+  namespace: tunarr
+spec:
+  interval: 15m
+  chart:
+    spec:
+      chart: app-template
+      version: 18.6.2
+      sourceRef:
+        kind: HelmRepository
+        name: truecharts
+        namespace: flux-system
+      interval: 15m
+  timeout: 20m
+  maxHistory: 3
+  install:
+    createNamespace: true
+    remediation:
+      retries: 3
+  upgrade:
+    cleanupOnFail: true
+    remediation:
+      retries: 3
+  uninstall:
+    keepHistory: false
+  values:
+    global:
+      stopAll: false
+    image:
+      repository: chrisbenincasa/tunarr
+      pullPolicy: IfNotPresent
+      tag: 1.3.3
+    resources:
+      requests:
+        cpu: 128m
+        memory: 512Mi
+      limits:
+        nvidia.com/gpu: 1
+    podOptions:
+      runtimeClassName: nvidia
+      nodeSelector:
+        gpu: "true"
+      tolerations:
+        - key: nvidia.com/gpu
+          operator: Exists
+          effect: NoSchedule
+    securityContext:
+      readOnlyRootFilesystem: false
+    credentials:
+      backblaze:
+        type: s3
+        url: "${BACKBLAZE_URL}"
+        bucket: "${BACKBLAZE_BUCKET}"
+        accessKey: "${BACKBLAZE_ID}"
+        secretKey: "${BACKBLAZE_KEY}"
+        encrKey: "${BACKBLAZE_KEY}"
+    workload:
+      main:
+        podSpec:
+          containers:
+            main:
+              probes:
+                liveness:
+                  enabled: true
+                  type: http
+                  path: /api/system/health
+                  port: 8000
+                readiness:
+                  enabled: true
+                  type: http
+                  path: /api/system/health
+                  port: 8000
+                startup:
+                  enabled: true
+                  type: http
+                  path: /api/system/health
+                  port: 8000
+    service:
+      main:
+        enabled: true
+        ports:
+          main:
+            enabled: true
+            port: 8000
+    ingress:
+      main:
+        enabled: true
+        ingressClassName: external
+        hosts:
+          - host: tunarr.${DOMAIN_0}
+            paths:
+              - path: /
+                pathType: Prefix
+        integrations:
+          nginx:
+            enabled: true
+            auth:
+              type: "authelia"
+              internalHost: "authelia.authelia.svc.cluster.local:9091"
+              externalHost: "auth.${DOMAIN_0}"
+          certManager:
+            enabled: true
+            certificateIssuer: domain-0-le-prod
+    persistence:
+      config:
+        enabled: true
+        type: pvc
+        mountPath: /config/tunarr
+        volsync:
+          - name: config
+            type: restic
+            credentials: backblaze
+            dest:
+              enabled: true
+            src:
+              enabled: true
+    cnpg:
+      main:
+        enabled: false
