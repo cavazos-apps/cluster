@@ -55,7 +55,7 @@
               path: default
     
           - name: Diff Resources
-            uses: docker://ghcr.io/allenporter/flux-local:main@sha256:f51b7ff777616faff8bdc07b02a62c726121731019b16050bb576df727260e65
+            uses: docker://ghcr.io/allenporter/flux-local:main@sha256:46ef0fa3491c6c9a977b4ca110427419f11ac41140c607b53bb6653df0101450
             with:
               args: >-
                 diff ${{ matrix.resources }}
