@@ -28,6 +28,8 @@ spec:
   uninstall:
     keepHistory: false
   values:
+    image:
+      tag: 26.6.0
     resources:
       requests:
         cpu: 30m
