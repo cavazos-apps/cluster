@@ -25,6 +25,10 @@ spec:
       retries: 3
   values:
     defaultSettings:
+      # Auto-migrate volume engines after a manager/chart upgrade so the
+      # cluster doesn't sit half-upgraded with duplicate instance managers
+      # (un-migrated engines pin the old IMs alive). 0 = disabled.
+      concurrentAutomaticEngineUpgradePerNodeLimit: "3"
       # Increase to 3 for a multi-node cluster
       defaultReplicaCount: "2"
       # Overprovisioning might be needed when using volsync

@@ -31,6 +31,16 @@ spec:
       requests:
         cpu: 250m
     replicas: 2
+    # Keep the two HA replicas on separate nodes. Without this they can both
+    # land on one node, wasting ~250m of reserved CPU there and starving the
+    # scheduler (e.g. blocking a Longhorn instance-manager during an upgrade).
+    topologySpreadConstraints:
+      - maxSkew: 1
+        topologyKey: kubernetes.io/hostname
+        whenUnsatisfiable: ScheduleAnyway
+        labelSelector:
+          matchLabels:
+            app.kubernetes.io/name: descheduler
     kind: Deployment
     deschedulerPolicyAPIVersion: descheduler/v1alpha2
     deschedulerPolicy:
