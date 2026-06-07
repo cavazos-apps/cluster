@@ -30,7 +30,6 @@ spec:
     tolerations:
       - key: nvidia.com/gpu
         operator: Exists
-        effect: NoSchedule
     config:
       map:
         default: |-
@@ -49,10 +48,8 @@ spec:
       tolerations:
         - key: nvidia.com/gpu
           operator: Exists
-          effect: NoSchedule
     nfd:
       worker:
         tolerations:
           - key: nvidia.com/gpu
             operator: Exists
-            effect: NoSchedule

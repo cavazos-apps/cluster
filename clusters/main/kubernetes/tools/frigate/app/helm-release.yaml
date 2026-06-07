@@ -48,7 +48,6 @@ spec:
       tolerations:
         - key: nvidia.com/gpu
           operator: Exists
-          effect: NoSchedule
     workload:
       main:
         podSpec:

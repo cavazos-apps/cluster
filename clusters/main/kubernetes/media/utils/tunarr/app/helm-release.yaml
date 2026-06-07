@@ -47,7 +47,6 @@ spec:
       tolerations:
         - key: nvidia.com/gpu
           operator: Exists
-          effect: NoSchedule
     securityContext:
       container:
         readOnlyRootFilesystem: false
