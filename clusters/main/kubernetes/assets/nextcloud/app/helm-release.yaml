@@ -51,30 +51,43 @@ spec:
             enabled: true
     persistence:
       config:
-        accessModes: ReadWriteMany
+        # RWX so main/nginx/notify can mount from different nodes (no podAffinity
+        # pin). volsync's internal restic storage stays RWO to avoid needless
+        # share-managers — the chart reuses this item's accessModes otherwise.
+        accessModes:
+          - ReadWriteMany
         volsync:
           - name: config
             type: restic
             credentials: backblaze
             dest:
               enabled: true
+              accessModes:
+                - ReadWriteOnce
             src:
               enabled: true
+              accessModes:
+                - ReadWriteOnce
       data:
         enabled: true
         type: nfs
         path: ${NEXTCLOUD_NFS}
         server: ${TRUENAS_IP}
       html:
-        accessModes: ReadWriteMany
+        accessModes:
+          - ReadWriteMany
         volsync:
           - name: html
             type: restic
             credentials: backblaze
             dest:
               enabled: true
+              accessModes:
+                - ReadWriteOnce
             src:
               enabled: true
+              accessModes:
+                - ReadWriteOnce
     cnpg:
       main:
         mode: recovery
