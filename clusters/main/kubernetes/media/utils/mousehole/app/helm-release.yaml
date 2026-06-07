@@ -74,7 +74,6 @@ spec:
                 HTTPS_PROXY: "http://qbittorrent-proxy.qbittorrent.svc.cluster.local:8888"
                 MOUSEHOLE_AUTH_PASSWORD: ${MOUSEHOLE_AUTH_PASSWORD}
                 MOUSEHOLE_ALLOWED_HOSTS: "mousehole.${DOMAIN_0}"
-                MOUSEHOLE_ALLOWED_ORIGINS: "https://mousehole.${DOMAIN_0}"
                 MOUSEHOLE_HTTPS_ONLY_COOKIES: true
     service:
       main:
