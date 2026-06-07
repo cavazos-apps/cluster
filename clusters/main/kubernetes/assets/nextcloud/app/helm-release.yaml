@@ -26,6 +26,21 @@ spec:
       retries: 3
   uninstall:
     keepHistory: false
+  # The chart's Deployments inherit Kubernetes' default 600s progressDeadlineSeconds.
+  # During a CNPG `recovery` bootstrap the workload pods block in the
+  # `nextcloud-system-cnpg-wait` init container until the (multi-minute) restore
+  # finishes; that outlives 600s, so kstatus marks them Failed and Flux fail-fasts
+  # ("stalled resources") then uninstalls — killing the in-progress full-recovery
+  # pod and PVCs. Raise the deadline so the restore can complete within `timeout`.
+  postRenderers:
+    - kustomize:
+        patches:
+          - target:
+              kind: Deployment
+            patch: |
+              - op: add
+                path: /spec/progressDeadlineSeconds
+                value: 3300
   values:
     global:
       stopAll: false
