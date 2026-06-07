@@ -96,7 +96,7 @@ spec:
     persistence:
       config:
         enabled: true
-        mountPath: /srv/mousehole
+        mountPath: /var/lib/mousehole
         volsync:
           - name: config
             type: restic
