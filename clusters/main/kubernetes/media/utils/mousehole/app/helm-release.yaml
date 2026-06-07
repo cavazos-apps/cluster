@@ -55,11 +55,20 @@ spec:
             main:
               probes:
                 liveness:
-                  enabled: false
+                  enabled: true
+                  type: http
+                  path: /health
+                  port: 5010
                 readiness:
-                  enabled: false
+                  enabled: true
+                  type: http
+                  path: /health
+                  port: 5010
                 startup:
-                  enabled: false
+                  enabled: true
+                  type: http
+                  path: /health
+                  port: 5010
               env:
                 HTTP_PROXY: "http://qbittorrent-proxy.qbittorrent.svc.cluster.local:8888"
                 HTTPS_PROXY: "http://qbittorrent-proxy.qbittorrent.svc.cluster.local:8888"
