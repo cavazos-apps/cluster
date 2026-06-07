@@ -1,0 +1,12 @@
+---
+apiVersion: scheduling.k8s.io/v1
+kind: PriorityClass
+metadata:
+  name: gpu-workload
+value: 1000000
+globalDefault: false
+preemptionPolicy: PreemptLowerPriority
+description: >-
+  GPU-pinned workloads (nodeSelector gpu=true). Outranks default-priority
+  overflow pods so an arriving GPU pod preempts them on the GPU node instead
+  of staying Pending. Below system-node/cluster-critical, so system pods win.

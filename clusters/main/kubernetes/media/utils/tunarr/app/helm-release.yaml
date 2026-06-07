@@ -42,6 +42,7 @@ spec:
         nvidia.com/gpu: 1
     podOptions:
       runtimeClassName: nvidia
+      priorityClassName: gpu-workload
       nodeSelector:
         gpu: "true"
       tolerations:

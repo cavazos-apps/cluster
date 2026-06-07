@@ -43,6 +43,7 @@ spec:
         encrKey: "${BACKBLAZE_KEY}"
     podOptions:
       runtimeClassName: nvidia
+      priorityClassName: gpu-workload
       nodeSelector:
         gpu: "true"
       tolerations:
