@@ -103,6 +103,8 @@ spec:
               enabled: true
             src:
               enabled: true
+              trigger:
+                schedule: "18 0 * * *"
     cnpg:
       main:
         cluster:

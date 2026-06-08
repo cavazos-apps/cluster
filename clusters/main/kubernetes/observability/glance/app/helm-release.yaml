@@ -141,6 +141,8 @@ spec:
               enabled: true
             src:
               enabled: true
+              trigger:
+                schedule: "26 1 * * *"
     addons:
       codeserver:
         enabled: true

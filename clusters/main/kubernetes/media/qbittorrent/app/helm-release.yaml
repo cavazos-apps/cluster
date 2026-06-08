@@ -91,6 +91,8 @@ spec:
               enabled: true
             src:
               enabled: true
+              trigger:
+                schedule: "46 0 * * *"
       downloads:
         enabled: true
         type: nfs

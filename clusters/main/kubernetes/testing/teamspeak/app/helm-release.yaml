@@ -95,6 +95,8 @@ spec:
             enabled: true
           src:
             enabled: true
+            trigger:
+              schedule: "38 1 * * *"
 
     workload:
       main:

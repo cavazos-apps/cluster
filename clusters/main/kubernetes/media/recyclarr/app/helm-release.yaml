@@ -57,6 +57,8 @@ spec:
               enabled: true
             src:
               enabled: true
+              trigger:
+                schedule: "54 0 * * *"
     addons:
       codeserver:
         enabled: true

@@ -71,6 +71,8 @@ spec:
               enabled: true
             src:
               enabled: true
+              trigger:
+                schedule: "14 1 * * *"
       data:
         volsync:
           - name: data
@@ -80,6 +82,8 @@ spec:
               enabled: true
             src:
               enabled: true
+              trigger:
+                schedule: "18 1 * * *"
       downloads:
         enabled: true
         type: nfs

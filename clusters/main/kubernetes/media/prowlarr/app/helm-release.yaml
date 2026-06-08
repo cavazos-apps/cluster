@@ -87,3 +87,5 @@ spec:
               enabled: true
             src:
               enabled: true
+              trigger:
+                schedule: "42 0 * * *"

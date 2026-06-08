@@ -94,6 +94,8 @@ spec:
               enabled: true
             src:
               enabled: true
+              trigger:
+                schedule: "14 0 * * *"
     cnpg:
       main:
         mode: recovery

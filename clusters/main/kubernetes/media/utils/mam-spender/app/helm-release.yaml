@@ -85,6 +85,8 @@ spec:
               enabled: true
             src:
               enabled: true
+              trigger:
+                schedule: "6 1 * * *"
     cnpg:
       main:
         enabled: false

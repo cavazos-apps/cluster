@@ -81,6 +81,8 @@ spec:
                 - ReadWriteOnce
             src:
               enabled: true
+              trigger:
+                schedule: "2 0 * * *"
               accessModes:
                 - ReadWriteOnce
       data:
@@ -101,6 +103,8 @@ spec:
                 - ReadWriteOnce
             src:
               enabled: true
+              trigger:
+                schedule: "6 0 * * *"
               accessModes:
                 - ReadWriteOnce
     cnpg:
