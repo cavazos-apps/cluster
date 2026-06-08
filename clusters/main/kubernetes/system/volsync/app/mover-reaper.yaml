@@ -1,0 +1,116 @@
+---
+# Safety net for stuck volsync source movers.
+#
+# When a Longhorn snapshot/clone fails transiently (e.g. a node/engine blip
+# during the nightly backup window), the mover pod sits in Pending forever and
+# the ReplicationSource never advances to its next run. Longhorn does not retry
+# a failed clone and the mover Job has no deadline, so the backup stays wedged
+# until the Job + the `volsync-<rs>-src` PVC + VolumeSnapshot are deleted and
+# volsync regenerates them. This CronJob automates exactly that cleanup.
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: volsync-mover-reaper
+  namespace: volsync
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: volsync-mover-reaper
+rules:
+  - apiGroups: [""]
+    resources: ["pods", "persistentvolumeclaims"]
+    verbs: ["get", "list", "delete"]
+  - apiGroups: ["batch"]
+    resources: ["jobs"]
+    verbs: ["get", "list", "delete"]
+  - apiGroups: ["snapshot.storage.k8s.io"]
+    resources: ["volumesnapshots"]
+    verbs: ["get", "list", "delete"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: volsync-mover-reaper
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: volsync-mover-reaper
+subjects:
+  - kind: ServiceAccount
+    name: volsync-mover-reaper
+    namespace: volsync
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: volsync-mover-reaper
+  namespace: volsync
+spec:
+  # Runs after the backup window; with a 30m stuck threshold a wedged mover is
+  # cleared within ~30-45m of when it got stuck.
+  schedule: "*/15 * * * *"
+  concurrencyPolicy: Forbid
+  startingDeadlineSeconds: 120
+  successfulJobsHistoryLimit: 1
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      activeDeadlineSeconds: 300
+      backoffLimit: 1
+      template:
+        spec:
+          serviceAccountName: volsync-mover-reaper
+          restartPolicy: Never
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 65534
+            runAsGroup: 65534
+            seccompProfile:
+              type: RuntimeDefault
+          containers:
+            - name: reaper
+              image: alpine/kubectl:1.36.1
+              securityContext:
+                allowPrivilegeEscalation: false
+                readOnlyRootFilesystem: true
+                capabilities:
+                  drop: ["ALL"]
+              env:
+                - name: HOME
+                  value: /tmp
+              volumeMounts:
+                - name: tmp
+                  mountPath: /tmp
+              resources:
+                requests:
+                  cpu: 10m
+                  memory: 32Mi
+                limits:
+                  memory: 64Mi
+              command:
+                - /bin/sh
+                - -c
+                - |
+                  set -eu
+                  THRESHOLD=1800   # reap movers stuck Pending >= 30m
+                  now=$(date -u +%s)
+                  # All Pending pods whose owning Job is a volsync source mover.
+                  kubectl get pods -A --field-selector=status.phase=Pending \
+                    -o jsonpath='{range .items[*]}{.metadata.namespace}|{.metadata.name}|{.metadata.creationTimestamp}|{range .metadata.ownerReferences[?(@.kind=="Job")]}{.name}{end}{"\n"}{end}' \
+                  | while IFS='|' read -r ns pod created job; do
+                      case "$job" in volsync-src-*) ;; *) continue ;; esac
+                      [ -n "$created" ] || continue
+                      cep=$(date -u -D "%Y-%m-%dT%H:%M:%SZ" -d "$created" +%s 2>/dev/null) || continue
+                      age=$(( now - cep ))
+                      [ "$age" -ge "$THRESHOLD" ] || continue
+                      rs=${job#volsync-src-}
+                      echo "Reaping stuck mover ns=$ns pod=$pod job=$job rs=$rs age=${age}s"
+                      kubectl -n "$ns" delete job "$job" --ignore-not-found
+                      kubectl -n "$ns" delete pvc "volsync-${rs}-src" --ignore-not-found --wait=false
+                      kubectl -n "$ns" delete volumesnapshot "volsync-${rs}-src" --ignore-not-found --wait=false
+                    done
+                  echo "reaper sweep complete"
+          volumes:
+            - name: tmp
+              emptyDir: {}
