@@ -25,6 +25,9 @@
           - name: Setup Homebrew
             uses: Homebrew/actions/setup-homebrew@caddd704cd8c1cbb45f9f3dfbd1f77d1f81e97f0 # master
     
+          - name: Install bubblewrap
+            run: sudo apt-get update && sudo apt-get install --no-install-recommends -y bubblewrap
+
           - name: Setup Workflow Tools
             run: brew install fluxcd/tap/flux kubeconform kustomize
     
