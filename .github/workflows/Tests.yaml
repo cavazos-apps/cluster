@@ -29,6 +29,8 @@
             run: sudo apt-get update && sudo apt-get install --no-install-recommends -y bubblewrap
 
           - name: Setup Workflow Tools
+            env:
+              HOMEBREW_NO_SANDBOX_LINUX: "1"
             run: brew install fluxcd/tap/flux kubeconform kustomize
     
           - name: Run kubeconform
