@@ -59,6 +59,7 @@ spec:
                 RUN_ON_START: true
                 TIMEZONE: "America/New_York"
                 LOG_LEVEL: "debug"
+                SKIP_FAILED_ACCOUNTS: true
     service:
       main:
         enabled: false
