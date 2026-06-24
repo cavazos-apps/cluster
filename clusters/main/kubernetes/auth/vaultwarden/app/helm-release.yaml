@@ -107,8 +107,6 @@ spec:
                 schedule: "18 0 * * *"
     cnpg:
       main:
-        cluster:
-          singleNode: true
         backups:
           enabled: true
           credentials: backblaze

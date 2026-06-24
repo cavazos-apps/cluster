@@ -104,5 +104,3 @@ spec:
           credentials: backblaze
         recovery:
           credentials: backblaze
-        cluster:
-          singleNode: true
