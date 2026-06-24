@@ -5,5 +5,5 @@ resources:
   - searxng/ks.yaml
   # - pgadmin/ks.yaml
   - actualserver/ks.yaml
-  # - actual-auto-sync/ks.yaml
+  - actual-auto-sync/ks.yaml
   - frigate/ks.yaml
