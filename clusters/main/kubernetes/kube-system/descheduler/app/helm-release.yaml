@@ -62,15 +62,14 @@ spec:
               args:
                 # pods % omitted on purpose: with few nodes it would gate
                 # eviction before cpu/memory ever trips
-                # underutilized: below this a node is a drain target. Raised
-                # 40->55 so a node sitting at ~50% requests (e.g. worker 2 in a
-                # 99/99/50 spread) actually counts as a receiver.
+                # Wide band prevents evictions on transient spikes: only drain
+                # from nodes above targetThresholds to nodes below thresholds.
                 thresholds:
-                  cpu: 55
-                  memory: 50
+                  cpu: 40
+                  memory: 40
                 targetThresholds:
-                  cpu: 60
-                  memory: 70
+                  cpu: 75
+                  memory: 75
             - name: RemoveFailedPods
               args:
                 reasons:
