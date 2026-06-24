@@ -20,12 +20,17 @@
         runs-on: ubuntu-latest
         steps:
           - name: Checkout
-            uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6
+            uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7
     
           - name: Setup Homebrew
-            uses: Homebrew/actions/setup-homebrew@2ebcf16054461267868620b1414507f3ccc765c1 # master
+            uses: Homebrew/actions/setup-homebrew@6315ef70a8bfcd2c71104383846591ac113ace33 # master
     
+          - name: Install bubblewrap
+            run: sudo apt-get update && sudo apt-get install --no-install-recommends -y bubblewrap
+
           - name: Setup Workflow Tools
+            env:
+              HOMEBREW_NO_SANDBOX_LINUX: "1"
             run: brew install fluxcd/tap/flux kubeconform kustomize
     
           - name: Run kubeconform
@@ -44,18 +49,18 @@
             resources: ["kustomization"]
         steps:
           - name: Checkout
-            uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6
+            uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7
             with:
               path: pull
     
           - name: Checkout Default Branch
-            uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6
+            uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7
             with:
               ref: "${{ github.event.repository.default_branch }}"
               path: default
     
           - name: Diff Resources
-            uses: docker://ghcr.io/allenporter/flux-local:main@sha256:ba0f92e3fa0fdcca5482727b46ba0933844d7f9e613eb3e7b80ab1f7b4eb6c46
+            uses: docker://ghcr.io/allenporter/flux-local:main@sha256:ec03a9c1af3b5a82687e6b3d1fabd49b43c0525adba87b57291d0cd0dd4cb258
             with:
               args: >-
                 diff ${{ matrix.resources }}
@@ -78,7 +83,7 @@
     
           - if: ${{ steps.diff.outputs.diff != '' }}
             name: Add comment
-            uses: mshick/add-pr-comment@8e4927817251f1ff60c001f04568532b38e0b4a0 # v3
+            uses: mshick/add-pr-comment@ec328af66588ab8f77cdeb2c264f14aba45bbf59 # v3
             with:
               message-id: "${{ github.event.pull_request.number }}/${{ matrix.paths }}/${{ matrix.resources }}"
               message-failure: Diff was not successful
