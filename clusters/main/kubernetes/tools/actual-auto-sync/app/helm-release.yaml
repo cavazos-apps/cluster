@@ -69,5 +69,5 @@ spec:
       data:
         enabled: true
         type: emptyDir
-        mountPath: /app/data
+        mountPath: /data
         targetSelectAll: true
