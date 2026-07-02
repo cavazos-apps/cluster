@@ -9,7 +9,7 @@ spec:
   chart:
     spec:
       chart: frigate
-      version: 19.5.2
+      version: 19.6.0
       sourceRef:
         kind: HelmRepository
         name: truecharts
@@ -28,6 +28,10 @@ spec:
   uninstall:
     keepHistory: false
   values:
+    tensorrtImage:
+      repository: ghcr.io/blakeblackshear/frigate
+      pullPolicy: IfNotPresent
+      tag: 0.17.1-tensorrt@sha256:a8d21fae3d49aea25384d56eec20a0414e24bae91b17d5f9e8f9b2f89d574a3f
     global:
       stopAll: false
     resources:
