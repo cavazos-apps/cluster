@@ -3,4 +3,4 @@ kind: Kustomization
 resources:
   - namespace.yaml
   - helm-release.yaml
-  - mover-reaper.yaml
+  # - mover-reaper.yaml
