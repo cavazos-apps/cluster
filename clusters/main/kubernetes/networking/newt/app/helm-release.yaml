@@ -33,7 +33,7 @@ spec:
     image:
       repository: fosrl/newt
       pullPolicy: IfNotPresent
-      tag: 1.13.0
+      tag: 1.14.0
     resources:
       requests:
         cpu: 60m
