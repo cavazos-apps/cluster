@@ -94,21 +94,21 @@ spec:
                 - |
                   set -eu
                   THRESHOLD=1800   # reap movers stuck Pending >= 30m
-                  now=$(date -u +%s)
+                  now=$$(date -u +%s)
                   # All Pending pods whose owning Job is a volsync source mover.
                   kubectl get pods -A --field-selector=status.phase=Pending \
                     -o jsonpath='{range .items[*]}{.metadata.namespace}|{.metadata.name}|{.metadata.creationTimestamp}|{range .metadata.ownerReferences[?(@.kind=="Job")]}{.name}{end}{"\n"}{end}' \
                   | while IFS='|' read -r ns pod created job; do
-                      case "$job" in volsync-src-*) ;; *) continue ;; esac
-                      [ -n "$created" ] || continue
-                      cep=$(date -u -D "%Y-%m-%dT%H:%M:%SZ" -d "$created" +%s 2>/dev/null) || continue
-                      age=$(( now - cep ))
-                      [ "$age" -ge "$THRESHOLD" ] || continue
-                      rs=${job#volsync-src-}
-                      echo "Reaping stuck mover ns=$ns pod=$pod job=$job rs=$rs age=${age}s"
-                      kubectl -n "$ns" delete job "$job" --ignore-not-found
-                      kubectl -n "$ns" delete pvc "volsync-${rs}-src" --ignore-not-found --wait=false
-                      kubectl -n "$ns" delete volumesnapshot "volsync-${rs}-src" --ignore-not-found --wait=false
+                      case "$$job" in volsync-src-*) ;; *) continue ;; esac
+                      [ -n "$$created" ] || continue
+                      cep=$$(date -u -D "%Y-%m-%dT%H:%M:%SZ" -d "$$created" +%s 2>/dev/null) || continue
+                      age=$$(( now - cep ))
+                      [ "$$age" -ge "$$THRESHOLD" ] || continue
+                      rs=$${job#volsync-src-}
+                      echo "Reaping stuck mover ns=$$ns pod=$$pod job=$$job rs=$$rs age=$${age}s"
+                      kubectl -n "$$ns" delete job "$$job" --ignore-not-found
+                      kubectl -n "$$ns" delete pvc "volsync-$${rs}-src" --ignore-not-found --wait=false
+                      kubectl -n "$$ns" delete volumesnapshot "volsync-$${rs}-src" --ignore-not-found --wait=false
                     done
                   echo "reaper sweep complete"
           volumes:
