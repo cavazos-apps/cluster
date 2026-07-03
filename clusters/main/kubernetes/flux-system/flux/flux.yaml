@@ -5,6 +5,8 @@ kind: Kustomization
 metadata:
   name: flux
   namespace: flux-system
+  labels:
+    kustomize.toolkit.fluxcd.io/substitute: disabled
 spec:
   interval: 10m
   path: ./
