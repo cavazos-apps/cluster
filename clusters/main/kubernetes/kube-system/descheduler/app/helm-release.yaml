@@ -55,7 +55,7 @@ spec:
               args:
                 evictFailedBarePods: true
                 evictLocalStoragePods: true
-                evictSystemCriticalPods: true
+                evictSystemCriticalPods: false
                 # Only evict if the pod can actually be placed elsewhere
                 nodeFit: true
             - name: LowNodeUtilization
