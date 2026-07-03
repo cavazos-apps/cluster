@@ -33,7 +33,7 @@ spec:
     image:
       repository: seriouslag/actual-auto-sync
       pullPolicy: IfNotPresent
-      tag: v26.6.0.13
+      tag: v26.7.0.1
     resources:
       requests:
         cpu: 25m
