@@ -9,7 +9,7 @@ spec:
   chart:
     spec:
       chart: app-template
-      version: 18.14.0
+      version: 18.14.1
       sourceRef:
         kind: HelmRepository
         name: truecharts
@@ -33,7 +33,7 @@ spec:
     image:
       repository: seriouslag/actual-auto-sync
       pullPolicy: IfNotPresent
-      tag: v26.7.0.1
+      tag: v26.7.0.6
     resources:
       requests:
         cpu: 25m
