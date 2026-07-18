@@ -80,6 +80,8 @@ spec:
               enabled: true
               trigger:
                 schedule: "38 0 * * *"
+              cacheCapacity: 20Gi
+            
       media:
         enabled: true
         type: nfs
