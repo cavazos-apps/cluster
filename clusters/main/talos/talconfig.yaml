@@ -54,6 +54,7 @@ nodes:
                 ip: ${VIP}
       patches:
         - "@./patches/gc.yaml"
+        - "@./patches/all.yaml"
     - hostname: k8s-worker-1
       ipAddress: 192.168.7.20
       controlPlane: false
@@ -83,6 +84,7 @@ nodes:
                       - siderolabs/util-linux-tools
       patches:
         - "@./patches/gc.yaml"
+        - "@./patches/all.yaml"
     - hostname: k8s-worker-2
       ipAddress: 192.168.7.21
       controlPlane: false
@@ -117,6 +119,7 @@ nodes:
         - "@./patches/nvidia.yaml"
         - "@./patches/gc.yaml"
         - "@./patches/gpu-taint.yaml"
+        - "@./patches/all.yaml"
     - hostname: k8s-worker-3
       ipAddress: 192.168.7.22
       controlPlane: false
