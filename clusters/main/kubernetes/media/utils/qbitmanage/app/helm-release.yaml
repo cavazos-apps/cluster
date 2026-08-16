@@ -33,6 +33,11 @@ spec:
       requests:
         cpu: 100m
         memory: 512Mi
+    securityContext:
+      container:
+        readOnlyRootFilesystem: false
+        runAsUser: 0
+        runAsGroup: 0
     credentials:
       backblaze:
         type: s3
