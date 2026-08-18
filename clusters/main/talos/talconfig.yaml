@@ -1,6 +1,6 @@
 clusterName: ${CLUSTERNAME}
 # renovate: datasource=docker depName=ghcr.io/siderolabs/installer
-talosVersion: v1.13.8
+talosVersion: v1.13.7
 # renovate: datasource=docker depName=ghcr.io/siderolabs/kubelet
 kubernetesVersion: v1.36.3
 endpoint: https://${VIP}:6443
@@ -53,7 +53,7 @@ nodes:
             vip:
                 ip: ${VIP}
       patches:
-        - "@./patches/gc.yaml"
+        - "@./patches/garbagecollection.yaml"
     - hostname: k8s-worker-1
       ipAddress: 192.168.7.20
       controlPlane: false
@@ -82,7 +82,7 @@ nodes:
                       - siderolabs/iscsi-tools
                       - siderolabs/util-linux-tools
       patches:
-        - "@./patches/gc.yaml"
+        - "@./patches/garbagecollection.yaml"
     - hostname: k8s-worker-2
       ipAddress: 192.168.7.21
       controlPlane: false
@@ -115,7 +115,7 @@ nodes:
                       - siderolabs/nvidia-container-toolkit-lts
       patches:
         - "@./patches/nvidia.yaml"
-        - "@./patches/gc.yaml"
+        - "@./patches/garbagecollection.yaml"
         - "@./patches/gpu-taint.yaml"
     - hostname: k8s-worker-3
       ipAddress: 192.168.7.22
@@ -145,7 +145,7 @@ nodes:
                       - siderolabs/iscsi-tools
                       - siderolabs/util-linux-tools
       patches:
-        - "@./patches/gc.yaml"
+        - "@./patches/garbagecollection.yaml"
 controlPlane:
     patches:
         - "@./patches/controlplane.yaml"

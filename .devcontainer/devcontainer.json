@@ -1,30 +1,33 @@
 {
   "$schema": "https://raw.githubusercontent.com/devcontainers/spec/main/schemas/devContainer.schema.json",
   "name": "TalosCluster",
-  "image": "oci.trueforge.org/containerforge/devcontainer:4.1.1@sha256:237581db8076e2282b5f48e91f6dda4710c1860e7b2ec0ac2b3f45873351a0e0",
-  "postCreateCommand": {
-      "setup": "bash ${containerWorkspaceFolder}/.devcontainer/postCreateCommand.sh"
-    },
-  "postStartCommand": {
-      "git": "git config --global --add safe.directory ${containerWorkspaceFolder}",
-      "scripts": "git config --global --add safe.directory ${containerWorkspaceFolder}/scripts"
-    },
+  "image": "oci.trueforge.org/containerforge/devcontainer:4.1.1@sha256:202464d60390c4c7cbc473dd0e49292346db5b8b033fc0e6421513656fc74688",
+  "postStartCommand": "git config --global --add safe.directory ${containerWorkspaceFolder}",
   "customizations": {
     "vscode": {
       "extensions": [
         "albert.TabOut",
         "mikestead.dotenv",
+        "mitchdenny.ecdc",
         "signageos.signageos-vscode-sops",
+        "EditorConfig.editorconfig",
+        "PKief.material-icon-theme",
         "usernamehw.errorlens",
         "redhat.vscode-yaml",
+        "weaveworks.vscode-gitops-tools",
+        "Tim-Koehler.helm-intellisense",
         "ms-kubernetes-tools.vscode-kubernetes-tools",
+        "sandipchitale.vscode-kubernetes-helm-extras",
+        "VadzimNestsiarenka.helm-template-preview-and-more",
+        "karyan40024.helmix",
+        "eamodio.gitlens",
+        "Codium.codium",
         "mhutchie.git-graph",
+        "yzhang.markdown-all-in-one",
+        "DavidAnson.vscode-markdownlint",
         "GitHub.copilot",
-        "anthropic.claude-code"
+        "blueglassblock.better-json5"
       ]
     }
-  },
-  "mounts": [
-    "source=${localEnv:HOME}/.kube/config,target=/config/.kube/config,type=bind"
-  ]
+  }
 }
