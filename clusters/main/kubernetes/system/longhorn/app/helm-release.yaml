@@ -36,6 +36,7 @@ spec:
       storageReservedPercentageForDefaultDisk: "10"
       # v2DataEngine: true
       taintToleration: "nvidia.com/gpu=true:NoSchedule"
+      nodeDrainPolicy: allow-if-replica-is-stopped
     csi:
       attacherReplicaCount: 1
       provisionerReplicaCount: 1
