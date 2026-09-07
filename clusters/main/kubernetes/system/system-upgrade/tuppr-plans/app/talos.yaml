@@ -4,6 +4,9 @@ metadata:
   name: talos
   namespace: system-upgrade
 spec:
+  drain:
+    enabled: true
+    disableEviction: true  # PDBs otherwise block node-scoped Longhorn pods
   talos:
     # renovate: datasource=docker depName=ghcr.io/siderolabs/installer
     version: v1.13.10
@@ -11,6 +14,6 @@ spec:
   policy:
     debug: true          # Optional, verbose logging
     force: false         # Optional, skip etcd health checks
-    nodrain: true        # Longhorn instance-manager PDBs are node-scoped
+    nodrain: false
     rebootMode: default  # Optional, default|powercycle
     placement: soft      # Optional, hard|soft
