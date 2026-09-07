@@ -38,10 +38,10 @@ spec:
       taintToleration: "nvidia.com/gpu=true:NoSchedule"
       nodeDrainPolicy: allow-if-replica-is-stopped
     csi:
-      attacherReplicaCount: 1
-      provisionerReplicaCount: 1
-      resizerReplicaCount: 1
-      snapshotterReplicaCount: 1
+      attacherReplicaCount: 2
+      provisionerReplicaCount: 2
+      resizerReplicaCount: 2
+      snapshotterReplicaCount: 2
     persistence:
       # Set to false to pick another CSI as default
       defaultClass: true
