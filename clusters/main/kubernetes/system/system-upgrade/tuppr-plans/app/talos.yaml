@@ -11,5 +11,6 @@ spec:
   policy:
     debug: true          # Optional, verbose logging
     force: false         # Optional, skip etcd health checks
+    nodrain: true        # Longhorn instance-manager PDBs are node-scoped
     rebootMode: default  # Optional, default|powercycle
     placement: soft      # Optional, hard|soft
