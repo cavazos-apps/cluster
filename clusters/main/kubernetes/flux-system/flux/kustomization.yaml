@@ -7,4 +7,4 @@ resources:
   - ./clustersettings.secret.yaml
   - ./flux.yaml
   - ./namespace.yaml
-  # - sopssecret.secret.yaml
+  # - sopssecret.secret.yaml  - .decrypted~clustersettings.secret.yaml
