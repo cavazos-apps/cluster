@@ -256,7 +256,7 @@ data:
             require_pkce: true
             pkce_challenge_method: 'S256'
             redirect_uris:
-              - 'https://mealie.${DOMAIN_0}.com/login'
+              - 'https://mealie.${DOMAIN_0}/login'
             scopes:
               - 'openid'
               - 'email'
