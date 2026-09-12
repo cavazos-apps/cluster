@@ -7,4 +7,4 @@ resources:
   - actualserver/ks.yaml
   - actual-auto-sync/ks.yaml
   - frigate/ks.yaml
-  - mealie/ks.yaml
+  # - mealie/ks.yaml
