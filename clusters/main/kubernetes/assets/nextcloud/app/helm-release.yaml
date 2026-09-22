@@ -109,7 +109,7 @@ spec:
                 - ReadWriteOnce
     cnpg:
       main:
-        mode: recovery
+        # mode: recovery
         password: ${NEXTCLOUD_CNPG_PASSWORD}
         backups:
           enabled: true
