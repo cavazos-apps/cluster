@@ -42,6 +42,19 @@ spec:
                 path: /spec/progressDeadlineSeconds
                 value: 3300
   values:
+    workload:
+      main:
+        podSpec:
+          containers:
+            main:
+              env:
+              probes:
+                liveness:
+                  enabled: false
+                readiness:
+                  enabled: false
+                startup:
+                  enabled: false
     global:
       stopAll: false
     credentials:
