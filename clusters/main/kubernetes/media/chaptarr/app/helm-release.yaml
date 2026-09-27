@@ -98,7 +98,7 @@ spec:
     persistence:
       config:
         enabled: true
-        type: persistentVolumeClaim
+        type: pvc
         volsync:
           - name: config
             type: restic
