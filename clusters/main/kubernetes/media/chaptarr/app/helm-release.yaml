@@ -1,0 +1,133 @@
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: chaptarr
+  namespace: chaptarr
+spec:
+  interval: 15m
+  chart:
+    spec:
+      chart: app-template
+      version: 18.23.3
+      sourceRef:
+        kind: HelmRepository
+        name: truecharts
+        namespace: flux-system
+      interval: 15m
+  timeout: 20m
+  maxHistory: 3
+  install:
+    createNamespace: true
+    remediation:
+      retries: 3
+  upgrade:
+    cleanupOnFail: true
+    remediation:
+      retries: 3
+  uninstall:
+    keepHistory: false
+  values:
+    global:
+      stopAll: false
+    image:
+      repository: chaptarr/chaptarr
+      pullPolicy: IfNotPresent
+      tag: 0.9.965
+    resources:
+      requests:
+        cpu: 128m
+        memory: 256Mi
+    securityContext:
+      readOnlyRootFilesystem: false
+    credentials:
+      backblaze:
+        type: s3
+        url: "${BACKBLAZE_URL}"
+        bucket: "${BACKBLAZE_BUCKET}"
+        accessKey: "${BACKBLAZE_ID}"
+        secretKey: "${BACKBLAZE_KEY}"
+        encrKey: "${BACKBLAZE_KEY}"
+    workload:
+      main:
+        podSpec:
+          containers:
+            main:
+              probes:
+                liveness:
+                  enabled: true
+                  type: http
+                  path: /
+                  port: 8789
+                readiness:
+                  enabled: true
+                  type: http
+                  path: /
+                  port: 8789
+                startup:
+                  enabled: true
+                  type: http
+                  path: /
+                  port: 8789
+    service:
+      main:
+        enabled: true
+        ports:
+          main:
+            enabled: true
+            port: 8789
+    ingress:
+      main:
+        enabled: true
+        ingressClassName: external
+        hosts:
+          - host: chaptarr.${DOMAIN_0}
+            paths:
+              - path: /
+                pathType: Prefix
+        integrations:
+          nginx:
+            enabled: true
+            auth:
+              type: "authelia"
+              internalHost: "authelia.authelia.svc.cluster.local:9091"
+              externalHost: "auth.${DOMAIN_0}"
+          certManager:
+            enabled: true
+            certificateIssuer: domain-0-le-prod
+    persistence:
+      config:
+        enabled: true
+        type: persistentVolumeClaim
+        volsync:
+          - name: config
+            type: restic
+            credentials: backblaze
+            dest:
+              enabled: true
+            src:
+              enabled: true
+              trigger:
+                schedule: "50 0 * * *"
+        mountPath: "/config"
+      audiobooks:
+        enabled: true
+        type: nfs
+        server: ${TRUENAS_IP}
+        path: ${MEDIA_NFS}/books/audiobooks
+        mountPath: "/audiobooks"
+      ebooks:
+        enabled: true
+        type: nfs
+        server: ${TRUENAS_IP}
+        path: ${MEDIA_NFS}/books/eBooks
+        mountPath: "/ebooks"
+      downloads:
+        enabled: true
+        type: nfs
+        server: ${TRUENAS_IP}
+        path: ${DOWNLOADS_NFS}
+        mountPath: "/downloads"
+    cnpg:
+      main:
+        enabled: false

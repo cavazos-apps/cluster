@@ -13,3 +13,4 @@ resources:
   - autobrr/ks.yaml
   - utils
   - plex/ks.yaml
+  - chaptarr/ks.yaml
