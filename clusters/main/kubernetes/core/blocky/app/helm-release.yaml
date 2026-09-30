@@ -44,8 +44,15 @@ spec:
       blacklist:
         - name: hagezi
           lists: 
-            - https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/wildcard/pro.txt
-            - https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/wildcard/tif.txt
+            - https://hagezi-mirror.dnsbunker.org/wildcard/pro.txt
+            - https://hagezi-mirror.dnsbunker.org/wildcard/tif.txt
+            - https://hagezi-mirror.dnsbunker.org/wildcard/doh-vpn-proxy-bypass.txt
+            - https://hagezi-mirror.dnsbunker.org/wildcard/native.tiktok.txt
+            - https://hagezi-mirror.dnsbunker.org/wildcard/native.amazon.txt
+            - https://hagezi-mirror.dnsbunker.org/wildcard/native.apple.txt
+            - https://hagezi-mirror.dnsbunker.org/wildcard/native.winoffice.txt
+            - https://hagezi-mirror.dnsbunker.org/wildcard/native.samsung.txt
+            
     service:
       dns:
         externalTrafficPolicy: Local
