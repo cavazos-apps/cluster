@@ -59,7 +59,7 @@ spec:
                 RADARR_0_API_KEY: ${RADARR_KEY}
                 SONARR_0_URL: http://sonarr.sonarr.svc.cluster.local:8989
                 SONARR_0_API_KEY: ${SONARR_KEY}
-                READARR_0_URL: http://chaptarr.chaptarr.svc.cluster.local:8789
+                READARR_0_URL: http://chaptarr-app-template.chaptarr.svc.cluster.local:8789
                 READARR_0_API_KEY: ${CHAPTARR_KEY}
     service:
       main:
