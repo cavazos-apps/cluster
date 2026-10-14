@@ -31,7 +31,7 @@ spec:
     tensorrtImage:
       repository: ghcr.io/blakeblackshear/frigate
       pullPolicy: IfNotPresent
-      tag: 0.18.0-tensorrt@sha256:82d7475ba7e5f950911bd9d06f2392de96881f39eeacd78824a526dde9b5cad9
+      tag: 0.18.1-tensorrt@sha256:06c908e608835ebdc4cc1b1397d3b4331b6a9ed90058ab234ba5fec4cb340e49
     global:
       stopAll: false
     resources:
