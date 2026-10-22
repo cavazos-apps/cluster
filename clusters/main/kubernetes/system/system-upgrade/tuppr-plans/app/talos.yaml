@@ -9,7 +9,7 @@ spec:
     disableEviction: true  # PDBs otherwise block node-scoped Longhorn pods
   talos:
     # renovate: datasource=docker depName=ghcr.io/siderolabs/installer
-    version: v1.13.11
+    version: v1.13.12
 
   policy:
     debug: true          # Optional, verbose logging
