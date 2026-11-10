@@ -39,7 +39,8 @@ spec:
         cpu: 60m
         memory: 160Mi
     securityContext:
-      readOnlyRootFilesystem: false
+      container:
+        readOnlyRootFilesystem: false
     workload:
       main:
         podSpec:

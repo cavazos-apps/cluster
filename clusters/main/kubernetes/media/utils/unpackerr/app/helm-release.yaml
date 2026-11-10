@@ -38,7 +38,6 @@ spec:
         podSpec:
           containers:
             main:
-              advanced: false
               envList:
                 - name: UN_RADARR_0_URL
                   value: http://radarr.radarr.svc.cluster.local:7878
