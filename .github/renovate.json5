@@ -8,7 +8,7 @@
     ":disableRateLimiting",
     ":semanticCommits",
     ":configMigration",
-    "github>trueforge-org/renovate-config"
+    "github>trueforge-org/renovate-config",
     "github>cavazos-apps/cluster//.github/renovate/custom.json5",
     "github>cavazos-apps/cluster//.github/renovate/kubectl.json5"
   ]
