@@ -17,7 +17,7 @@
     jobs:
       kubeconform:
         name: Kubeconform
-        runs-on: actions-runner
+        runs-on: ubuntu-latest
         steps:
           - name: Checkout
             uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -39,7 +39,7 @@
     
       flux-diff:
         name: Flux Diff
-        runs-on: actions-runner
+        runs-on: ubuntu-latest
         permissions:
           contents: read
           pull-requests: write
@@ -96,7 +96,7 @@
           - kubeconform
           - flux-diff
         name: Automerge and Approve build
-        runs-on: actions-runner
+        runs-on: ubuntu-latest
         steps:
           - name: automerge
             uses: pascalgn/automerge-action@7961b8b5eec56cc088c140b56d864285eabd3f67 # v0.16.4
