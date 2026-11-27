@@ -47,7 +47,7 @@ spec:
           containers:
             main:
               env:
-                SONARR__SERVER__ALLOWEDHOSTS: ${PODNET}/16,${SVCNET}/16
+                SONARR__SERVER__ALLOWEDHOSTS: sonarr.${DOMAIN_0}
     ingress:
       main:
         enabled: true
