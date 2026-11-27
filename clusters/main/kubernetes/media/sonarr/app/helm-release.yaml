@@ -41,6 +41,13 @@ spec:
         accessKey: "${BACKBLAZE_ID}"
         secretKey: "${BACKBLAZE_KEY}"
         encrKey: "${BACKBLAZE_KEY}"
+    workload:
+      main:
+        podSpec:
+          containers:
+            main:
+              env:
+                SONARR__SERVER__ALLOWEDHOSTS: ${PODNET}/16,${SVCNET}/16
     ingress:
       main:
         enabled: true
