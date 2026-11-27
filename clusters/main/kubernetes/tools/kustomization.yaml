@@ -8,3 +8,4 @@ resources:
   # - actual-auto-sync/ks.yaml
   - frigate/ks.yaml
   # - mealie/ks.yaml
+  - actions-runner/ks.yaml
