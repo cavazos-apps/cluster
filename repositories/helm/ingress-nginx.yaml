@@ -6,6 +6,5 @@ metadata:
   name: ingress-nginx
   namespace: flux-system
 spec:
-  type: oci
   interval: 2h
-  url: oci://registry.k8s.io/ingress-nginx/charts
+  url: https://kubernetes.github.io/ingress-nginx
