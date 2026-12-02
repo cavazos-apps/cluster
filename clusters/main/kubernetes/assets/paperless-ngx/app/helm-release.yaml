@@ -95,7 +95,6 @@ spec:
       postgresql:
         operator:
           mode: recovery
-          pgVersion: 16
           backups:
             enabled: true
             credentials: backblaze
