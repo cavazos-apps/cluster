@@ -47,10 +47,10 @@ spec:
         encrKey: "${BACKBLAZE_KEY}"
     workload:
       machinelearning:
-        containers:
-          machinelearning:
-            resources:
-              limits:
+        podSpec:
+          containers:
+            machinelearning:
+              resources:
                 limits:
                   cpu: 2000m
                   memory: 6Gi

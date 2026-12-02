@@ -76,3 +76,4 @@ spec:
         type: nfs
         server: ${TRUENAS_IP}
         path: ${MEDIA_NFS}/books/eBooks
+        mountPath: /ebooks
