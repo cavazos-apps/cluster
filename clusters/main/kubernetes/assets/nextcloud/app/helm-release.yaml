@@ -123,7 +123,6 @@ spec:
     dependencies:
       postgresql:
         operator:
-          pgVersion: 16
           mode: recovery
         depconfig:
           password: ${NEXTCLOUD_CNPG_PASSWORD}
