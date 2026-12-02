@@ -9,7 +9,7 @@ spec:
   chart:
     spec:
       chart: app-template
-      version: 21.3.8
+      version: 22.0.0
       sourceRef:
         kind: HelmRepository
         name: truecharts
@@ -127,6 +127,6 @@ spec:
               enabled: true
               trigger:
                 schedule: "22 1 * * *"
-    cnpg:
-      main:
+    dependencies:
+      postgresql:
         enabled: false

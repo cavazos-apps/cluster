@@ -9,7 +9,7 @@ spec:
   chart:
     spec:
       chart: paperless-ngx
-      version: 17.6.3
+      version: 19.3.0
       sourceRef:
         kind: HelmRepository
         name: truecharts
@@ -91,15 +91,18 @@ spec:
         type: nfs
         server: ${TRUENAS_IP}
         path: "${DOCS_NFS}/data"
-    cnpg:
-      main:
-        mode: recovery
-        password: ${PAPERLESS_CNPG_PASSWORD}
-        backups:
-          enabled: true
-          credentials: backblaze
-        recovery:
-          credentials: backblaze
+    dependencies:
+      postgresql:
+        operator:
+          mode: recovery
+          pgVersion: 16
+          backups:
+            enabled: true
+            credentials: backblaze
+          recovery:
+            credentials: backblaze
+        depconfig:
+          password: ${PAPERLESS_CNPG_PASSWORD}
     paperless:
       openid_connect:
         SCOPE:

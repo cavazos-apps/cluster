@@ -9,7 +9,7 @@ spec:
   chart:
     spec:
       chart: app-template
-      version: 21.3.8
+      version: 22.0.0
       sourceRef:
         kind: HelmRepository
         name: truecharts
@@ -129,6 +129,6 @@ spec:
         server: ${TRUENAS_IP}
         path: ${DOWNLOADS_NFS}
         mountPath: "/downloads"
-    cnpg:
-      main:
+    dependencies:
+      postresql:
         enabled: false

@@ -8,7 +8,7 @@ spec:
   chart:
     spec:
       chart: vaultwarden
-      version: 31.1.4
+      version: 32.0.0
       sourceRef:
         kind: HelmRepository
         name: truecharts
@@ -105,14 +105,16 @@ spec:
               enabled: true
               trigger:
                 schedule: "18 0 * * *"
-    cnpg:
-      main:
-        backups:
-          enabled: true
-          credentials: backblaze
-        mode: recovery
-        recovery:
-          credentials: backblaze
+    dependencies:
+      postgresql:
+        operator:
+          mode: recovery
+          pgVersion: 16
+          backups:
+            enabled: true
+            credentials: backblaze
+          recovery:
+            credentials: backblaze
 
     vaultwarden:
       allowSignups: false

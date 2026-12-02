@@ -61,14 +61,16 @@ spec:
               enabled: true
               trigger:
                 schedule: "42 1 * * *"
-    cnpg:
-      main:
-        backups:
-          enabled: true
-          credentials: backblaze
-        mode: recovery
-        recovery:
-          credentials: backblaze
+    dependencies:
+      postgresql:
+        operator:
+          mode: recovery
+          pgVersion: 16
+          backups:
+            enabled: true
+            credentials: backblaze
+          recovery:
+            credentials: backblaze
     mealie:
       api:
         oidc:

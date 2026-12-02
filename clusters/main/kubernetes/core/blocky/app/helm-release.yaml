@@ -10,7 +10,7 @@ spec:
   chart:
     spec:
       chart: blocky
-      version: 24.3.2
+      version: 25.0.0
       sourceRef:
         kind: HelmRepository
         name: truecharts
@@ -94,6 +94,6 @@ spec:
       datasource:
         enabled: false
 
-    cnpg:
-      main:
+    depdendencies:
+      postgresql:
         enabled: false
