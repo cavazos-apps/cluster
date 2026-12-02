@@ -122,6 +122,8 @@ spec:
                 - ReadWriteOnce
     dependencies:
       postgresql:
+        operator:
+          pgVersion: 16
         mode: recovery
         password: ${NEXTCLOUD_CNPG_PASSWORD}
         backups:
