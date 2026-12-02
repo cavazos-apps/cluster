@@ -129,8 +129,6 @@ spec:
         backups:
           enabled: true
           credentials: backblaze
-        recovery:
-          credentials: backblaze
     nextcloud:
       credentials:
         initialAdminPassword: "${NEXTCLOUD_PASS}"
