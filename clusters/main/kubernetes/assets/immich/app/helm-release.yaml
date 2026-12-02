@@ -105,13 +105,13 @@ spec:
           type: vectorchord
           mode: recovery
           pgVersion: 16
-          depconfig:
-            password: ${IMMICH_CNPG_PASSWORD}
           backups:
             enabled: true
             credentials: backblaze
           recovery:
             credentials: backblaze
+        depconfig:
+          password: ${IMMICH_CNPG_PASSWORD}
     immich:
       mlImageType: mlCudaImage
     resources:
