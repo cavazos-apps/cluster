@@ -8,7 +8,7 @@ spec:
   chart:
     spec:
       chart: immich
-      version: 35.7.12
+      version: 36.0.0
       sourceRef:
         kind: HelmRepository
         name: truecharts
@@ -99,16 +99,19 @@ spec:
         server: ${TRUENAS_IP}
         targetSelectAll: true
         readOnly: true
-    cnpg:
-      main:
-        type: vectorchord
-        mode: recovery
-        password: ${IMMICH_CNPG_PASSWORD}
-        backups:
-          enabled: true
-          credentials: backblaze
-        recovery:
-          credentials: backblaze
+    dependencies:
+      postgresql:
+        operator:
+          type: vectorchord
+          mode: recovery
+          pgVersion: 16
+          depconfig:
+            password: ${IMMICH_CNPG_PASSWORD}
+          backups:
+            enabled: true
+            credentials: backblaze
+          recovery:
+            credentials: backblaze
     immich:
       mlImageType: mlCudaImage
     resources:
