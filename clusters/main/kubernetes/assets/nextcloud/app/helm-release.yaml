@@ -123,7 +123,6 @@ spec:
     dependencies:
       postgresql:
         operator:
-          pgVersion: 16
           mode: recovery
           backups:
             enabled: true
