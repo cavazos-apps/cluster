@@ -26,6 +26,15 @@ spec:
       retries: 3
   uninstall:
     keepHistory: false
+  postRenderers:
+    - kustomize:
+        patches:
+          - target:
+              kind: Deployment
+            patch: |
+              - op: add
+                path: /spec/progressDeadlineSeconds
+                value: 3300
   values:
     global:
       stopAll: false
