@@ -5,7 +5,6 @@ resources:
   - kube-system
   - networking
   - observability
-  - other
   - system
   - assets
   - auth
