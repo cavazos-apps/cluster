@@ -71,6 +71,7 @@ spec:
         type: nfs
         server: ${TRUENAS_IP}
         path: ${MEDIA_NFS}/books/audiobooks
+        mountPath: /audiobooks
       ebooks:
         enabled: true
         type: nfs
