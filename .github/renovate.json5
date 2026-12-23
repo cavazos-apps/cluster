@@ -4,12 +4,6 @@
   "gitAuthor": "cavazos-cluster-renovate[bot] <215909190+cavazos-cluster-renovate[bot]@users.noreply.github.com>",
   "extends": [
     "config:recommended",
-    ":timezone(America/New_York)",    
-    ":disableRateLimiting",
-    ":semanticCommits",
-    ":configMigration",
-    "github>trueforge-org/renovate-config",
-    "github>cavazos-apps/cluster//.github/renovate/custom.json5",
-    "github>cavazos-apps/cluster//.github/renovate/kubectl.json5"
+    "github>trueforge-org/renovate-config"
   ]
 }
