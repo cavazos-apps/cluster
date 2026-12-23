@@ -1,8 +1,8 @@
 apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
 metadata:
-  name: 
-  namespace: 
+  name: chaptarr
+  namespace: chaptarr
 spec:
   interval: 15m
   chart:
