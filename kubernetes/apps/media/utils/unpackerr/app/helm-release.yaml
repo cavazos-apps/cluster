@@ -33,20 +33,20 @@ spec:
       requests:
         cpu: 100m
         memory: 256Mi
-workload:
-  main:
-    podSpec:
-      containers:
-        main:
-          env:
-            UN_RADARR_0_URL: http://radarr.radarr.svc.cluster.local:7878
-            UN_RADARR_0_API_KEY: ${RADARR_KEY}
-            # UN_LIDARR_0_URL: http://lidarr.media.svc.cluster.local:8686
-            # UN_LIDARR_0_API_KEY: ${LIDARR_KEY}
-            UN_SONARR_0_URL: http://sonarr.sonarr.svc.cluster.local:8989
-            UN_SONARR_0_API_KEY: ${SONARR_KEY}
-            # UN_READARR_0_URL: http://readarr.media.svc.cluster.local:8787
-            # UN_READARR_0_API_KEY: ${READARR_KEY}
+    workload:
+      main:
+        podSpec:
+          containers:
+            main:
+              env:
+                UN_RADARR_0_URL: http://radarr.radarr.svc.cluster.local:7878
+                UN_RADARR_0_API_KEY: ${RADARR_KEY}
+                # UN_LIDARR_0_URL: http://lidarr.media.svc.cluster.local:8686
+                # UN_LIDARR_0_API_KEY: ${LIDARR_KEY}
+                UN_SONARR_0_URL: http://sonarr.sonarr.svc.cluster.local:8989
+                UN_SONARR_0_API_KEY: ${SONARR_KEY}
+                # UN_READARR_0_URL: http://readarr.media.svc.cluster.local:8787
+                # UN_READARR_0_API_KEY: ${READARR_KEY}
     persistence:
       downloads:
         enabled: true
