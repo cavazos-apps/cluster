@@ -5,7 +5,7 @@ metadata:
   namespace: flux-system
 spec:
   interval: 10m
-  path: clusters/main/kubernetes/tools/searxng/app
+  path: kubernetes/apps/tools/searxng/app
   prune: true
   sourceRef:
     kind: GitRepository

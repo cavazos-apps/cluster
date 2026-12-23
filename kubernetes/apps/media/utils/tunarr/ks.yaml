@@ -5,7 +5,7 @@ metadata:
   namespace: flux-system
 spec:
   interval: 10m
-  path: clusters/main/kubernetes/media/utils/tunarr/app
+  path: kubernetes/apps/media/utils/tunarr/app
   prune: true
   sourceRef:
     kind: GitRepository

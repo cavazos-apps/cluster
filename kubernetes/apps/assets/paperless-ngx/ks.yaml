@@ -5,7 +5,7 @@ metadata:
   namespace: flux-system
 spec:
   interval: 10m
-  path: clusters/main/kubernetes/assets/paperless-ngx/app
+  path: kubernetes/apps/assets/paperless-ngx/app
   prune: true
   sourceRef:
     kind: GitRepository

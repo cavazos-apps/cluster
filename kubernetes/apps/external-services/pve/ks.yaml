@@ -5,7 +5,7 @@ metadata:
   namespace: flux-system
 spec:
   interval: 10m
-  path: clusters/main/kubernetes/external-services/pve/app
+  path: kubernetes/apps/external-services/pve/app
   prune: true
   sourceRef:
     kind: GitRepository

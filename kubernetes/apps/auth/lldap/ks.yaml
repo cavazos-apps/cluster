@@ -5,7 +5,7 @@ metadata:
   namespace: flux-system
 spec:
   interval: 10m
-  path: clusters/main/kubernetes/auth/lldap/app
+  path: kubernetes/apps/auth/lldap/app
   prune: true
   sourceRef:
     kind: GitRepository

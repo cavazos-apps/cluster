@@ -5,7 +5,7 @@ metadata:
   namespace: flux-system
 spec:
   interval: 10m
-  path: clusters/main/kubernetes/tools/actualserver/app
+  path: kubernetes/apps/tools/actualserver/app
   prune: true
   sourceRef:
     kind: GitRepository
