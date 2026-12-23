@@ -31,14 +31,6 @@ spec:
   values:
     ## set stopAll to "true" if you do not want to use blocky
     # and/or disable its service
-    credentials:
-      backblaze:
-        type: s3
-        url: "${BACKBLAZE_URL}"
-        bucket: "${BACKBLAZE_BUCKET}"
-        accessKey: "${BACKBLAZE_ID}"
-        secretKey: "${BACKBLAZE_KEY}"
-        encrKey: "${BACKBLAZE_KEY}"
     topologySpreadConstraints:
       - maxSkew: 1
         topologyKey: kubernetes.io/hostname
@@ -107,10 +99,4 @@ spec:
 
     dependencies:
       postgresql:
-        operator:
-          mode: recovery
-          backups:
-            enabled: true
-            credentials: backblaze
-          recovery:
-            credentials: backblaze
+        enabled: false
