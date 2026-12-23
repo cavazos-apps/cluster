@@ -136,7 +136,7 @@ spec:
         initialAdminPassword: "${NEXTCLOUD_PASS}"
         initialAdminUser: "${NEXTCLOUD_USER}"
       general:
-        accessIP: ${NGINX_EXTERNAL_IP}
+        accessIP: ${ENVOY_EXTERNAL_IP}
         default_phone_region: US
       previews:
         providers:
