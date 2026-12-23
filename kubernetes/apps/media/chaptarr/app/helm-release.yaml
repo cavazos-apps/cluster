@@ -1,3 +1,4 @@
+---
 apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
 metadata:
@@ -7,8 +8,8 @@ spec:
   interval: 15m
   chart:
     spec:
-      chart: 
-      version: 29.2.1
+      chart: app-template
+      version: 22.0.0
       sourceRef:
         kind: HelmRepository
         name: truecharts
@@ -29,10 +30,17 @@ spec:
   values:
     global:
       stopAll: false
+    image:
+      repository: chaptarr/chaptarr
+      pullPolicy: IfNotPresent
+      tag: 0.9.1000
     resources:
       requests:
         cpu: 128m
         memory: 256Mi
+    securityContext:
+      container:
+        readOnlyRootFilesystem: false
     credentials:
       backblaze:
         type: s3
@@ -46,14 +54,35 @@ spec:
         podSpec:
           containers:
             main:
-              env:
-                __SERVER__ALLOWEDHOSTS: .${DOMAIN_0}
+              probes:
+                liveness:
+                  enabled: true
+                  type: http
+                  path: /
+                  port: 8789
+                readiness:
+                  enabled: true
+                  type: http
+                  path: /
+                  port: 8789
+                startup:
+                  enabled: true
+                  type: http
+                  path: /
+                  port: 8789
+    service:
+      main:
+        enabled: true
+        ports:
+          main:
+            enabled: true
+            port: 8789
     ingress:
       main:
         enabled: true
         ingressClassName: external
         hosts:
-          - host: .${DOMAIN_0}
+          - host: chaptarr.${DOMAIN_0}
             paths:
               - path: /
                 pathType: Prefix
@@ -69,6 +98,8 @@ spec:
             certificateIssuer: domain-0-le-prod
     persistence:
       config:
+        enabled: true
+        type: pvc
         volsync:
           - name: config
             type: restic
@@ -78,16 +109,26 @@ spec:
             src:
               enabled: true
               trigger:
-                schedule: "2 1 * * *"
-      media:
+                schedule: "50 0 * * *"
+        mountPath: "/config"
+      audiobooks:
         enabled: true
         type: nfs
         server: ${TRUENAS_IP}
-        path: ${MEDIA_NFS}
-        mountPath: "${MEDIA_LOCAL}"
+        path: ${MEDIA_NFS}/books/audiobooks
+        mountPath: "/audiobooks"
+      ebooks:
+        enabled: true
+        type: nfs
+        server: ${TRUENAS_IP}
+        path: ${MEDIA_NFS}/books/eBooks
+        mountPath: "/ebooks"
       downloads:
         enabled: true
         type: nfs
         server: ${TRUENAS_IP}
         path: ${DOWNLOADS_NFS}
-        mountPath: "${DOWNLOADS_LOCAL}"
+        mountPath: "/downloads"
+    dependencies:
+      postresql:
+        enabled: false
