@@ -1,0 +1,156 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: nextcloud
+  namespace: nextcloud
+spec:
+  interval: 15m
+  chart:
+    spec:
+      chart: nextcloud
+      version: 50.0.2
+      sourceRef:
+        kind: HelmRepository
+        name: truecharts
+        namespace: flux-system
+      interval: 15m
+  timeout: 1h
+  maxHistory: 3
+  install:
+    createNamespace: true
+    remediation:
+      retries: 3
+  upgrade:
+    cleanupOnFail: true
+    remediation:
+      retries: 3
+  uninstall:
+    keepHistory: false
+  # The chart's Deployments inherit Kubernetes' default 600s progressDeadlineSeconds.
+  # During a CNPG `recovery` bootstrap the workload pods block in the
+  # `nextcloud-system-cnpg-wait` init container until the (multi-minute) restore
+  # finishes; that outlives 600s, so kstatus marks them Failed and Flux fail-fasts
+  # ("stalled resources") then uninstalls — killing the in-progress full-recovery
+  # pod and PVCs. Raise the deadline so the restore can complete within `timeout`.
+  postRenderers:
+    - kustomize:
+        patches:
+          - target:
+              kind: Deployment
+            patch: |
+              - op: add
+                path: /spec/progressDeadlineSeconds
+                value: 3300
+  values:
+    workload:
+      main:
+        podSpec:
+          containers:
+            main:
+              env:
+              probes:
+                liveness:
+                  enabled: false
+                readiness:
+                  enabled: false
+                startup:
+                  enabled: false
+    global:
+      stopAll: false
+    credentials:
+      backblaze:
+        type: s3
+        url: "${BACKBLAZE_URL}"
+        bucket: "${BACKBLAZE_BUCKET}"
+        accessKey: "${BACKBLAZE_ID}"
+        secretKey: "${BACKBLAZE_KEY}"
+        encrKey: "${BACKBLAZE_KEY}"
+    ingress:
+      main:
+        enabled: true
+        ingressClassName: external
+        hosts:
+          - host: nextcloud.${DOMAIN_0}
+        integrations:
+          nginx:
+            enabled: true
+          certManager:
+            certificateIssuer: domain-0-le-prod
+            enabled: true
+    persistence:
+      config:
+        # RWX so main/nginx/notify can mount from different nodes (no podAffinity
+        # pin). volsync's internal restic storage stays RWO to avoid needless
+        # share-managers — the chart reuses this item's accessModes otherwise.
+        accessModes:
+          - ReadWriteMany
+        volsync:
+          - name: config
+            type: restic
+            credentials: backblaze
+            dest:
+              enabled: true
+              accessModes:
+                - ReadWriteOnce
+            src:
+              enabled: true
+              trigger:
+                schedule: "2 0 * * *"
+              accessModes:
+                - ReadWriteOnce
+      data:
+        enabled: true
+        type: nfs
+        path: ${NEXTCLOUD_NFS}
+        server: ${TRUENAS_IP}
+      html:
+        accessModes:
+          - ReadWriteMany
+        volsync:
+          - name: html
+            type: restic
+            credentials: backblaze
+            dest:
+              enabled: true
+              accessModes:
+                - ReadWriteOnce
+            src:
+              enabled: true
+              trigger:
+                schedule: "6 0 * * *"
+              accessModes:
+                - ReadWriteOnce
+    dependencies:
+      postgresql:
+        operator:
+          mode: recovery
+          backups:
+            enabled: true
+            credentials: backblaze
+          recovery:
+            credentials: backblaze
+        depconfig:
+          password: ${NEXTCLOUD_CNPG_PASSWORD}
+    nextcloud:
+      credentials:
+        initialAdminPassword: "${NEXTCLOUD_PASS}"
+        initialAdminUser: "${NEXTCLOUD_USER}"
+      general:
+        accessIP: ${NGINX_EXTERNAL_IP}
+        default_phone_region: US
+      previews:
+        providers:
+          - BMP
+          - GIF
+          - JPEG
+          - Krita
+          - MarkDown
+          - MP3
+          - OpenDocument
+          - PNG
+          - TXT
+          - XBitmap
+          - Movie
+          - HEIC
+
+

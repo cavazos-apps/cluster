@@ -1,0 +1,122 @@
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: mousehole
+  namespace: mousehole
+spec:
+  interval: 15m
+  chart:
+    spec:
+      chart: app-template
+      version: 22.0.0
+      sourceRef:
+        kind: HelmRepository
+        name: truecharts
+        namespace: flux-system
+      interval: 15m
+  timeout: 20m
+  maxHistory: 3
+  install:
+    createNamespace: true
+    remediation:
+      retries: 3
+  upgrade:
+    cleanupOnFail: true
+    remediation:
+      retries: 3
+  uninstall:
+    keepHistory: false
+  values:
+    global:
+      stopAll: false
+    image:
+      repository: tmmrtn/mousehole
+      pullPolicy: IfNotPresent
+      tag: 0.6.0
+    resources:
+      requests:
+        cpu: 128m
+        memory: 256Mi
+    securityContext:
+      container:
+        readOnlyRootFilesystem: false
+    credentials:
+      backblaze:
+        type: s3
+        url: "${BACKBLAZE_URL}"
+        bucket: "${BACKBLAZE_BUCKET}"
+        accessKey: "${BACKBLAZE_ID}"
+        secretKey: "${BACKBLAZE_KEY}"
+        encrKey: "${BACKBLAZE_KEY}"
+    workload:
+      main:
+        podSpec:
+          containers:
+            main:
+              probes:
+                liveness:
+                  enabled: true
+                  type: http
+                  path: /health
+                  port: 5010
+                readiness:
+                  enabled: true
+                  type: http
+                  path: /health
+                  port: 5010
+                startup:
+                  enabled: true
+                  type: http
+                  path: /health
+                  port: 5010
+              env:
+                HTTP_PROXY: "http://qbittorrent-proxy.qbittorrent.svc.cluster.local:8888"
+                HTTPS_PROXY: "http://qbittorrent-proxy.qbittorrent.svc.cluster.local:8888"
+                MOUSEHOLE_AUTH_PASSWORD: ${MOUSEHOLE_AUTH_PASSWORD}
+                MOUSEHOLE_ALLOWED_HOSTS: "mousehole.${DOMAIN_0}"
+                MOUSEHOLE_ALLOWED_ORIGINS: "https://mousehole.${DOMAIN_0}"
+                MOUSEHOLE_HTTPS_ONLY_COOKIES: true
+    service:
+      main:
+        enabled: true
+        ports:
+          main:
+            enabled: true
+            port: 5010
+    ingress:
+      main:
+        enabled: true
+        ingressClassName: external
+        hosts:
+          - host: mousehole.${DOMAIN_0}
+            paths:
+              - path: /
+                pathType: Prefix
+        integrations:
+          nginx:
+            enabled: true
+            auth:
+              type: "authelia"
+              internalHost: "authelia.authelia.svc.cluster.local:9091"
+              externalHost: "auth.${DOMAIN_0}"
+          certManager:
+            enabled: true
+            certificateIssuer: domain-0-le-prod
+    persistence:
+      config:
+        enabled: true
+        mountPath: /var/lib/mousehole
+        volsync:
+          - name: config
+            type: restic
+            credentials: backblaze
+            dest:
+              enabled: true
+            src:
+              enabled: true
+              trigger:
+                schedule: "10 1 * * *"
+    dependencies:
+      postgresql:
+        enabled: false

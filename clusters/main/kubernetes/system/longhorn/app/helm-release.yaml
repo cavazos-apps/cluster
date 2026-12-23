@@ -1,0 +1,65 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: longhorn
+  namespace: longhorn-system
+spec:
+  interval: 5m
+  releaseName: longhorn
+  chart:
+    spec:
+      chart: longhorn
+      version: 1.13.0
+      sourceRef:
+        kind: HelmRepository
+        name: home-ops-mirror
+        namespace: flux-system
+  install:
+    createNamespace: true
+    crds: CreateReplace
+    remediation:
+      retries: 3
+  upgrade:
+    crds: CreateReplace
+    remediation:
+      retries: 3
+  values:
+    defaultSettings:
+      # Auto-migrate volume engines after a manager/chart upgrade so the
+      # cluster doesn't sit half-upgraded with duplicate instance managers
+      # (un-migrated engines pin the old IMs alive). 0 = disabled.
+      concurrentAutomaticEngineUpgradePerNodeLimit: "3"
+      # Increase to 3 for a multi-node cluster
+      defaultReplicaCount: "2"
+      # Overprovisioning might be needed when using volsync
+      storageOverProvisioningPercentage: "100000"
+      storageReservedPercentageForDefaultDisk: "10"
+      # v2DataEngine: true
+      taintToleration: "nvidia.com/gpu=true:NoSchedule"
+      nodeDrainPolicy: allow-if-replica-is-stopped
+    csi:
+      attacherReplicaCount: 2
+      provisionerReplicaCount: 2
+      resizerReplicaCount: 2
+      snapshotterReplicaCount: 2
+    persistence:
+      # Set to false to pick another CSI as default
+      defaultClass: true
+      # Increase to 3 for a multi-node cluster
+      defaultClassReplicaCount: 2
+    longhornUI:
+      replicas: 1
+      tolerations:
+        - key: nvidia.com/gpu
+          operator: Equal
+          value: "true"
+    longhornManager:
+      tolerations:
+        - key: nvidia.com/gpu
+          operator: Equal
+          value: "true"
+    longhornDriver:
+      tolerations:
+        - key: nvidia.com/gpu
+          operator: Equal
+          value: "true"

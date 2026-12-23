@@ -1,0 +1,92 @@
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: mam-spender
+  namespace: mam-spender
+spec:
+  interval: 15m
+  chart:
+    spec:
+      chart: app-template
+      version: 22.0.0
+      sourceRef:
+        kind: HelmRepository
+        name: truecharts
+        namespace: flux-system
+      interval: 15m
+  timeout: 20m
+  maxHistory: 3
+  install:
+    createNamespace: true
+    remediation:
+      retries: 3
+  upgrade:
+    cleanupOnFail: true
+    remediation:
+      retries: 3
+  uninstall:
+    keepHistory: false
+  values:
+    global:
+      stopAll: false
+    image:
+      repository: cavazosapps/mam-spender
+      pullPolicy: IfNotPresent
+      tag: 0.0.4
+    resources:
+      requests:
+        cpu: 128m
+        memory: 256Mi
+    securityContext:
+      container:
+        readOnlyRootFilesystem: false
+    credentials:
+      backblaze:
+        type: s3
+        url: "${BACKBLAZE_URL}"
+        bucket: "${BACKBLAZE_BUCKET}"
+        accessKey: "${BACKBLAZE_ID}"
+        secretKey: "${BACKBLAZE_KEY}"
+        encrKey: "${BACKBLAZE_KEY}"
+    workload:
+      main:
+        podSpec:
+          containers:
+            main:
+              probes:
+                liveness:
+                  enabled: false
+                readiness:
+                  enabled: false
+                startup:
+                  enabled: false
+              env:
+                MAMID: ${MAM_ID}
+                BUFFER: 2500
+                VIP: 1
+                CRON_SCHEDULE: 0 0 * * FRI
+                RUN_ON_START: true             
+    service:
+      main:
+        enabled: false
+        ports:
+          main:
+            enabled: false
+    persistence:
+      config:
+        enabled: true
+        mountPath: /opt/MAM
+        volsync:
+          - name: config
+            type: restic
+            credentials: backblaze
+            dest:
+              enabled: true
+            src:
+              enabled: true
+              trigger:
+                schedule: "6 1 * * *"
+    dependencies:
+      postgresql:
+        enabled: false
