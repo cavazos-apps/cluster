@@ -60,9 +60,8 @@ spec:
           containers:
             main:
               imageSelector: tensorrtImage
-              envList:
-                - name: PLUS_API_KEY
-                  value: ${FRIGATE_PLUS_KEY}
+              env:
+                PLUS_API_KEY: ${FRIGATE_PLUS_KEY}
     service:
       main:
         enabled: true

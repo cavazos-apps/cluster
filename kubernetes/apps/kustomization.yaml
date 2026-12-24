@@ -6,7 +6,7 @@ resources:
   - networking
   - observability
   - system
-  - assets
+  # - assets
   - auth
   - external-services
   - media
