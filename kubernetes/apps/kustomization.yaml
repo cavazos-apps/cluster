@@ -7,7 +7,7 @@ resources:
   - observability
   - system
   - assets
-  - auth
+  # - auth
   - external-services
   - media
   - tools
