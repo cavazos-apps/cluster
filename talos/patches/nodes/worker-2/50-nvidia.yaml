@@ -21,3 +21,10 @@ apiVersion: v1alpha1
 kind: SysctlConfig
 params:
   net.core.bpf_jit_harden: "1"
+---
+apiVersion: v1alpha1
+kind: KubeNodeConfig
+labels:
+  gpu: "true"
+taints:
+  nvidia.com/gpu: "true:NoSchedule"
