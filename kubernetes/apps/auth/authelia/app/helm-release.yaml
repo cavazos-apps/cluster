@@ -76,21 +76,17 @@ spec:
                 AUTHELIA_NOTIFIER_SMTP_STARTUP_CHECK_ADDRESS: contact@${DOMAIN_0}
                 AUTHELIA_NOTIFIER_SMTP_DISABLE_HTML_EMAILS: true
                 AUTHELIA_NOTIFIER_SMTP_TLS_SERVER_NAME: ${SMTP_PROTON_HOST}
-    ingress:
+    route:
       main:
         enabled: true
-        ingressClassName: external
-        hosts:
-          - host: auth.${DOMAIN_0}
-            paths:
-              - path: /
-                pathType: Prefix
+        gateway: envoy-external
+        gatewayNamespace: envoy-gateway
+        hostnames:
+          - auth.${DOMAIN_0}
         integrations:
-          nginx:
-            enabled: true
           certManager:
-            certificateIssuer: domain-0-le-prod
             enabled: true
+            certificateIssuer: domain-0-le-prod
     persistence:
       config:
         volsync:
