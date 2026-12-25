@@ -44,8 +44,11 @@ spec:
     route:
       main:
         enabled: true
-        gateway: envoy-external
-        gatewayNamespace: envoy-gateway
+        parentRefs:
+          - group: gateway.networking.k8s.io
+            kind: Gateway
+            name: envoy-external
+            namespace: envoy-gateway
         hostnames:
           - bazarr.${DOMAIN_0}
         integrations:

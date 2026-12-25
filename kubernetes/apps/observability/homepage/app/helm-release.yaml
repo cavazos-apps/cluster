@@ -98,9 +98,8 @@ spec:
       codeserver:
         enabled: true
         route:
-          main:
-            enabled: true
-            gateway: envoy-external
-            gatewayNamespace: envoy-gateway
-            hostnames:
-              - editor.home.${DOMAIN_0}
+          enabled: true
+          gateway: envoy-external
+          gatewayNamespace: envoy-gateway
+          hostnames:
+            - editor.home.${DOMAIN_0}
