@@ -55,19 +55,13 @@ spec:
                 ACTUAL_OPENID_CLIENT_SECRET: ${AUTHELIA_CLIENT_ACTUALSERVER_SECRET}
                 ACTUAL_OPENID_SERVER_HOSTNAME: https://actual.${DOMAIN_0}
                 ACTUAL_OPENID_AUTH_METHOD: oauth2
-    ingress:
+    route:
       main:
         enabled: true
-        ingressClassName: external
-        integrations:
-          certManager:
-            enabled: true
-            certificateIssuer: domain-0-le-prod
-        hosts:
-          - host: actual.${DOMAIN_0}
-            paths:
-              - path: /
-                pathType: Prefix
+        gateway: envoy-external
+        gatewayNamespace: envoy-gateway
+        hostnames:
+          - actual.${DOMAIN_0}
     persistence:
       data:
         volsync:
