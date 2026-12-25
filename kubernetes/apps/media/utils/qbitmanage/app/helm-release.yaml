@@ -53,19 +53,13 @@ spec:
           main:
             enabled: true
             port: 8181
-    ingress:
+    route:
       main:
         enabled: true
-        ingressClassName: external
-        hosts:
-          - host: qbitmanage.${DOMAIN_0}
-            paths:
-              - path: /
-                pathType: Prefix
-        integrations:
-          certManager:
-            enabled: true
-            certificateIssuer: domain-0-le-prod
+        gateway: envoy-external
+        gatewayNamespace: envoy-gateway
+        hostnames:
+          - qbitmanage.${DOMAIN_0}
     persistence:
       config:
         volsync:

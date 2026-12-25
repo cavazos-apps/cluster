@@ -62,18 +62,16 @@ spec:
     addons:
       codeserver:
         enabled: true
-        ingress:
-          enabled: true
-          ingressClassName: external
-          hosts:
-            - host: code.recyclarr.${DOMAIN_0}
-          integrations:
-            nginx:
-              enabled: true
-              auth:
-                type: "authelia"
-                internalHost: "authelia.authelia.svc.cluster.local:9091"
-                externalHost: "auth.${DOMAIN_0}"
-            certManager:
-              certificateIssuer: domain-0-le-prod
-              enabled: true
+        route:
+          main:
+            enabled: true
+            gateway: envoy-external
+            gatewayNamespace: envoy-gateway
+            hostnames:
+              - code.recyclarr.${DOMAIN_0}
+            integrations:
+              envoy:
+                enabled: true
+                auth:
+                  type: "authelia"
+                  internalHost: "authelia.authelia.svc.cluster.local:9091"

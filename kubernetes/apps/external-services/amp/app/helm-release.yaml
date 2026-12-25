@@ -37,13 +37,10 @@ spec:
             port: 8080
             protocol: http
         type: ExternalIP
-    ingress:
+    route:
       main:
         enabled: true
-        ingressClassName: external
-        hosts:
-          - host: amp.${DOMAIN_0}
-        integrations:
-          certManager:
-            certificateIssuer: domain-0-le-prod
-            enabled: true
+        gateway: envoy-external
+        gatewayNamespace: envoy-gateway
+        hostnames:
+          - amp.${DOMAIN_0}

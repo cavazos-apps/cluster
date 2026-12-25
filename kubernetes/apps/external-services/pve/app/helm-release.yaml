@@ -37,21 +37,16 @@ spec:
             port: 8006
             protocol: https
         type: ExternalIP
-    ingress:
+    route:
       main:
         enabled: true
-        ingressClassName: external
-        annotations:
-          nginx.ingress.kubernetes.io/backend-protocol: "HTTPS"
-        hosts:
-          - host: pve.${DOMAIN_0}
+        gateway: envoy-external
+        gatewayNamespace: envoy-gateway
+        hostnames:
+          - pve.${DOMAIN_0}
         integrations:
-          certManager:
-            certificateIssuer: domain-0-le-prod
-            enabled: true
-          nginx:
+          envoy:
             enabled: true
             auth:
               type: "authelia"
               internalHost: "authelia.authelia.svc.cluster.local:9091"
-              externalHost: "auth.${DOMAIN_0}"

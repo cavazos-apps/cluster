@@ -71,19 +71,13 @@ spec:
         ports:
           ldap:
             port: 3890
-    ingress:
+    route:
       main:
         enabled: true
-        ingressClassName: external
-        hosts:
-          - host: lldap.${DOMAIN_0}
-            paths:
-              - path: /
-                pathType: Prefix
-        integrations:
-          certManager:
-            enabled: true
-            certificateIssuer: domain-0-le-prod
+        gateway: envoy-external
+        gatewayNamespace: envoy-gateway
+        hostnames:
+          - lldap.${DOMAIN_0}
     persistence:
       data:
         volsync:

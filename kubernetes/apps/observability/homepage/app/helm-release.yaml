@@ -54,25 +54,19 @@ spec:
         ports:
           main:
             port: 80
-    ingress:
+    route:
       main:
         enabled: true
-        ingressClassName: external
-        hosts:
-          - host: home.${DOMAIN_0}
-            paths:
-              - path: /
-                pathType: Prefix
+        gateway: envoy-external
+        gatewayNamespace: envoy-gateway
+        hostnames:
+          - home.${DOMAIN_0}
         integrations:
-          nginx:
+          envoy:
             enabled: true
             auth:
               type: "authelia"
               internalHost: "authelia.authelia.svc.cluster.local:9091"
-              externalHost: "auth.${DOMAIN_0}"
-          certManager:
-            enabled: true
-            certificateIssuer: domain-0-le-prod
     persistence:
       config:
         volsync:
@@ -88,17 +82,10 @@ spec:
     addons:
       codeserver:
         enabled: true
-        ingress:
-          enabled: true
-          ingressClassName: external
-          hosts:
-            - host: editor.home.${DOMAIN_0}
-              paths:
-                - path: /
-                  pathType: Prefix
-          integrations:
-            nginx:
-              enabled: true
-            certManager:
-              enabled: true
-              certificateIssuer: domain-0-le-prod
+        route:
+          main:
+            enabled: true
+            gateway: envoy-external
+            gatewayNamespace: envoy-gateway
+            hostnames:
+              - editor.home.${DOMAIN_0}

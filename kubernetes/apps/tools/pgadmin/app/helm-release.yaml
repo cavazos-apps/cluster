@@ -42,16 +42,10 @@ spec:
               env:
                 PGADMIN_DEFAULT_EMAIL: "${PGADMIN_DEFAULT_EMAIL}"
                 PGADMIN_DEFAULT_PASSWORD: "${PGADMIN_DEFAULT_PASSWORD}"
-    ingress:
+    route:
       main:
         enabled: true
-        ingressClassName: external
-        integrations:
-          certManager:
-            enabled: true
-            certificateIssuer: domain-0-le-prod
-        hosts:
-          - host: pgadmin.${DOMAIN_0}
-            paths:
-              - path: /
-                pathType: Prefix
+        gateway: envoy-external
+        gatewayNamespace: envoy-gateway
+        hostnames:
+          - pgadmin.${DOMAIN_0}

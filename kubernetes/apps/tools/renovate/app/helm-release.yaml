@@ -48,16 +48,10 @@ spec:
                 MEND_RNV_PLATFORM: github
                 MEND_RNV_AUTODISCOVER_FILTER: ${RENOVATE_REPOS}
                 MEND_RNV_SERVER_PORT: "{{ .Values.service.main.ports.main.port }}"
-    ingress:
+    route:
       main:
         enabled: true
-        ingressClassName: external
-        integrations:
-          certManager:
-            enabled: true
-            certificateIssuer: domain-0-le-prod
-        hosts:
-          - host: renovate.${DOMAIN_0}
-            paths:
-              - path: /
-                pathType: Prefix
+        gateway: envoy-external
+        gatewayNamespace: envoy-gateway
+        hostnames:
+          - renovate.${DOMAIN_0}

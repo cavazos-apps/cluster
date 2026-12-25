@@ -54,18 +54,13 @@ spec:
                 limits:
                   cpu: 2000m
                   memory: 6Gi
-    ingress:
+    route:
       main:
         enabled: true
-        ingressClassName: external
-        hosts:
-          - host: immich.${DOMAIN_0}
-        integrations:
-          nginx:
-            enabled: true
-          certManager:
-            certificateIssuer: domain-0-le-prod
-            enabled: true
+        gateway: envoy-external
+        gatewayNamespace: envoy-gateway
+        hostnames:
+          - immich.${DOMAIN_0}
     persistence:
       library:
         type: nfs

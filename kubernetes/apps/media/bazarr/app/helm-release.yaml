@@ -41,25 +41,19 @@ spec:
         accessKey: "${BACKBLAZE_ID}"
         secretKey: "${BACKBLAZE_KEY}"
         encrKey: "${BACKBLAZE_KEY}"
-    ingress:
+    route:
       main:
         enabled: true
-        ingressClassName: external
+        gateway: envoy-external
+        gatewayNamespace: envoy-gateway
+        hostnames:
+          - bazarr.${DOMAIN_0}
         integrations:
-          nginx:
+          envoy:
             enabled: true
             auth:
               type: "authelia"
               internalHost: "authelia.authelia.svc.cluster.local:9091"
-              externalHost: "auth.${DOMAIN_0}"
-          certManager:
-            enabled: true
-            certificateIssuer: domain-0-le-prod
-        hosts:
-          - host: bazarr.${DOMAIN_0}
-            paths:
-              - path: /
-                pathType: Prefix
     persistence:
       config:
         volsync:

@@ -58,19 +58,13 @@ spec:
                 PAPERLESS_URL: https://paperless.${DOMAIN_0}
                 PAPERLESS_APPS: 'allauth.socialaccount.providers.openid_connect'
                 PAPERLESS_SOCIALACCOUNT_PROVIDERS: "{{ .Values.paperless | toJson }}"
-    ingress:
+    route:
       main:
         enabled: true
-        ingressClassName: external
-        integrations:
-          certManager:
-            enabled: true
-            certificateIssuer: domain-0-le-prod
-        hosts:
-          - host: paperless.${DOMAIN_0}
-            paths:
-              - path: /
-                pathType: Prefix
+        gateway: envoy-external
+        gatewayNamespace: envoy-gateway
+        hostnames:
+          - paperless.${DOMAIN_0}
     persistence:
       # data:
       #   volsync:

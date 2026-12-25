@@ -37,15 +37,10 @@ spec:
             port: 443
             protocol: https
         type: ExternalIP
-    ingress:
+    route:
       main:
         enabled: true
-        ingressClassName: external
-        annotations:
-          nginx.ingress.kubernetes.io/backend-protocol: "HTTPS"
-        hosts:
-          - host: router.${DOMAIN_0}
-        integrations:
-          certManager:
-            certificateIssuer: domain-0-le-prod
-            enabled: true
+        gateway: envoy-external
+        gatewayNamespace: envoy-gateway
+        hostnames:
+          - router.${DOMAIN_0}

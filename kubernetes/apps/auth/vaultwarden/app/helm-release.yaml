@@ -62,37 +62,33 @@ spec:
                 SSO_PKCE: true
                 SSO_CLIENT_ID: vaultwarden
                 SSO_CLIENT_SECRET: "${AUTHELIA_CLIENT_VAULTWARDEN_SECRET}"
-    ingress:
+    route:
       main:
         enabled: true
-        ingressClassName: external
-        integrations:
-          certManager:
-            enabled: true
-            certificateIssuer: domain-0-le-prod
-        hosts:
-          - host: vault.${DOMAIN_0}
+        gateway: envoy-external
+        gatewayNamespace: envoy-gateway
+        hostnames:
+          - vault.${DOMAIN_0}
       admin:
         enabled: true
-        ingressClassName: external
         primary: false
+        gateway: envoy-external
+        gatewayNamespace: envoy-gateway
+        hostnames:
+          - vault.${DOMAIN_0}
         targetSelector:
           main: main
+        rules:
+          - matches:
+              - path:
+                  type: PathPrefix
+                  value: /admin
         integrations:
-          nginx:
+          envoy:
             enabled: true
             auth:
               type: "authelia"
               internalHost: "authelia.authelia.svc.cluster.local:9091"
-              externalHost: "auth.${DOMAIN_0}"
-          certManager:
-            enabled: true
-            certificateIssuer: domain-0-le-prod
-        hosts:
-          - host: vault.${DOMAIN_0}
-            paths:
-              - path: /admin
-                pathType: Prefix
     persistence:
       data:
         volsync:

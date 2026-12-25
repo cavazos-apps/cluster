@@ -44,19 +44,13 @@ spec:
         accessKey: "${BACKBLAZE_ID}"
         secretKey: "${BACKBLAZE_KEY}"
         encrKey: "${BACKBLAZE_KEY}"
-    ingress:
+    route:
       main:
         enabled: true
-        ingressClassName: external
-        hosts:
-          - host: autobrr.${DOMAIN_0}
-            paths:
-              - path: /
-                pathType: Prefix
-        integrations:
-          certManager:
-            enabled: true
-            certificateIssuer: domain-0-le-prod
+        gateway: envoy-external
+        gatewayNamespace: envoy-gateway
+        hostnames:
+          - autobrr.${DOMAIN_0}
     persistence:
       config:
         volsync:

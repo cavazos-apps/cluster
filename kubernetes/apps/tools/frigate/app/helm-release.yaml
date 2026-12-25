@@ -72,25 +72,19 @@ spec:
             port: 10500
             protocol: http
         type: LoadBalancer
-    ingress:
+    route:
       main:
         enabled: true
-        ingressClassName: external
-        hosts:
-          - host: frigate.${DOMAIN_0}
-            paths:
-              - path: /
-                pathType: Prefix
+        gateway: envoy-external
+        gatewayNamespace: envoy-gateway
+        hostnames:
+          - frigate.${DOMAIN_0}
         integrations:
-          nginx:
+          envoy:
             enabled: true
             auth:
               type: "authelia"
               internalHost: "authelia.authelia.svc.cluster.local:9091"
-              externalHost: "auth.${DOMAIN_0}"
-          certManager:
-            enabled: true
-            certificateIssuer: domain-0-le-prod
     persistence:
       config:
         volsync:
