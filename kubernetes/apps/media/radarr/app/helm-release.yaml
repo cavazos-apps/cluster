@@ -52,6 +52,7 @@ spec:
                 RADARR__AUTH__METHOD: External
                 RADARR__AUTH__REQUIRED: DisabledForLocalAddresses
                 RADARR__APP__THEME: dark
+                RADARR__SERVER__ALLOWEDHOSTS: radarr.${DOMAIN_0}
     service:
       main:
         type: ClusterIP
