@@ -47,31 +47,10 @@ spec:
         parentRefs:
           - group: gateway.networking.k8s.io
             kind: Gateway
-            name: envoy-external
+            name: envoy-internal
             namespace: envoy-gateway
         hostnames:
           - bazarr.${DOMAIN_0}
-        integrations:
-          envoy:
-            enabled: true
-            auth:
-              type: "authelia"
-              internalHost: "authelia.authelia.svc.cluster.local:9091"
-    extraTpl:
-      - apiVersion: gateway.networking.k8s.io/v1beta1
-        kind: ReferenceGrant
-        metadata:
-          name: '{{ .Release.Name }}'
-          namespace: authelia
-        spec:
-          from:
-            - group: gateway.envoyproxy.io
-              kind: SecurityPolicy
-              namespace: '{{ .Release.Namespace }}'
-          to:
-            - group: ""
-              kind: Service
-              name: authelia
     persistence:
       config:
         volsync:

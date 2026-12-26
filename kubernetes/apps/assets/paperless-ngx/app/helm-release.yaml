@@ -61,7 +61,7 @@ spec:
     route:
       main:
         enabled: true
-        gateway: envoy-external
+        gateway: envoy-internal
         gatewayNamespace: envoy-gateway
         hostnames:
           - paperless.${DOMAIN_0}

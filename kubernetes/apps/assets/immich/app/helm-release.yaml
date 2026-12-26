@@ -57,7 +57,7 @@ spec:
     route:
       main:
         enabled: true
-        gateway: envoy-external
+        gateway: envoy-internal
         gatewayNamespace: envoy-gateway
         hostnames:
           - immich.${DOMAIN_0}
