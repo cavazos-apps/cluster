@@ -3,5 +3,11 @@
   "extends": [
     "config:recommended",
     "github>trueforge-org/renovate-config"
+  ],
+  "packageRules": [
+    {
+      "matchUpdateTypes": ["patch", "minor"],
+      "addLabels": ["automerge"]
+    }
   ]
 }
