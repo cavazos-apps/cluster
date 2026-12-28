@@ -184,7 +184,10 @@ data:
             redirect_uris:
               - 'https://audiobookshelf.${DOMAIN_0}/auth/openid/callback'
               - 'https://audiobookshelf.${DOMAIN_0}/auth/openid/mobile-redirect'
+              - 'https://audiobookshelf.${DOMAIN_0}/audiobookshelf/auth/openid/callback'
+              - 'https://audiobookshelf.${DOMAIN_0}/audiobookshelf/auth/openid/mobile-redirect'
               - 'audiobookshelf://oauth'
+              - 'plappa://oauth'
             scopes:
               - 'openid'
               - 'profile'
