@@ -57,7 +57,7 @@ spec:
     dependencies:
       postgresql:
         operator:
-          mode: recovery
+          # mode: recovery
           backups:
             enabled: true
             credentials: backblaze
