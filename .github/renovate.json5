@@ -7,6 +7,12 @@
   "packageRules": [
     {
       "matchUpdateTypes": ["patch", "minor"],
+      "matchPackageNames": ["!siderolabs/talos", "!ghcr.io/siderolabs/kubelet"],
+      "addLabels": ["automerge"]
+    },
+    {
+      "matchPackageNames": ["siderolabs/talos", "ghcr.io/siderolabs/kubelet"],
+      "matchUpdateTypes": ["patch"],
       "addLabels": ["automerge"]
     }
   ]
