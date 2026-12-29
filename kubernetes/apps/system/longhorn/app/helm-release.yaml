@@ -16,6 +16,7 @@ spec:
         namespace: flux-system
   values:
     defaultSettings:
+      node-drain-policy: allow-if-replica-is-stopped
       # Matches the Talos UserVolumeConfig named longhorn.
       defaultDataPath: /var/mnt/longhorn
       # Increase to 3 for a multi-node cluster
