@@ -7,6 +7,12 @@ spec:
   talos:
     # renovate: datasource=github-releases depName=siderolabs/talos
     version: v1.15.0
+  nodeSelector:
+    matchExpressions:
+      - key: kubernetes.io/hostname
+        operator: NotIn
+        values:
+          - k8s-worker-2
 
   policy:
     debug: false
