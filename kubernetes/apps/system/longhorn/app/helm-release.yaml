@@ -16,6 +16,7 @@ spec:
         namespace: flux-system
   values:
     defaultSettings:
+      taintToleration: "nvidia.com/gpu=true:NoSchedule"
       node-drain-policy: allow-if-replica-is-stopped
       # Matches the Talos UserVolumeConfig named longhorn.
       defaultDataPath: /var/mnt/longhorn
@@ -44,9 +45,24 @@ spec:
     longhornUI:
       # Increase to 2 for a multi-node cluster
       replicas: "2"
+      tolerations:
+        - key: nvidia.com/gpu
+          operator: Equal
+          value: "true"
     longhornGlobalManager:
       # Increase to 3 for a multi-node cluster
       replicas: "3"
+    longhornManager:
+      tolerations:
+        - key: nvidia.com/gpu
+          operator: Equal
+          value: "true"
+    longhornDriver:
+      tolerations:
+        - key: nvidia.com/gpu
+          operator: Equal
+          value: "true"
+
 
     httproute:
       enabled: true
