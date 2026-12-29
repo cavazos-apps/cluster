@@ -54,38 +54,6 @@ spec:
               enabled: true
             src:
               enabled: true
-    configmap:
-      init:
-        data:
-          init.sh: |-
-            #!/bin/sh
-            config="/config/configuration.yaml"
-            default="/config/init"
-            if [ ! -f "$config" ]; then
-              echo "File [$config] does NOT exist. Creating..."
-              cp "$default/configuration.yaml.default" "$config"
-            fi
-            if ! grep -q "recorder:" "$config"; then
-              echo "Section [recorder] does NOT exist in [$config]. Appending..."
-              echo "" >> "$config"
-              cat "$default/recorder.default" >> "$config"
-            fi
-
-            echo "Updating database URL"
-            yq -i '.recorder.db_url = strenv(HA_DB_URL) + "?client_encoding=utf8"' "$config"
-            echo "Done"
-
-            echo "Configuring reverse proxy"
-            yq -i '.http.use_x_forwarded_for = true' "$config"
-            yq -i '.http.trusted_proxies = ((.http.trusted_proxies // []) + ["${PODNET}"] | unique)' "$config"
-
-            echo "Creating include files..."
-            for include_file in groups.yaml automations.yaml scripts.yaml scenes.yaml; do
-              if [ ! -f "/config/$include_file" ]; then
-                echo "File [$include_file] missing. Creating"
-                touch "/config/$include_file"
-              fi
-            done
     dependencies:
       postgresql:
         operator:
@@ -96,4 +64,4 @@ spec:
           recovery:
             credentials: backblaze
         depconfig:
-          password: ${HOMEASSISTANT_CNPG_PASSWORD}
+          password: ${HOMEASSISTANT_CNPG_PASSWORD}          kubectl -n home-assistant port-forward svc/home-assistant 8123:8123
