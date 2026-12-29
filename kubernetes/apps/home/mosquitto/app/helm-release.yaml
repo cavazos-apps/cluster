@@ -47,3 +47,5 @@ spec:
               enabled: true
             src:
               enabled: true
+    auth:
+      enabled: true
