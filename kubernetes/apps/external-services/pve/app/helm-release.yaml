@@ -44,3 +44,4 @@ spec:
         gatewayNamespace: envoy-gateway
         hostnames:
           - pve.${DOMAIN_0}
+        protocol: https

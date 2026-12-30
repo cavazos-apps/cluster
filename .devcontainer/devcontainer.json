@@ -3,4 +3,11 @@
   "name": "TalosCluster",
   "image": "oci.trueforge.org/containerforge/devcontainer:4.4.0@sha256:ca437bbff7cbaadd080d9e3b07c75bd2026516d50f845d9ed08fded2e3899c0d",
   "postStartCommand": "git config --global --add safe.directory ${containerWorkspaceFolder}",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "Ollama.ollama"
+      ]
+    }
+  }
 }
