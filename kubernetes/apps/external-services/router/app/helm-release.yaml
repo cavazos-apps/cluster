@@ -59,7 +59,7 @@ spec:
         spec:
           type: KubernetesService
           kubernetesService:
-            name: ext-unifi-external-service
+            name: external-service-router
             port: 443
           tls:
             insecureSkipVerify: true

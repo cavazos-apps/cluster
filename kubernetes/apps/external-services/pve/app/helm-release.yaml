@@ -59,7 +59,7 @@ spec:
         spec:
           type: KubernetesService
           kubernetesService:
-            name: ext-pve-external-service
+            name: external-service-pve
             port: 8006
           appProtocols:
             - gateway.envoyproxy.io/wss

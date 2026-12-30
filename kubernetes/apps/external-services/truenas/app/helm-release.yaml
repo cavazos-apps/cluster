@@ -59,7 +59,7 @@ spec:
         spec:
           type: KubernetesService
           kubernetesService:
-            name: ext-truenas-external-service
+            name: external-service-truenas
             port: 443
           appProtocols:
             - gateway.envoyproxy.io/wss

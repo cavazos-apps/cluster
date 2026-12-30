@@ -59,7 +59,7 @@ spec:
         spec:
           type: KubernetesService
           kubernetesService:
-            name: ext-pbs-external-service
+            name: external-service-pbs
             port: 8007
           appProtocols:
             - gateway.envoyproxy.io/wss
