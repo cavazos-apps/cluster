@@ -43,4 +43,4 @@ spec:
         gateway: envoy-internal
         gatewayNamespace: envoy-gateway
         hostnames:
-          - pve.${DOMAIN}
+          - pve.${DOMAIN_0}
