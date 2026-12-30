@@ -29,39 +29,18 @@ spec:
   values:
     service:
       main:
-        enabled: true
+        type: ExternalIP
         externalIP: ${PVE_IP}
+        useSlice: true
         ports:
           main:
-            enabled: true
+            protocol: http
             port: 8006
-            protocol: https
-        type: ExternalIP
+
     route:
       main:
         enabled: true
         gateway: envoy-internal
         gatewayNamespace: envoy-gateway
         hostnames:
-          - pve.${DOMAIN_0}
-        rules:
-          - backendRefs:
-              - group: gateway.envoyproxy.io
-                kind: Backend
-                name: ext-pve-external-service
-
-    extraTpl:
-      - apiVersion: gateway.envoyproxy.io/v1alpha1
-        kind: Backend
-        metadata:
-          name: ext-pve-external-service
-          namespace: '{{ .Release.Namespace }}'
-        spec:
-          type: KubernetesService
-          kubernetesService:
-            name: ext-pve-external-service
-            port: 8006
-          appProtocols:
-            - gateway.envoyproxy.io/wss
-          tls:
-            insecureSkipVerify: true
+          - pve.${DOMAIN}
