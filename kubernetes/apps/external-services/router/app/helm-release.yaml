@@ -29,18 +29,37 @@ spec:
   values:
     service:
       main:
-        enabled: true
+        type: ExternalIP
         externalIP: ${ROUTER_IP}
+        useSlice: true
         ports:
           main:
-            enabled: true
-            port: 443
             protocol: https
-        type: ExternalIP
+            port: 443
+
     route:
       main:
         enabled: true
         gateway: envoy-internal
         gatewayNamespace: envoy-gateway
         hostnames:
-          - router.${DOMAIN_0}
+          - unifi.${DOMAIN_0}
+        rules:
+          - backendRefs:
+              - group: gateway.envoyproxy.io
+                kind: Backend
+                name: ext-unifi-external-service
+
+    extraTpl:
+      - apiVersion: gateway.envoyproxy.io/v1alpha1
+        kind: Backend
+        metadata:
+          name: ext-unifi-external-service
+          namespace: '{{ .Release.Namespace }}'
+        spec:
+          type: KubernetesService
+          kubernetesService:
+            name: ext-unifi-external-service
+            port: 443
+          tls:
+            insecureSkipVerify: true
