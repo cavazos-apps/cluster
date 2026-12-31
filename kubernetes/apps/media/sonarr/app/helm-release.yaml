@@ -47,7 +47,7 @@ spec:
           containers:
             main:
               env:
-                SONARR__SERVER__ALLOWEDHOSTS: sonarr.${DOMAIN_0}
+                SONARR__SERVER__ALLOWEDHOSTS: "{{ .Release.Name }}.${DOMAIN_0},{{ .Release.Name }}.{{ .Release.Namespace }}.svc.cluster.local"
     route:
       main:
         enabled: true
