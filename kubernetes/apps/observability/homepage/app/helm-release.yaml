@@ -41,19 +41,48 @@ spec:
         accessKey: "${BACKBLAZE_ID}"
         secretKey: "${BACKBLAZE_KEY}"
         encrKey: "${BACKBLAZE_KEY}"
+
     workload:
       main:
         podSpec:
+          automountServiceAccountToken: true
           containers:
             main:
               env:
-                HOMEPAGE_ALLOWED_HOSTS: home.${DOMAIN_0}
-    service:
-      main:
-        type: ClusterIP
-        ports:
-          main:
-            port: 80
+                HOMEPAGE_ALLOWED_HOSTS: "home.${DOMAIN}"
+              envFrom:
+                - secretRef:
+                    name: credentials
+
+    secret:
+      credentials:
+        enabled: true
+        data:
+          HOMEPAGE_VAR_PROXMOX_USER: ${HP_PROXMOX_USER}
+          HOMEPAGE_VAR_PROXMOX_PASS: ${HP_PROXMOX_PASS}
+          HOMEPAGE_VAR_TRUENAS_KEY: ${HP_API_TRUENAS}
+          HOMEPAGE_VAR_PANGOLIN_KEY: ${HP_API_PANGOLIN}
+          HOMEPAGE_VAR_PBS_USER: ${HP_PBS_USER}
+          HOMEPAGE_VAR_PBS_PASS: ${HP_PBS_PASS}
+          HOMEPAGE_VAR_UNIFI_USER: ${HP_UNIFI_USER}
+          HOMEPAGE_VAR_UNIFI_PASS: ${HP_UNIFI_PASS}
+          HOMEPAGE_VAR_PEANUT_USER: ${HP_PEANUT_USER}
+          HOMEPAGE_VAR_PEANUT_PASS: ${HP_PEANUT_PASS}
+          HOMEPAGE_VAR_PLEX_KEY: ${HP_API_PLEX}
+          HOMEPAGE_VAR_SEERR_KEY: ${HP_API_SEERR}
+          HOMEPAGE_VAR_PROWLARR_KEY: ${HP_API_PROWLARR}
+          HOMEPAGE_VAR_SONARR_KEY: ${HP_API_SONARR}
+          HOMEPAGE_VAR_BAZARR_KEY: ${HP_API_BAZARR}
+          HOMEPAGE_VAR_AUTOBRR_KEY: ${HP_API_AUTOBRR}
+          HOMEPAGE_VAR_AUDIOBOOKSHELF_KEY: ${HP_API_AUDIOBOOKSHELF}
+          HOMEPAGE_VAR_FRIGATE_USER: ${HP_FRIGATE_USER}
+          HOMEPAGE_VAR_FRIGATE_PASS: ${HP_FRIGATE_PASS}
+          HOMEPAGE_VAR_HOMEASSISTANT_KEY: ${HP_API_HOMEASSISTANT}
+          HOMEPAGE_VAR_NEXTCLOUD_USER: ${HP_NEXTCLOUD_USER}
+          HOMEPAGE_VAR_NEXTCLOUD_PASS: ${HP_NEXTCLOUD_PASS}
+          HOMEPAGE_VAR_QBITTORRENT_USER: ${HP_QBITTORRENT_USER}
+          HOMEPAGE_VAR_QBITTORRENT_PASS: ${HP_QBITTORRENT_PASS}
+
     route:
       main:
         enabled: true
@@ -61,6 +90,7 @@ spec:
         gatewayNamespace: envoy-gateway
         hostnames:
           - home.${DOMAIN_0}
+
     persistence:
       config:
         volsync:
@@ -71,8 +101,7 @@ spec:
               enabled: true
             src:
               enabled: true
-              trigger:
-                schedule: "30 1 * * *"
+
     addons:
       codeserver:
         enabled: true
