@@ -49,7 +49,7 @@ spec:
           containers:
             main:
               env:
-                HOMEPAGE_ALLOWED_HOSTS: "home.${DOMAIN}"
+                HOMEPAGE_ALLOWED_HOSTS: "home.${DOMAIN_0}"
               envFrom:
                 - secretRef:
                     name: credentials
